@@ -20,7 +20,6 @@ export type Palette = {
 
 export type Gradients = {
   screenGlow: [string, string, string];
-  button: [string, string, string, string, string];
 };
 
 export declare const dark: Palette;

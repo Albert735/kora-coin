@@ -60,7 +60,7 @@ Patterns:
 - Screen header: small grey line + huge condensed uppercase word, round icon button on the right
 - 2 × 2 action tiles (icon circle, title, hint)
 - Ticket cards: dashed divider with half-circle notches (balance card, review, receipt)
-- Primary button: glowing pill with lime edges and dark olive centre; secondary is a dark outlined pill
+- Primary button: solid lime pill with dark text (no gradient); secondary is a dark outlined pill
 - Filter chips: lime when selected
 - Selected list row: lime outline and lime radio
 - Floating tab bar: icons in dark circles; the active tab becomes an olive pill with a lime outline and its label

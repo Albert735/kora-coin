@@ -66,12 +66,9 @@ const gradients = {
   dark: {
     /** Soft olive glow at the top of every screen. */
     screenGlow: ["#252E0F", "#121409", "#0D0E0A"],
-    /** Glowing primary button: lime edges, dark olive centre. */
-    button: ["#A6D62A", "#3A4A12", "#2C3612", "#3A4A12", "#A6D62A"],
   },
   light: {
     screenGlow: ["#E4F3B5", "#F1F4E6", "#F4F5F0"],
-    button: ["#B8EE22", "#C8FF2E", "#D2FF55", "#C8FF2E", "#B8EE22"],
   },
 };
 
