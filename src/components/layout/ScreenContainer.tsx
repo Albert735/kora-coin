@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 
-import { layout, screenGlow } from "@/theme";
+import { layout, useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
 type ScreenContainerProps = {
@@ -16,7 +16,7 @@ type ScreenContainerProps = {
   className?: string;
 };
 
-/** Wraps every screen: near-black background with the olive glow, safe area and side padding. */
+/** Wraps every screen: background with the soft glow at the top, safe area and side padding. */
 export function ScreenContainer({
   children,
   scrollable = true,
@@ -24,12 +24,13 @@ export function ScreenContainer({
   edges = hasTabBar ? ["top"] : ["top", "bottom"],
   className,
 }: ScreenContainerProps) {
+  const { gradients } = useTheme();
   const bottomSpace = hasTabBar ? layout.tabBarClearance : 32;
 
   return (
     <View className="flex-1 bg-background">
       <LinearGradient
-        colors={screenGlow}
+        colors={gradients.screenGlow}
         locations={[0, 0.4, 0.75]}
         start={{ x: 0.15, y: 0 }}
         end={{ x: 0.6, y: 0.7 }}

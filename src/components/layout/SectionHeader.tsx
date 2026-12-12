@@ -19,7 +19,7 @@ export function SectionHeader({ title, actionLabel, onActionPress, className }: 
       <AppText variant="heading">{title}</AppText>
       {actionLabel ? (
         <Pressable accessibilityRole="button" onPress={onActionPress} hitSlop={8}>
-          <AppText variant="small" tone="lime" weight="medium">
+          <AppText variant="small" tone="accent" weight="medium">
             {actionLabel}
           </AppText>
         </Pressable>

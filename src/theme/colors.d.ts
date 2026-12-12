@@ -1,4 +1,4 @@
-export declare const colors: {
+export type Palette = {
   background: string;
   card: string;
   "card-raised": string;
@@ -6,7 +6,7 @@ export declare const colors: {
   border: string;
   "border-strong": string;
   lime: string;
-  "lime-deep": string;
+  accent: string;
   olive: string;
   "on-lime": string;
   text: string;
@@ -16,11 +16,15 @@ export declare const colors: {
   warning: string;
   "warning-surface": string;
   error: string;
-  cedi: string;
-  usdt: string;
-  btc: string;
 };
 
-export declare const screenGlow: [string, string, string];
-export declare const buttonGlow: [string, string, string, string, string];
-export declare const highlightGradient: [string, string];
+export type Gradients = {
+  screenGlow: [string, string, string];
+  button: [string, string, string, string, string];
+};
+
+export declare const dark: Palette;
+export declare const light: Palette;
+export declare const assetColors: { cedi: string; usdt: string; btc: string };
+export declare const gradients: { dark: Gradients; light: Gradients };
+export declare function toCssVars(palette: Palette): Record<string, string>;

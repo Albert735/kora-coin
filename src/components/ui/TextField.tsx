@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { TextInput, View, type TextInputProps } from "react-native";
 
-import { colors, fonts } from "@/theme";
+import { fonts, useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
 import { AppText } from "./AppText";
@@ -21,6 +21,7 @@ type TextFieldProps = TextInputProps & {
 
 /** Dark pill input. Lime outline when focused, red with a message on error. */
 export function TextField({ label, icon, error, hint, className, onFocus, onBlur, style, ...props }: TextFieldProps) {
+  const { colors } = useTheme();
   const [focused, setFocused] = useState(false);
 
   return (
@@ -39,7 +40,7 @@ export function TextField({ label, icon, error, hint, className, onFocus, onBlur
         {icon ? <Ionicons name={icon} size={18} color={colors["text-secondary"]} /> : null}
         <TextInput
           placeholderTextColor={colors["text-faint"]}
-          selectionColor={colors.lime}
+          selectionColor={colors.accent}
           onFocus={(e) => {
             setFocused(true);
             onFocus?.(e);

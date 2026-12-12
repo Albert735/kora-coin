@@ -26,7 +26,7 @@ export function Avatar({ name, size = 44, className }: AvatarProps) {
       style={{ width: size, height: size, borderRadius: size / 2 }}
       className={cn("items-center justify-center border border-border-strong bg-olive", className)}
     >
-      <AppText tone="lime" weight="semibold" style={{ fontSize: size * 0.36, lineHeight: size * 0.5 }}>
+      <AppText tone="accent" weight="semibold" style={{ fontSize: size * 0.36, lineHeight: size * 0.5 }}>
         {initialsOf(name)}
       </AppText>
     </View>

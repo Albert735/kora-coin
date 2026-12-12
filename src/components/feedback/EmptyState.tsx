@@ -4,7 +4,7 @@ import { cn } from "@/utils/cn";
 
 import { AppText } from "../ui/AppText";
 import { IconCircle, type IconName } from "../ui/IconButton";
-import { colors } from "@/theme";
+import { useTheme } from "@/theme";
 
 type EmptyStateProps = {
   title: string;
@@ -15,9 +15,10 @@ type EmptyStateProps = {
 
 /** Shown when a list has nothing in it yet, e.g. "No transactions yet". */
 export function EmptyState({ title, message, icon = "receipt-outline", className }: EmptyStateProps) {
+  const { colors } = useTheme();
   return (
     <View className={cn("items-center py-8", className)}>
-      <IconCircle icon={icon} size={56} color={colors.lime} />
+      <IconCircle icon={icon} size={56} color={colors.accent} />
       <AppText weight="semibold" className="mt-4">
         {title}
       </AppText>

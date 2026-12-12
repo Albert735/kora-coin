@@ -42,7 +42,7 @@ kora-coin/
 │   │   ├── profile/        SettingsRow...
 │   │   └── onboarding/     PinPad, OtpInput, KycStep...
 │   │
-│   ├── theme/              Colors and spacing. Change a color here and it changes everywhere
+│   ├── theme/              Colors (light + dark), fonts, spacing, ThemeProvider / useTheme
 │   ├── data/mock/          Fake data: balances, contacts, transactions (test funds only)
 │   ├── services/           Talking to the outside world: rates API, storage
 │   ├── store/              App-wide state: wallet balances, user, settings
@@ -96,7 +96,9 @@ Every components folder has an `index.ts` that lists what it exports. Add new co
 - Use `<AppButton variant>` for buttons: `primary` (glowing), `secondary` (dark outline), `ghost`.
 - Tab screens start with `<ScreenHeader eyebrow title>` ("All your" / "ACTIVITY").
 - Fonts are loaded in `src/app/_layout.tsx` from `src/theme/fonts.ts`.
-- Use `colors` from `@/theme` only where a class can't reach (icon colors, charts, gradients).
+- Light and dark mode: every color class reads a CSS variable that `ThemeProvider` switches, so the same `bg-card` works in both. Never hardcode a hex color.
+- Where a class can't reach (icon colors, gradients), use `const { colors, gradients } = useTheme()`. Don't import palette colors directly.
+- Use `text-accent` / `tone="accent"` for lime text and icons (deep green in light mode). Use `bg-lime` only for fills like the selected chip.
 
 ## Where does it go?
 

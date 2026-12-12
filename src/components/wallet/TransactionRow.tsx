@@ -64,7 +64,7 @@ export function TransactionRow({ transaction, onPress, className }: TransactionR
       </View>
 
       <View className="items-end">
-        <AppText numeric weight="semibold" tone={isOutgoing ? "primary" : "lime"}>
+        <AppText numeric weight="semibold" tone={isOutgoing ? "primary" : "accent"}>
           {formatSignedAmount(transaction.amount, unit, isOutgoing)}
         </AppText>
         <StatusChip status={transaction.status} className="mt-0.5" />

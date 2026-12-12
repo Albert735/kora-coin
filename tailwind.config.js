@@ -1,4 +1,13 @@
-const { colors } = require("./src/theme/colors");
+const { dark, assetColors } = require("./src/theme/colors");
+
+/**
+ * Every theme color reads a CSS variable set by ThemeProvider, so the same
+ * class (bg-card, text-text) is right in both light and dark mode.
+ */
+const themeColors = {};
+for (const [name, value] of Object.entries(dark)) {
+  themeColors[name] = value.startsWith("#") ? `rgb(var(--${name}) / <alpha-value>)` : `var(--${name})`;
+}
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -6,8 +15,7 @@ module.exports = {
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
-      // Colors live in src/theme/colors.js: bg-background, bg-card, bg-lime, text-text-secondary, border-border...
-      colors,
+      colors: { ...themeColors, ...assetColors },
       borderRadius: {
         tile: "22px",
         card: "26px",

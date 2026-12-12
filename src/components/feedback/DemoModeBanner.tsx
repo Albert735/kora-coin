@@ -1,13 +1,14 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { View } from "react-native";
 
-import { colors } from "@/theme";
+import { useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
 import { AppText } from "../ui/AppText";
 
 /** Small pill shown on money screens: this build only uses test funds. */
 export function DemoModeBanner({ className }: { className?: string }) {
+  const { colors } = useTheme();
   return (
     <View
       className={cn(

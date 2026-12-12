@@ -1,7 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { View } from "react-native";
 
-import { colors } from "@/theme";
+import { useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
 import { AppText } from "../ui/AppText";
@@ -15,6 +15,7 @@ type NoticeBoxProps = {
 
 /** Short boxed note, e.g. "Transfers can't be reversed. Check the name before you send." */
 export function NoticeBox({ message, tone = "warning", className }: NoticeBoxProps) {
+  const { colors } = useTheme();
   const isWarning = tone === "warning";
   return (
     <View
@@ -27,7 +28,7 @@ export function NoticeBox({ message, tone = "warning", className }: NoticeBoxPro
       <Ionicons
         name={isWarning ? "alert-circle-outline" : "information-circle-outline"}
         size={20}
-        color={isWarning ? colors.warning : colors.lime}
+        color={isWarning ? colors.warning : colors.accent}
       />
       <AppText variant="small" className="flex-1">
         {message}

@@ -1,6 +1,6 @@
 import { Pressable, View } from "react-native";
 
-import { colors } from "@/theme";
+import { useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
 import { AppText } from "../ui/AppText";
@@ -14,6 +14,7 @@ type ErrorStateProps = {
 
 /** Shown when something fails to load, with a "Try again" link. */
 export function ErrorState({ title = "Something went wrong", onRetry, className }: ErrorStateProps) {
+  const { colors } = useTheme();
   return (
     <View className={cn("items-center py-8", className)}>
       <IconCircle icon="warning-outline" size={56} color={colors.error} />
@@ -22,7 +23,7 @@ export function ErrorState({ title = "Something went wrong", onRetry, className 
       </AppText>
       {onRetry ? (
         <Pressable accessibilityRole="button" onPress={onRetry} className="mt-2 px-4 py-2">
-          <AppText tone="lime" weight="semibold">
+          <AppText tone="accent" weight="semibold">
             Try again
           </AppText>
         </Pressable>

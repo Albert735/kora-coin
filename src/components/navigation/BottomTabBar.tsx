@@ -3,7 +3,7 @@ import type { BottomTabBarProps } from "expo-router/js-tabs";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { colors } from "@/theme";
+import { useTheme } from "@/theme";
 
 import { AppText } from "../ui/AppText";
 import type { IconName } from "../ui/IconButton";
@@ -23,6 +23,7 @@ const TABS: Record<string, { label: string; icon: IconName }> = {
  */
 export function BottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
 
   return (
     <View
@@ -50,11 +51,11 @@ export function BottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
               onPress={onPress}
               className={
                 isActive
-                  ? "h-11 flex-row items-center gap-2 rounded-full border border-lime/60 bg-olive px-4"
+                  ? "h-11 flex-row items-center gap-2 rounded-full border border-accent/60 bg-olive px-4"
                   : "h-11 w-11 items-center justify-center rounded-full border border-border bg-circle active:bg-card-raised"
               }
             >
-              <Ionicons name={tab.icon} size={19} color={isActive ? colors.lime : colors["text-secondary"]} />
+              <Ionicons name={tab.icon} size={19} color={isActive ? colors.accent : colors["text-secondary"]} />
               {isActive ? (
                 <AppText variant="small" weight="semibold">
                   {tab.label}

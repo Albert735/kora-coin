@@ -1,11 +1,18 @@
-import { ComingSoon } from "@/components/feedback";
-import { ScreenContainer } from "@/components/layout";
+import { View } from "react-native";
 
-/** Profile — placeholder until it's built from the design. */
+import { EmptyState } from "@/components/feedback";
+import { ScreenContainer, ScreenHeader } from "@/components/layout";
+import { AppearanceCard } from "@/features/profile";
+
+/** Profile. Appearance works now; the rest of the screen comes from the design next. */
 export default function ProfileScreen() {
   return (
-    <ScreenContainer hasTabBar scrollable={false}>
-      <ComingSoon eyebrow="Your" title="Profile" icon="person-outline" />
+    <ScreenContainer hasTabBar>
+      <ScreenHeader eyebrow="Your" title="Profile" />
+      <View className="mt-5">
+        <AppearanceCard />
+      </View>
+      <EmptyState icon="person-outline" title="More settings coming soon" message="Security, notifications and help are next." />
     </ScreenContainer>
   );
 }

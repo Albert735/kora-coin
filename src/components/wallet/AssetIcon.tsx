@@ -1,7 +1,7 @@
 import { View } from "react-native";
 
 import { ASSETS } from "@/data/mock";
-import { colors, fonts } from "@/theme";
+import { assetColors, fonts } from "@/theme";
 import type { AssetCode } from "@/types/wallet";
 
 import { AppText } from "../ui/AppText";
@@ -9,7 +9,7 @@ import { AppText } from "../ui/AppText";
 /** Round asset mark: colored symbol (₵ gold, ₮ green, ₿ orange) on a dark circle. */
 export function AssetIcon({ code, size = 40 }: { code: AssetCode; size?: number }) {
   const asset = ASSETS[code];
-  const color = colors[asset.color];
+  const color = assetColors[asset.color];
   return (
     <View
       style={{ width: size, height: size, borderRadius: size / 2, borderColor: color + "55", backgroundColor: color + "1F" }}

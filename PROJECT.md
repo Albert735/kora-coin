@@ -42,7 +42,9 @@ The client wants users to be able to share virtual assets such as USDT and Bitco
 ## 5. Design direction
 Screen content and flows: `designs/uxpilot-export-2026-12-12.pdf`. Visual style: the reference video (dark wallet with electric lime). Tokens live in `src/theme/`.
 
-Look: near-black screens with a soft olive glow at the top, dark rounded cards with thin outlines, electric lime for actions, selection and positive amounts. Calm, premium, easy to read.
+Modes: light and dark. The app follows the phone's setting; Profile → Appearance lets the user pick System, Light or Dark (saved on the device). Light mode uses an off-white background (#F4F5F0), white cards, a pale lime glow and deep green (#4E7A00) for lime-coloured text.
+
+Dark look: near-black screens with a soft olive glow at the top, dark rounded cards with thin outlines, electric lime for actions, selection and positive amounts. Calm, premium, easy to read.
 
 Colors:
 - Background #0D0E0A, cards #181A14, tiles and chips #22251C, icon circles #1F211B, outlines white at 7–14%

@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import { ActivityIndicator, Pressable, View, type PressableProps } from "react-native";
 
-import { buttonGlow, colors } from "@/theme";
+import { useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
 import { AppText } from "./AppText";
@@ -23,14 +23,19 @@ type AppButtonProps = Omit<PressableProps, "children"> & {
 
 /** Pill button. One primary (glowing) button per screen. */
 export function AppButton({ title, variant = "primary", icon, loading, disabled, className, ...props }: AppButtonProps) {
+  const { colors, gradients, scheme } = useTheme();
   const isDisabled = disabled || loading;
+  // Dark mode: white text on the dark glowing centre. Light mode: dark text on bright lime.
+  const primaryLabelTone = scheme === "dark" ? "primary" : "on-lime";
+  const labelTone = variant === "ghost" ? "accent" : variant === "primary" ? primaryLabelTone : "primary";
+  const iconColor = variant === "ghost" ? colors.accent : variant === "primary" && scheme === "light" ? colors["on-lime"] : colors.text;
 
   const content = loading ? (
-    <ActivityIndicator color={colors.text} />
+    <ActivityIndicator color={iconColor} />
   ) : (
     <View className="flex-row items-center gap-2">
-      {icon ? <Ionicons name={icon} size={18} color={variant === "ghost" ? colors.lime : colors.text} /> : null}
-      <AppText weight="semibold" tone={variant === "ghost" ? "lime" : "primary"} className="text-[16px]">
+      {icon ? <Ionicons name={icon} size={18} color={iconColor} /> : null}
+      <AppText weight="semibold" tone={labelTone} className="text-[16px]">
         {title}
       </AppText>
     </View>
@@ -51,7 +56,7 @@ export function AppButton({ title, variant = "primary", icon, loading, disabled,
     >
       {variant === "primary" ? (
         <LinearGradient
-          colors={buttonGlow}
+          colors={gradients.button}
           locations={[0, 0.22, 0.5, 0.78, 1]}
           start={{ x: 0, y: 0.5 }}
           end={{ x: 1, y: 0.5 }}

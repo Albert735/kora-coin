@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { AppText, Card, TicketDivider } from "@/components/ui";
-import { colors } from "@/theme";
+import { useTheme } from "@/theme";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
 type BalanceCardProps = {
@@ -20,6 +20,7 @@ const HIDDEN = "••••";
 
 /** Ticket-style card: total balance up top, money in and out this month below the notched line. */
 export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, monthOut, monthName }: BalanceCardProps) {
+  const { colors } = useTheme();
   const [isHidden, setIsHidden] = useState(false);
 
   return (
@@ -42,7 +43,7 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
         <AppText variant="amount" numeric>
           {isHidden ? HIDDEN : formatAmount(totalInUsdt)}
         </AppText>
-        <AppText variant="amount-sm" tone="lime" className="mb-2.5 ml-2">
+        <AppText variant="amount-sm" tone="accent" className="mb-2.5 ml-2">
           USDT
         </AppText>
       </View>
@@ -61,12 +62,12 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
       <View className="flex-row">
         <View className="flex-1">
           <View className="flex-row items-center gap-1.5">
-            <Ionicons name="arrow-down-outline" size={14} color={colors.lime} />
+            <Ionicons name="arrow-down-outline" size={14} color={colors.accent} />
             <AppText variant="caption" tone="secondary">
               In · {monthName}
             </AppText>
           </View>
-          <AppText variant="amount-sm" tone="lime" numeric className="mt-1">
+          <AppText variant="amount-sm" tone="accent" numeric className="mt-1">
             +{formatAmount(monthIn)}
           </AppText>
         </View>

@@ -36,7 +36,7 @@ export function AssetList({ balances, rates, onAssetPress, onConvertPress }: Ass
               <AssetIcon code={code} size={42} />
               <View className="flex-1">
                 <AppText weight="semibold">{ASSET_NAMES[code]}</AppText>
-                <AppText variant="small" tone={change < 0 ? "error" : change > 0 ? "lime" : "secondary"} numeric>
+                <AppText variant="small" tone={change < 0 ? "error" : change > 0 ? "accent" : "secondary"} numeric>
                   {formatChange(change)} today
                 </AppText>
               </View>

@@ -15,7 +15,7 @@ type Variant =
   | "caption"
   | "tiny";
 
-type Tone = "primary" | "secondary" | "faint" | "lime" | "success" | "warning" | "error" | "on-lime";
+type Tone = "primary" | "secondary" | "faint" | "accent" | "success" | "warning" | "error" | "on-lime";
 
 const variantSize: Record<Variant, string> = {
   hero: "text-hero uppercase",
@@ -51,7 +51,7 @@ const toneStyles: Record<Tone, string> = {
   primary: "text-text",
   secondary: "text-text-secondary",
   faint: "text-text-faint",
-  lime: "text-lime",
+  accent: "text-accent", // lime in dark mode, deep green in light mode
   success: "text-success",
   warning: "text-warning",
   error: "text-error",
