@@ -5,5 +5,5 @@ export const layout = {
   radiusCard: 26,
   controlHeight: 54,
   /** Space to leave at the bottom of tab screens so content clears the floating tab bar. */
-  tabBarClearance: 120,
+  tabBarClearance: 136,
 } as const;

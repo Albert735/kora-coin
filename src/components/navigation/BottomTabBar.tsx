@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
-import { Pressable, View } from "react-native";
+import { Pressable, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme";
@@ -24,6 +24,10 @@ const TABS: Record<string, { label: string; icon: IconName }> = {
 export function BottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
+  const { width } = useWindowDimensions();
+  // Big buttons (54pt), shrinking only on narrow phones so all five tabs fit.
+  // Room = screen − side margins (40) − bar padding (16) − gaps (24) − active pill (~125), shared by 4 circles.
+  const size = Math.max(44, Math.min(54, Math.floor((width - 40 - 16 - 24 - 125) / 4)));
 
   return (
     <View
@@ -31,7 +35,7 @@ export function BottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
       className="absolute inset-x-0 bottom-0 items-center px-screen"
       style={{ paddingBottom: Math.max(insets.bottom, 12) }}
     >
-      <View className="flex-row items-center gap-1.5 rounded-full border border-border-strong bg-card p-1.5">
+      <View className="w-full flex-row items-center justify-between gap-1.5 rounded-full border border-border-strong bg-card p-2">
         {state.routes.map((route, index) => {
           const tab = TABS[route.name];
           if (!tab) return null;
@@ -49,15 +53,16 @@ export function BottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
               accessibilityLabel={tab.label}
               accessibilityState={{ selected: isActive }}
               onPress={onPress}
+              style={isActive ? { height: size } : { height: size, width: size }}
               className={
                 isActive
-                  ? "h-11 flex-row items-center gap-2 rounded-full border border-accent/60 bg-olive px-4"
-                  : "h-11 w-11 items-center justify-center rounded-full border border-border bg-circle active:bg-card-raised"
+                  ? "flex-row items-center gap-2 rounded-full border border-accent/60 bg-olive px-4"
+                  : "items-center justify-center rounded-full border border-border bg-circle active:bg-card-raised"
               }
             >
-              <Ionicons name={tab.icon} size={19} color={isActive ? colors.accent : colors["text-secondary"]} />
+              <Ionicons name={tab.icon} size={Math.round(size * 0.44)} color={isActive ? colors.accent : colors["text-secondary"]} />
               {isActive ? (
-                <AppText variant="small" weight="semibold">
+                <AppText weight="semibold" style={{ fontSize: 16, lineHeight: 22 }}>
                   {tab.label}
                 </AppText>
               ) : null}
