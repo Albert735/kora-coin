@@ -27,7 +27,7 @@ The client wants users to be able to share virtual assets such as USDT and Bitco
 ## 3. Demo scope (very important)
 - Test funds only. No real money and no real blockchain transfers.
 - Everything is mocked: balances, rates, KYC, payments, transaction hashes.
-- Show a "Demo mode: Test funds only" notice in the app.
+- No "Demo mode" badges on screens (removed at the client's request). `DemoModeBanner` is still in `src/components/feedback` if it's needed again.
 - Sending to external wallets and real on-chain withdrawals are OUT of the MVP. Show them as "coming soon" if they come up.
 - All crypto rates are labelled "Indicative rates".
 

@@ -1,7 +1,6 @@
 import { router } from "expo-router";
 import { View } from "react-native";
 
-import { DemoModeBanner } from "@/components/feedback";
 import { ScreenContainer } from "@/components/layout";
 import { ActionTiles, AssetList, BalanceCard, HomeHeader, RecentTransactions } from "@/features/home";
 import { useWallet } from "@/hooks/useWallet";
@@ -17,7 +16,6 @@ export default function HomeScreen() {
         hasUnreadNotifications
         onAvatarPress={() => router.navigate("/profile")}
       />
-      <DemoModeBanner className="mt-4" />
 
       <View className="mt-5">
         <BalanceCard

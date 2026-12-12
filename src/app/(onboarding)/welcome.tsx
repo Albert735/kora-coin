@@ -1,7 +1,6 @@
 import { router } from "expo-router";
 import { View } from "react-native";
 
-import { DemoModeBanner } from "@/components/feedback";
 import { ScreenContainer } from "@/components/layout";
 import { AppButton, AppText } from "@/components/ui";
 import { WelcomeIllustration } from "@/features/onboarding";
@@ -21,7 +20,7 @@ export default function WelcomeScreen() {
         </View>
       }
     >
-      <View className="flex-row items-center justify-between">
+      <View className="flex-row items-center">
         <View className="flex-row items-center gap-2">
           <View className="h-8 w-8 items-center justify-center rounded-full bg-lime">
             <View className="h-3.5 w-3.5 rounded-full border-2 border-on-lime" />
@@ -30,7 +29,6 @@ export default function WelcomeScreen() {
             Kora Coin
           </AppText>
         </View>
-        <DemoModeBanner />
       </View>
 
       <View className="flex-1 justify-center py-6">
