@@ -1,8 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
+import { LinearGradient } from "expo-linear-gradient";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
-import { AppText, Card, TicketDivider } from "@/components/ui";
+import { AppText, TicketDivider } from "@/components/ui";
 import { useTheme } from "@/theme";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
@@ -18,13 +19,45 @@ type BalanceCardProps = {
 
 const HIDDEN = "••••";
 
-/** Ticket-style card: total balance up top, money in and out this month below the notched line. */
+/**
+ * Ticket-style card with a warm orange glow rising from the top-right corner:
+ * total balance up top, money in and out this month below the notched line.
+ */
 export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, monthOut, monthName }: BalanceCardProps) {
-  const { colors } = useTheme();
+  const { colors, gradients, scheme } = useTheme();
   const [isHidden, setIsHidden] = useState(false);
 
   return (
-    <Card className="p-5">
+    <View
+      className="overflow-hidden rounded-card border border-border-strong p-5"
+      style={{ borderTopColor: scheme === "dark" ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,1)" }}
+    >
+      {/* Base: deep warm tone fading into the card colour */}
+      <LinearGradient
+        colors={gradients.balanceBase}
+        start={{ x: 1, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+        pointerEvents="none"
+      />
+      {/* Orange glow from the top-right corner */}
+      <LinearGradient
+        colors={gradients.balanceGlow}
+        locations={[0, 0.35, 0.75]}
+        start={{ x: 1, y: 0 }}
+        end={{ x: 0.2, y: 0.9 }}
+        style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+        pointerEvents="none"
+      />
+      {/* Faint sheen from the bottom-left */}
+      <LinearGradient
+        colors={gradients.balanceSheen}
+        start={{ x: 0, y: 1 }}
+        end={{ x: 0.5, y: 0.4 }}
+        style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0 }}
+        pointerEvents="none"
+      />
+
       <View className="flex-row items-center justify-between">
         <AppText variant="small" tone="secondary">
           Total balance
@@ -84,6 +117,6 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
           </AppText>
         </View>
       </View>
-    </Card>
+    </View>
   );
 }

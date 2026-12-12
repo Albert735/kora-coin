@@ -68,6 +68,23 @@ const assetColors = {
   btc: "#F7931A",
 };
 
+/**
+ * The only gradient in the app: the balance card. A warm orange glow rising
+ * from one corner into the dark card, plus a faint opposite-corner sheen.
+ */
+const gradients = {
+  dark: {
+    balanceBase: ["#26120A", "#140B07", "#0F1012"],
+    balanceGlow: ["rgba(255,81,2,0.55)", "rgba(255,81,2,0.12)", "rgba(255,81,2,0)"],
+    balanceSheen: ["rgba(255,255,255,0.07)", "rgba(255,255,255,0)"],
+  },
+  light: {
+    balanceBase: ["#FFE4D4", "#FFF4EE", "#FFFFFF"],
+    balanceGlow: ["rgba(255,81,2,0.32)", "rgba(255,81,2,0.06)", "rgba(255,81,2,0)"],
+    balanceSheen: ["rgba(255,255,255,0.9)", "rgba(255,255,255,0)"],
+  },
+};
+
 function hexToChannels(hex) {
   const n = parseInt(hex.replace("#", ""), 16);
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
@@ -82,4 +99,4 @@ function toCssVars(palette) {
   return out;
 }
 
-module.exports = { dark, light, assetColors, toCssVars };
+module.exports = { dark, light, assetColors, gradients, toCssVars };
