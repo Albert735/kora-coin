@@ -30,7 +30,7 @@ export function AppButton({ title, variant = "primary", icon, loading, disabled,
   ) : (
     <View className="flex-row items-center gap-2">
       {icon ? <Ionicons name={icon} size={18} color={variant === "ghost" ? colors.lime : colors.text} /> : null}
-      <AppText weight="semibold" tone={variant === "ghost" ? "lime" : "primary"} style={{ fontSize: 16, lineHeight: 22 }}>
+      <AppText weight="semibold" tone={variant === "ghost" ? "lime" : "primary"} className="text-[16px]">
         {title}
       </AppText>
     </View>

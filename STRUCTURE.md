@@ -94,7 +94,6 @@ Every components folder has an `index.ts` that lists what it exports. Add new co
 - Use the named colors from `src/theme/colors.js` (`bg-background`, `bg-card`, `bg-card-raised`, `bg-lime`, `text-text-secondary`, `border-border`), never raw hex codes in screens.
 - Use `<AppText variant tone weight>` for all text. Don't put `font-bold` etc. in className: each Inter weight is its own font file, so AppText picks it with the `weight` prop.
 - Use `<AppButton variant>` for buttons: `primary` (glowing), `secondary` (dark outline), `ghost`.
-- To change a single text's size, use `style={{ fontSize, lineHeight }}`; a `text-[..]` class can lose to the variant's size.
 - Tab screens start with `<ScreenHeader eyebrow title>` ("All your" / "ACTIVITY").
 - Fonts are loaded in `src/app/_layout.tsx` from `src/theme/fonts.ts`.
 - Use `colors` from `@/theme` only where a class can't reach (icon colors, charts, gradients).

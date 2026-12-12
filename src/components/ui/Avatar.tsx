@@ -7,8 +7,6 @@ import { AppText } from "./AppText";
 type AvatarProps = {
   name: string;
   size?: number;
-  /** "circle" for lists; "rounded" (soft square) for the profile picture in headers. */
-  shape?: "circle" | "rounded";
   className?: string;
 };
 
@@ -21,12 +19,11 @@ function initialsOf(name: string) {
     .join("");
 }
 
-/** Avatar with initials in lime on dark olive, e.g. "KA" for Kofi Asante. */
-export function Avatar({ name, size = 44, shape = "circle", className }: AvatarProps) {
-  const borderRadius = shape === "circle" ? size / 2 : size * 0.3;
+/** Round avatar with initials in lime on dark olive, e.g. "KA" for Kofi Asante. */
+export function Avatar({ name, size = 44, className }: AvatarProps) {
   return (
     <View
-      style={{ width: size, height: size, borderRadius }}
+      style={{ width: size, height: size, borderRadius: size / 2 }}
       className={cn("items-center justify-center border border-border-strong bg-olive", className)}
     >
       <AppText tone="lime" weight="semibold" style={{ fontSize: size * 0.36, lineHeight: size * 0.5 }}>
