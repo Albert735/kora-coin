@@ -19,14 +19,14 @@ function initialsOf(name: string) {
     .join("");
 }
 
-/** Lime circle with initials, e.g. "KA" for Kofi Asante. */
+/** Lime circle with forest initials, e.g. "KA" for Kofi Asante. */
 export function Avatar({ name, size = 44, className }: AvatarProps) {
   return (
     <View
       style={{ width: size, height: size, borderRadius: size / 2 }}
       className={cn("items-center justify-center bg-primary", className)}
     >
-      <AppText tone="dark" className="font-bold" style={{ fontSize: size * 0.36 }}>
+      <AppText tone="forest" weight="bold" style={{ fontSize: size * 0.36, lineHeight: size * 0.5 }}>
         {initialsOf(name)}
       </AppText>
     </View>

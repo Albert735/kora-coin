@@ -4,8 +4,8 @@ import { View } from "react-native";
 import { colors } from "@/theme";
 import { cn } from "@/utils/cn";
 
-import type { IconName } from "../ui/IconButton";
 import { AppText } from "../ui/AppText";
+import type { IconName } from "../ui/IconButton";
 
 type EmptyStateProps = {
   title: string;
@@ -18,12 +18,14 @@ type EmptyStateProps = {
 export function EmptyState({ title, message, icon = "receipt-outline", className }: EmptyStateProps) {
   return (
     <View className={cn("items-center py-8", className)}>
-      <View className="h-16 w-16 items-center justify-center rounded-full border border-border bg-surface">
-        <Ionicons name={icon} size={26} color={colors.primary} />
+      <View className="h-14 w-14 items-center justify-center rounded-full bg-mint">
+        <Ionicons name={icon} size={24} color={colors.forest} />
       </View>
-      <AppText className="mt-4 font-bold">{title}</AppText>
+      <AppText weight="semibold" className="mt-4">
+        {title}
+      </AppText>
       {message ? (
-        <AppText variant="caption" tone="muted" className="mt-1 text-center">
+        <AppText variant="small" tone="body" className="mt-1 text-center">
           {message}
         </AppText>
       ) : null}

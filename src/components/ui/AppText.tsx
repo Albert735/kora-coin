@@ -1,11 +1,21 @@
 import { Text, type TextProps } from "react-native";
 
+import { fonts, type FontWeight } from "@/theme";
 import { cn } from "@/utils/cn";
 
 type Variant = "display" | "title" | "heading" | "body" | "small" | "caption" | "tiny";
-type Tone = "primary" | "muted" | "faint" | "accent" | "success" | "warning" | "error" | "dark";
 
-/** Sizes and weights from the design system (Display 800, Title 800, Heading 700, Body 500, Caption 500). */
+type Tone =
+  | "ink" // headings, strong labels
+  | "body" // paragraphs
+  | "muted" // hints, timestamps
+  | "forest" // links and highlights on white
+  | "lime" // highlights on forest
+  | "mint" // text on forest
+  | "success"
+  | "warning"
+  | "error";
+
 const variantSize: Record<Variant, string> = {
   display: "text-display",
   title: "text-title",
@@ -16,49 +26,46 @@ const variantSize: Record<Variant, string> = {
   tiny: "text-tiny",
 };
 
-const variantWeight: Record<Variant, string> = {
-  display: "font-extrabold",
-  title: "font-extrabold",
-  heading: "font-bold",
-  body: "font-medium",
-  small: "font-medium",
-  caption: "font-medium",
-  tiny: "font-semibold",
+/** Default weight per variant. Display uses the condensed display font instead. */
+const variantWeight: Record<Exclude<Variant, "display">, FontWeight> = {
+  title: "semibold",
+  heading: "semibold",
+  body: "regular",
+  small: "regular",
+  caption: "medium",
+  tiny: "semibold",
 };
 
-/** True when className already sets a weight, so the variant's default weight is skipped. */
-const HAS_WEIGHT = /\bfont-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)\b/;
-
 const toneStyles: Record<Tone, string> = {
-  primary: "text-text-primary",
-  muted: "text-text-muted",
-  faint: "text-text-faint",
-  accent: "text-primary",
+  ink: "text-ink",
+  body: "text-body",
+  muted: "text-muted",
+  forest: "text-forest",
+  lime: "text-primary",
+  mint: "text-mint",
   success: "text-success",
   warning: "text-warning",
   error: "text-error",
-  dark: "text-on-primary",
 };
 
 type AppTextProps = TextProps & {
   variant?: Variant;
   tone?: Tone;
+  /** Overrides the variant's weight. Ignored for display. */
+  weight?: FontWeight;
   /** Tabular numbers so amounts line up. Turn on for money. */
   numeric?: boolean;
   className?: string;
 };
 
-/** All text in the app goes through this, so sizes and colors stay consistent. */
-export function AppText({ variant = "body", tone = "primary", numeric, className, style, ...props }: AppTextProps) {
+/** All text in the app goes through this, so fonts, sizes and colors stay consistent. */
+export function AppText({ variant = "body", tone = "ink", weight, numeric, className, style, ...props }: AppTextProps) {
+  const fontFamily = variant === "display" ? fonts.display : fonts[weight ?? variantWeight[variant]];
+
   return (
     <Text
-      className={cn(
-        variantSize[variant],
-        !HAS_WEIGHT.test(className ?? "") && variantWeight[variant],
-        toneStyles[tone],
-        className,
-      )}
-      style={[numeric ? { fontVariant: ["tabular-nums"] } : null, style]}
+      className={cn(variantSize[variant], toneStyles[tone], className)}
+      style={[{ fontFamily }, numeric ? { fontVariant: ["tabular-nums"] } : null, style]}
       {...props}
     />
   );

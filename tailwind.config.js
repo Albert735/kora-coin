@@ -6,24 +6,24 @@ module.exports = {
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
-      // Colors live in src/theme/colors.js: bg-surface, text-text-muted, border-border, bg-primary...
+      // Colors live in src/theme/colors.js: bg-surface, bg-forest, text-ink, text-body, border-border...
       colors,
       borderRadius: {
-        small: "16px",
-        card: "24px",
-        large: "28px",
+        input: "16px",
+        card: "28px",
+        panel: "36px",
       },
       spacing: {
         screen: "20px",
-        control: "56px",
+        control: "52px",
       },
-      // Type scale from the design system: size / line height (weights set per variant).
+      // Size / line height. Fonts and weights are set by <AppText>.
       fontSize: {
-        display: ["44px", { lineHeight: "52px" }],
-        title: ["30px", { lineHeight: "36px" }],
-        heading: ["18px", { lineHeight: "24px" }],
-        body: ["16px", { lineHeight: "22px" }],
-        small: ["14px", { lineHeight: "19px" }],
+        display: ["56px", { lineHeight: "50px" }],
+        title: ["30px", { lineHeight: "36px", letterSpacing: "-0.9px" }],
+        heading: ["20px", { lineHeight: "26px", letterSpacing: "-0.3px" }],
+        body: ["16px", { lineHeight: "24px" }],
+        small: ["14px", { lineHeight: "20px" }],
         caption: ["12px", { lineHeight: "16px" }],
         tiny: ["11px", { lineHeight: "14px" }],
       },

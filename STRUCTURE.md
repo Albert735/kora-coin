@@ -91,8 +91,10 @@ Every components folder has an `index.ts` that lists what it exports. Add new co
 ## Styling
 
 - Style with NativeWind classes (`className="bg-surface rounded-card p-4"`), not `StyleSheet`.
-- Use the named colors from `src/theme/colors.js` (`bg-surface`, `bg-primary`, `text-text-muted`), never raw hex codes in screens.
-- Use `<AppText variant tone>` for all text and `<AppButton variant>` for buttons, so sizes and colors stay consistent.
+- Use the named colors from `src/theme/colors.js` (`bg-background`, `bg-surface`, `bg-forest`, `bg-primary`, `border-border`), never raw hex codes in screens.
+- Use `<AppText variant tone weight>` for all text. Don't put `font-bold` etc. in className: each Inter weight is its own font file, so AppText picks it with the `weight` prop.
+- Use `<AppButton variant>` for buttons: `primary` (lime), `reversed` (forest), `outline`, `ghost`.
+- Fonts are loaded in `src/app/_layout.tsx` from `src/theme/fonts.ts`.
 - Use `colors` from `@/theme` only where a class can't reach (icon colors, charts, gradients).
 
 ## Where does it go?

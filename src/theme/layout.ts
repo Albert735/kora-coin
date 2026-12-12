@@ -1,10 +1,10 @@
-/** Spacing and sizing rules from the design system (4/8pt scale). */
+/** Spacing and sizing rules for the light style. */
 export const layout = {
   screenPadding: 20,
-  radiusSmall: 16,
-  radiusCard: 24,
-  radiusLarge: 28,
-  controlHeight: 56,
+  radiusInput: 16,
+  radiusCard: 28,
+  radiusPanel: 36,
+  controlHeight: 52,
   /** Space to leave at the bottom of tab screens so content clears the floating tab bar. */
   tabBarClearance: 120,
 } as const;

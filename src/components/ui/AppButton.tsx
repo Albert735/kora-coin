@@ -5,13 +5,20 @@ import { cn } from "@/utils/cn";
 
 import { AppText } from "./AppText";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant =
+  | "primary" // lime with forest text: the main action on white
+  | "reversed" // forest with lime text: the main action on lime
+  | "outline" // forest outline: secondary action
+  | "ghost"; // text only
 
 const containerStyles: Record<Variant, string> = {
-  primary: "bg-primary",
-  secondary: "border-2 border-primary bg-transparent",
-  ghost: "bg-transparent",
+  primary: "bg-primary active:bg-primary-pressed",
+  reversed: "bg-forest active:bg-ink",
+  outline: "border border-forest bg-transparent active:bg-primary-pressed active:border-primary-pressed",
+  ghost: "bg-transparent active:bg-surface",
 };
+
+const labelTone = { primary: "forest", reversed: "lime", outline: "forest", ghost: "forest" } as const;
 
 type AppButtonProps = Omit<PressableProps, "children"> & {
   title: string;
@@ -20,7 +27,7 @@ type AppButtonProps = Omit<PressableProps, "children"> & {
   className?: string;
 };
 
-/** Pill-shaped button from the design system. One primary button per screen. */
+/** Pill-shaped button. One primary button per screen; pair it with outline or ghost, never two filled. */
 export function AppButton({ title, variant = "primary", loading, disabled, className, ...props }: AppButtonProps) {
   const isDisabled = disabled || loading;
 
@@ -30,20 +37,16 @@ export function AppButton({ title, variant = "primary", loading, disabled, class
       accessibilityState={{ disabled: !!isDisabled }}
       disabled={isDisabled}
       className={cn(
-        "h-control flex-row items-center justify-center rounded-full px-6 active:opacity-80",
-        isDisabled ? "bg-surface-raised" : containerStyles[variant],
+        "h-control flex-row items-center justify-center rounded-full px-6",
+        isDisabled ? "bg-surface" : containerStyles[variant],
         className,
       )}
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color={variant === "primary" ? colors["on-primary"] : colors.primary} />
+        <ActivityIndicator color={variant === "reversed" ? colors.primary : colors.forest} />
       ) : (
-        <AppText
-          variant="body"
-          tone={isDisabled ? "faint" : variant === "primary" ? "dark" : "accent"}
-          className="font-bold"
-        >
+        <AppText weight="semibold" tone={isDisabled ? "muted" : labelTone[variant]}>
           {title}
         </AppText>
       )}

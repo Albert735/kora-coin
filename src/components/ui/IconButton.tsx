@@ -12,20 +12,26 @@ type IconButtonProps = Omit<PressableProps, "children"> & {
   /** Read out by screen readers, e.g. "Notifications". */
   label: string;
   size?: number;
+  /** "sage" (default): forest icon on a pale disc. "lime": forest icon on lime. */
+  tone?: "sage" | "lime";
   className?: string;
 };
 
-/** Round outlined button with a lime icon (bell, quick actions). */
-export function IconButton({ icon, label, size = 44, className, ...props }: IconButtonProps) {
+/** Round icon disc: a single dark symbol on a pale circle. */
+export function IconButton({ icon, label, size = 48, tone = "sage", className, ...props }: IconButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       style={{ width: size, height: size, borderRadius: size / 2 }}
-      className={cn("items-center justify-center border border-border bg-surface active:bg-surface-raised", className)}
+      className={cn(
+        "items-center justify-center",
+        tone === "lime" ? "bg-primary active:bg-primary-pressed" : "bg-surface active:bg-surface-pressed",
+        className,
+      )}
       {...props}
     >
-      <Ionicons name={icon} size={size * 0.42} color={colors.primary} />
+      <Ionicons name={icon} size={Math.round(size * 0.42)} color={colors.forest} />
     </Pressable>
   );
 }

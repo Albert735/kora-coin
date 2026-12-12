@@ -1,13 +1,17 @@
 export declare const colors: {
   background: string;
   surface: string;
-  "surface-raised": string;
+  "surface-pressed": string;
+  forest: string;
   border: string;
+  "border-strong": string;
   primary: string;
+  "primary-pressed": string;
   "on-primary": string;
-  "text-primary": string;
-  "text-muted": string;
-  "text-faint": string;
+  mint: string;
+  ink: string;
+  body: string;
+  muted: string;
   success: string;
   warning: string;
   error: string;
@@ -15,5 +19,3 @@ export declare const colors: {
   usdt: string;
   btc: string;
 };
-
-export declare const balanceGradient: [string, string, string];

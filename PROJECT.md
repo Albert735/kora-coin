@@ -39,30 +39,30 @@ The client wants users to be able to share virtual assets such as USDT and Bitco
 - Design implications: show KYC verification, full fee transparency before every confirmation, and a note on the Send screen: "Transfers may be subject to identity checks as required by Ghana law."
 - This is general information, not legal advice. A real launch needs a Ghanaian fintech lawyer.
 
-## 5. Design direction (from UX Pilot)
-Source: `designs/uxpilot-export-2026-12-12.pdf` (page 16 is the design system). Tokens live in `src/theme/colors.js`.
-
-Overall: dark forest-green fintech, calm and trustworthy, easy for someone who has never used crypto. Solid surfaces (no heavy blur), one gradient only (the balance card).
+## 5. Design direction
+Layouts and screen content: `designs/uxpilot-export-2026-12-12.pdf`. Visual style: light, flat, optimistic fintech (white canvas, pale sage surfaces, forest ink, lime actions). Tokens live in `src/theme/`.
 
 Colors:
-- Background "ink" #111F06, surface "forest" #163300
-- Primary "lime" #9FE870 (main buttons, active tab, links), text on lime #111F06
-- Text "mint" #E2F6D5, muted text = mint at 55%
-- Success #10B981, Warning #F59E0B, Error #EF4444
+- Canvas white #FFFFFF; pale sage surfaces #ECEFEB (flat cards, icon discs); hairline dividers #E2E2E2
+- Forest #163300: headings on dark cards, the balance card, reversed buttons, links on white
+- Lime #9FE870: primary buttons, the Send action, highlights on forest. Never lime text on white
+- Text: ink #0E0F0C (headings), charcoal #454745 (body), grey #868685 (hints, inactive)
+- Mint #E2F6D5 for soft tints and text on forest
+- Status (readable on white): success #2E7D32, warning #B26A00, error #C62828
 - Asset colors (icons only): GH₵ gold, USDT #26A17B, BTC #F7931A
 
-Type (SF Pro on iOS, system on Android): Display 44-48/800, Title 30/800, Heading 18/700, Body 16/500, Caption 12/500. Monospace for BTC amounts, references and hashes.
+Type: Inter for all text (400/500/600/700). Barlow Condensed Black for big numbers (the balance) and short uppercase headline blocks (e.g. Welcome). Tighter tracking on titles.
 
-Shape: pill buttons, 24pt card radius, 28pt for the balance card and tab bar, 16pt inputs, 56pt controls, 20pt screen margins.
+Shape: pill buttons (52pt), 28pt card radius, 36pt for the balance card, 16pt inputs, round icon discs, 20pt screen margins. Cards are flat: no outlines, no glass, no gradients. The only shadow is on the floating tab bar.
 
-Components from the design system: Button (primary, secondary outline, ghost, disabled), TextField (default, focused, error), StatusChip, Skeleton, EmptyState, ErrorState, BottomSheet, BottomTabBar.
+Components: AppButton (primary, reversed, outline, ghost), TextField (default, focused, error), StatusChip, Skeleton, EmptyState, ErrorState, Card (sage, forest), IconButton, Avatar, BottomTabBar.
 
-Design fixes applied in code: the export says "Sika", "USDC", "SK-" references and "AirtelTigo". The app uses "Kora Coin", "USDT", "KC-" references and "AT Money".
+Design fixes applied in code: the UX Pilot export says "Sika", "USDC", "SK-" references and "AirtelTigo". The app uses "Kora Coin", "USDT", "KC-" references and "AT Money".
 
 Performance: many users have low-end Android phones and weak connections. Include loading, offline and error states.
 
 ## 6. Navigation
-Bottom tabs: Home, Markets, Scan (center, lime button), Activity, Profile, in a floating pill bar. Native-style stacks, bottom sheets and modals.
+Bottom tabs: Home, Markets, Scan (center, forest button with lime icon), Activity, Profile, in a floating white pill bar. Native-style stacks, bottom sheets and modals.
 
 ## 7. The 51 screens
 Onboarding and auth (1-12): 1 Splash; 2 Welcome ("Your money. Your way."); 3 Phone number (+233); 4 OTP; 5 Create PIN; 6 Confirm PIN; 7 Face ID; 8 KYC personal details; 9 KYC Ghana Card number and photo; 10 KYC selfie; 11 KYC review and submit; 12 KYC status (pending, approved, rejected).

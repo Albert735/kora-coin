@@ -13,12 +13,12 @@ export function HomeHeader({ fullName, onNotificationsPress }: HomeHeaderProps) 
     <View className="flex-row items-center">
       <Avatar name={fullName} />
       <View className="ml-3 flex-1">
-        <AppText variant="caption" tone="muted">
+        <AppText variant="caption" tone="body">
           Akwaaba 👋
         </AppText>
-        <AppText className="font-bold">{fullName}</AppText>
+        <AppText weight="semibold">{fullName}</AppText>
       </View>
-      <IconButton icon="notifications-outline" label="Notifications" onPress={onNotificationsPress} />
+      <IconButton icon="notifications-outline" label="Notifications" size={44} onPress={onNotificationsPress} />
     </View>
   );
 }

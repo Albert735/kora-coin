@@ -6,9 +6,9 @@ import { cn } from "@/utils/cn";
 import { AppText } from "./AppText";
 
 const chipStyles: Record<TransactionStatus, { container: string; tone: "success" | "warning" | "error"; label: string }> = {
-  completed: { container: "bg-success/15", tone: "success", label: "Completed" },
-  pending: { container: "bg-warning/15", tone: "warning", label: "Pending" },
-  failed: { container: "bg-error/15", tone: "error", label: "Failed" },
+  completed: { container: "bg-success/10", tone: "success", label: "Completed" },
+  pending: { container: "bg-warning/10", tone: "warning", label: "Pending" },
+  failed: { container: "bg-error/10", tone: "error", label: "Failed" },
 };
 
 /** Small colored pill: Completed, Pending or Failed. */

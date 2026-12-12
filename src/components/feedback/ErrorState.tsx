@@ -16,13 +16,15 @@ type ErrorStateProps = {
 export function ErrorState({ title = "Something went wrong", onRetry, className }: ErrorStateProps) {
   return (
     <View className={cn("items-center py-8", className)}>
-      <View className="h-16 w-16 items-center justify-center rounded-full bg-error/15">
-        <Ionicons name="warning" size={26} color={colors.error} />
+      <View className="h-14 w-14 items-center justify-center rounded-full bg-error/10">
+        <Ionicons name="warning-outline" size={24} color={colors.error} />
       </View>
-      <AppText className="mt-4 font-bold">{title}</AppText>
+      <AppText weight="semibold" className="mt-4">
+        {title}
+      </AppText>
       {onRetry ? (
         <Pressable accessibilityRole="button" onPress={onRetry} className="mt-2 px-4 py-2">
-          <AppText tone="accent" className="font-bold">
+          <AppText tone="forest" weight="semibold" className="underline">
             Try again
           </AppText>
         </Pressable>
