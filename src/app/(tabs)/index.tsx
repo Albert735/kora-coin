@@ -29,7 +29,12 @@ export default function HomeScreen() {
       </View>
 
       <View className="mt-3">
-        <ActionTiles onPress={(action) => (action === "send" ? router.push("/send") : null)} />
+        <ActionTiles
+          onPress={(action) => {
+            if (action === "send") router.push("/send");
+            if (action === "receive") router.push("/receive");
+          }}
+        />
       </View>
 
       <View className="mt-3">
@@ -37,7 +42,11 @@ export default function HomeScreen() {
       </View>
 
       <View className="mt-3">
-        <RecentTransactions transactions={wallet.transactions} onSeeAllPress={() => router.navigate("/activity")} />
+        <RecentTransactions
+          transactions={wallet.transactions}
+          onSeeAllPress={() => router.navigate("/activity")}
+          onTransactionPress={(tx) => router.push({ pathname: "/transaction/[id]", params: { id: tx.id } })}
+        />
       </View>
     </ScreenContainer>
   );

@@ -34,7 +34,13 @@ export function useWallet() {
         ...MOCK_USER,
         firstName: session.firstName || MOCK_USER.firstName,
         lastName: session.lastName || MOCK_USER.lastName,
+        // Demo: the @username is made from the name, e.g. "kofi.asante".
+        username: session.firstName
+          ? `${session.firstName}.${session.lastName}`.toLowerCase().replace(/[^a-z0-9.]/g, "")
+          : MOCK_USER.username,
         phone: session.phone ? formatInternationalPhone(session.phone) : MOCK_USER.phone,
+        /** 9 local digits. */
+        localPhone: session.phone || "241234567",
       },
       balances,
       rates,

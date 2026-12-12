@@ -119,8 +119,8 @@ Home screen content (the style anchor, screen 13), top to bottom: greeting "Good
 
 ## 9. Current status
 - Decided: concept, scope, regulatory framing, design style, the 51-screen list.
-- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo), wallet store (balances and history saved on the phone), Send flow (Kora Coin or Mobile Money, safe recipient search, MoMo network detection and name check, amount with asset switch and fee, review with first-time warning and note, PIN sheet, success receipt with share).
-- Next: Receive (QR and number), then Activity list and transaction details.
+- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo), wallet store (balances and history saved on the phone), Send flow (Kora Coin or Mobile Money, safe recipient search, MoMo network detection and name check, amount with asset switch and fee, review with first-time warning and note, PIN sheet, success receipt with share), Receive (QR code, copy username/number, request an amount, share), Activity tab (filters, grouped by day) with transaction details (receipt, share, send again), Scan tab (camera permission states, reads Kora Coin pay codes and opens Send with the amount filled in; demo sample code).
+- Next: Add money and Cash out (Mobile Money), then Convert and Markets.
 
 ## 10. What I want from you next
 1. Set up this project folder with this note as `PROJECT.md`.

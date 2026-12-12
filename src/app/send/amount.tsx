@@ -1,11 +1,11 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
 import { ScreenContainer, TopBar } from "@/components/layout";
 import { AppButton, NumberPad } from "@/components/ui";
 import { ASSETS, MOMO_NETWORKS } from "@/data/mock";
-import { AmountDisplay, AssetSwitcher, RecipientPill, useRecipientFromParams } from "@/features/send";
+import { AmountDisplay, AssetSwitcher, RecipientPill, toRecipientParams, useRecipientFromParams } from "@/features/send";
 import { useWallet } from "@/hooks/useWallet";
 import type { AssetCode } from "@/types/wallet";
 import { applyAmountKey, parseAmount } from "@/utils/amountInput";
@@ -14,10 +14,12 @@ import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
 /** Send, step 2 (screen 24): how much, and from which asset. */
 export default function EnterAmountScreen() {
-  const { recipient, params } = useRecipientFromParams();
+  const { recipient } = useRecipientFromParams();
+  // A scanned "pay me" code can arrive with an amount and asset already filled in.
+  const requested = useLocalSearchParams<{ amount?: string; asset?: AssetCode }>();
   const { balances, rates } = useWallet();
-  const [asset, setAsset] = useState<AssetCode>("USDT");
-  const [typed, setTyped] = useState("");
+  const [asset, setAsset] = useState<AssetCode>(requested.asset ?? "USDT");
+  const [typed, setTyped] = useState(requested.amount ?? "");
 
   if (!recipient) return null;
 
@@ -50,7 +52,7 @@ export default function EnterAmountScreen() {
         <AppButton
           title="Review"
           disabled={amount <= 0 || tooMuch}
-          onPress={() => router.push({ pathname: "/send/review", params: { ...params, asset, amount: typed } })}
+          onPress={() => router.push({ pathname: "/send/review", params: { ...toRecipientParams(recipient), asset, amount: typed } })}
         />
       }
     >

@@ -6,6 +6,7 @@ export { BottomSheet } from "./BottomSheet";
 export { Card } from "./Card";
 export { Chip } from "./Chip";
 export { CodeBoxes } from "./CodeBoxes";
+export { DetailRows, type DetailRow } from "./DetailRows";
 export { IconButton, IconCircle, type IconName } from "./IconButton";
 export { NumberPad } from "./NumberPad";
 export { PinDots } from "./PinDots";

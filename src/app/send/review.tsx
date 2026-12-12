@@ -4,16 +4,14 @@ import { View } from "react-native";
 
 import { NoticeBox } from "@/components/feedback";
 import { ScreenContainer, TopBar } from "@/components/layout";
-import { AppButton, AppText, Avatar, Card, IconCircle, TextField, TicketDivider } from "@/components/ui";
+import { AppButton, AppText, Avatar, Card, DetailRows, IconCircle, TextField, TicketDivider, type DetailRow } from "@/components/ui";
 import { ASSETS } from "@/data/mock";
 import {
   ConfirmPinSheet,
-  DetailRows,
   FirstTimeWarning,
   VerifiedName,
   describeRecipient,
   useRecipientFromParams,
-  type DetailRow,
 } from "@/features/send";
 import { useWallet } from "@/hooks/useWallet";
 import type { AssetCode } from "@/types/wallet";

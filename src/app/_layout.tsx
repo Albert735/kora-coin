@@ -34,6 +34,8 @@ function RootStack() {
         <Stack.Protected guard={isOnboarded} redirectTo="/welcome">
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="send" />
+          <Stack.Screen name="receive" />
+          <Stack.Screen name="transaction/[id]" />
         </Stack.Protected>
         <Stack.Protected guard={!isOnboarded} redirectTo="/">
           <Stack.Screen name="(onboarding)" />

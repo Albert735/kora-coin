@@ -14,7 +14,7 @@ export type RecipientParams = {
   name?: string;
 };
 
-export function toRecipientParams(recipient: SendRecipient): RecipientParams {
+export function toRecipientParams(recipient: SendRecipient): Record<string, string> {
   return recipient.kind === "kora"
     ? { kind: "kora", recipientId: recipient.contact.id }
     : { kind: "momo", phone: recipient.wallet.phone, network: recipient.wallet.network, name: recipient.wallet.registeredName };

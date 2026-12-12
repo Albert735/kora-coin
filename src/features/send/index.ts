@@ -2,7 +2,6 @@ export { AmountDisplay } from "./AmountDisplay";
 export { AssetSwitcher } from "./AssetSwitcher";
 export { ConfirmPinSheet } from "./ConfirmPinSheet";
 export { ContactRow } from "./ContactRow";
-export { DetailRows, type DetailRow } from "./DetailRows";
 export { FirstTimeWarning } from "./FirstTimeWarning";
 export { KoraRecipientPicker } from "./KoraRecipientPicker";
 export { MomoRecipientForm } from "./MomoRecipientForm";

@@ -1,13 +1,13 @@
 import { View } from "react-native";
 
-import { AppText } from "@/components/ui";
+import { AppText } from "./AppText";
 import { cn } from "@/utils/cn";
 
 export type DetailRow = {
   label: string;
   value: string;
   /** Color of the value: "accent" for "Free", "success" for "Completed". */
-  tone?: "primary" | "accent" | "success" | "warning";
+  tone?: "primary" | "secondary" | "accent" | "success" | "warning";
   /** Monospace-style figures for references. */
   numeric?: boolean;
 };
