@@ -1,2 +1,2 @@
-export { brandGradient, colors, lightColors } from "./colors";
+export { balanceGradient, colors } from "./colors";
 export { layout } from "./layout";

@@ -40,39 +40,29 @@ The client wants users to be able to share virtual assets such as USDT and Bitco
 - This is general information, not legal advice. A real launch needs a Ghanaian fintech lawyer.
 
 ## 5. Design direction (from UX Pilot)
-Overall: Apple Wallet x Apple Cash x modern African fintech, with a SUBTLE blockchain identity. It should feel native to iOS, trustworthy, and easy for someone who has never used crypto.
+Source: `designs/uxpilot-export-2026-12-12.pdf` (page 16 is the design system). Tokens live in `src/theme/colors.js`.
 
-Principles: clarity over decoration, one primary action per screen, consistent components, progressive disclosure, fee transparency. Do not make everything a glass card. No neon overload, no trading-terminal look.
+Overall: dark forest-green fintech, calm and trustworthy, easy for someone who has never used crypto. Solid surfaces (no heavy blur), one gradient only (the balance card).
 
-Dark theme (primary):
-- Background #0B0D12
-- Surface #151821
-- Secondary surface #1C202B
-- Elevated surface #242936
-- Text #FFFFFF, secondary #A1A8B7, tertiary #70798A
-- Separator rgba(255,255,255,0.08)
-- Accent #8B78FF
-- Cyan #22D3EE (brand gradient and chart lines only)
-- Success #34C759, Error #FF453A, Warning #F5B544
+Colors:
+- Background "ink" #111F06, surface "forest" #163300
+- Primary "lime" #9FE870 (main buttons, active tab, links), text on lime #111F06
+- Text "mint" #E2F6D5, muted text = mint at 55%
+- Success #10B981, Warning #F59E0B, Error #EF4444
+- Asset colors (icons only): GH₵ gold, USDT #26A17B, BTC #F7931A
 
-Light theme (needed for Home, Markets, Enter Amount): background #F5F5F7, surface #FFFFFF, text #17171A, secondary text #777780, accent #6955E8.
+Type (SF Pro on iOS, system on Android): Display 44-48/800, Title 30/800, Heading 18/700, Body 16/500, Caption 12/500. Monospace for BTC amounts, references and hashes.
 
-Asset colors (icons, indicators and charts only): GH₵ warm gold, USDT #26A17B, BTC #F7931A.
+Shape: pill buttons, 24pt card radius, 28pt for the balance card and tab bar, 16pt inputs, 56pt controls, 20pt screen margins.
 
-Blockchain identity (subtle):
-- Monospace font for reference IDs, hashes and fees
-- Faint node-and-line pattern on the Welcome screen and behind the Home balance
-- Shield, lock and "secured" badges on confirm and success screens
-- Violet-to-cyan gradient only on the brand mark, the Scan tab button and chart lines
+Components from the design system: Button (primary, secondary outline, ghost, disabled), TextField (default, focused, error), StatusChip, Skeleton, EmptyState, ErrorState, BottomSheet, BottomTabBar.
 
-Type: SF Pro on iOS, Inter on Android. Balance 36-42pt semibold, titles 30-34pt bold, body 15-17pt, captions 11-12pt, tabular numerals for money.
+Design fixes applied in code: the export says "Sika", "USDC", "SK-" references and "AirtelTigo". The app uses "Kora Coin", "USDT", "KC-" references and "AT Money".
 
-Layout: 8pt grid, 20pt screen margins, 20pt card radius, 16pt button radius, 14pt input radius, 54-56pt buttons and inputs.
-
-Performance: many users have low-end Android phones and weak connections. Avoid heavy blur and use solid surfaces as a fallback. Include loading, offline and error states.
+Performance: many users have low-end Android phones and weak connections. Include loading, offline and error states.
 
 ## 6. Navigation
-Bottom tabs: Home, Markets, Scan (center, emphasized with the brand gradient), Activity, Profile. Native-style stacks, bottom sheets and modals.
+Bottom tabs: Home, Markets, Scan (center, lime button), Activity, Profile, in a floating pill bar. Native-style stacks, bottom sheets and modals.
 
 ## 7. The 51 screens
 Onboarding and auth (1-12): 1 Splash; 2 Welcome ("Your money. Your way."); 3 Phone number (+233); 4 OTP; 5 Create PIN; 6 Confirm PIN; 7 Face ID; 8 KYC personal details; 9 KYC Ghana Card number and photo; 10 KYC selfie; 11 KYC review and submit; 12 KYC status (pending, approved, rejected).
@@ -108,8 +98,8 @@ Home screen content (the style anchor, screen 13), top to bottom: greeting "Good
 
 ## 9. Current status
 - Decided: concept, scope, regulatory framing, design style, the 51-screen list.
-- In progress: generating designs in UX Pilot, one screen at a time (the tool makes one screen per prompt). I'm building the Home screen first as the style anchor, then continuing in batches by section. I'll attach Dribbble images as style references.
-- Not started: the Expo project, the design-token file, the mock data.
+- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), design tokens, base components, mock data, tab bar, Home screen.
+- Next: the other screens from the UX Pilot export, then a wallet store so sends and conversions change balances.
 
 ## 10. What I want from you next
 1. Set up this project folder with this note as `PROJECT.md`.

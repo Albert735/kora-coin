@@ -2,27 +2,18 @@ export declare const colors: {
   background: string;
   surface: string;
   "surface-raised": string;
-  "surface-elevated": string;
+  border: string;
+  primary: string;
+  "on-primary": string;
   "text-primary": string;
-  "text-secondary": string;
-  "text-tertiary": string;
-  separator: string;
-  accent: string;
-  cyan: string;
+  "text-muted": string;
+  "text-faint": string;
   success: string;
-  error: string;
   warning: string;
+  error: string;
   cedi: string;
   usdt: string;
   btc: string;
 };
 
-export declare const lightColors: {
-  background: string;
-  surface: string;
-  "text-primary": string;
-  "text-secondary": string;
-  accent: string;
-};
-
-export declare const brandGradient: [string, string];
+export declare const balanceGradient: [string, string, string];
