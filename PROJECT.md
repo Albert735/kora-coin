@@ -61,7 +61,7 @@ Patterns:
 - Arrow link: outlined arrow capsule + orange text ("→ See all")
 - Ticket cards with dashed divider and notches (balance, review, receipt)
 - Primary button: solid orange pill, white text; secondary: quiet grey pill with hairline
-- Floating off-black tab bar: icons with labels, active tab brighter with a tiny orange marker
+- Floating pill tab bar: each tab is an icon in a circle; the active tab grows into a pill with a soft orange wash, orange outline and its label
 - Welcome: two tilted plates floating on black with an orange mark, then "Kora Coin" low on the screen in orange with a short promise
 
 Design fixes applied in code: the UX Pilot export says "Sika", "USDC", "SK-" references and "AirtelTigo". The app uses "Kora Coin", "USDT", "KC-" references and "AT Money".
@@ -83,7 +83,7 @@ Anti-impersonation and privacy rules:
 - Every send is confirmed with the PIN.
 
 ## 6. Navigation
-Bottom tabs: Home, Markets, Scan, Activity, Profile, in a floating off-black bar (active tab brighter with an orange marker). Native-style stacks, bottom sheets and modals.
+Bottom tabs: Home, Markets, Scan, Activity, Profile, in a floating pill bar (the active tab becomes an orange-outlined pill with its label). Native-style stacks, bottom sheets and modals.
 
 ## 7. The 51 screens
 Onboarding and auth (1-12): 1 Splash; 2 Welcome ("Your money. Your way."); 3 Phone number (+233); 4 OTP; 5 Create PIN; 6 Confirm PIN; 7 Face ID; 8 KYC personal details; 9 KYC Ghana Card number and photo; 10 KYC selfie; 11 KYC review and submit; 12 KYC status (pending, approved, rejected).
