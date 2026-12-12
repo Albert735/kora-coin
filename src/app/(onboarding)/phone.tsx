@@ -3,7 +3,8 @@ import { useState } from "react";
 
 import { ScreenContainer } from "@/components/layout";
 import { AppButton, AppText } from "@/components/ui";
-import { OnboardingHeader, PhoneNumberField, StepTitle } from "@/features/onboarding";
+import { PhoneNumberField } from "@/components/wallet";
+import { OnboardingHeader, StepTitle } from "@/features/onboarding";
 import { useSession } from "@/store/SessionProvider";
 import { validateGhanaPhone } from "@/utils/phone";
 
@@ -43,6 +44,9 @@ export default function PhoneScreen() {
         subtitle="We'll send a 6-digit code to check it's you."
       />
       <PhoneNumberField
+        className="mt-8"
+        autoFocus
+        hint="Use the number registered with your Mobile Money wallet."
         value={phone}
         onChange={(value) => {
           setPhone(value);

@@ -2,17 +2,21 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { ASSETS, MOCK_BALANCES, MOCK_RATES, MOCK_TRANSACTIONS } from "@/data/mock";
-import type { AssetCode, Balances, Contact, Rates, Transaction } from "@/types/wallet";
+import type { AssetCode, Balances, Contact, MomoRecipient, Rates, Transaction } from "@/types/wallet";
+import { quoteMomoSend } from "@/utils/fees";
 
 /**
  * The demo wallet: balances and transaction history, saved on the phone.
  * Sending updates the numbers instantly. Test funds only: nothing touches real money or a blockchain.
  */
 
+/** Where the money goes: another Kora Coin user, or someone's Mobile Money wallet. */
+export type SendRecipient = { kind: "kora"; contact: Contact } | { kind: "momo"; wallet: MomoRecipient };
+
 type SendInput = {
   asset: AssetCode;
   amount: number;
-  recipient: Contact;
+  recipient: SendRecipient;
   note?: string;
 };
 
@@ -25,6 +29,8 @@ type WalletValue = {
   rates: Rates;
   send: (input: SendInput) => Promise<SendResult>;
   getTransaction: (id: string) => Transaction | undefined;
+  /** True if you have sent to this person or wallet before (used for the first-time warning). */
+  hasSentTo: (recipient: SendRecipient) => boolean;
   /** Back to the starting balances and history (Profile → Reset demo). */
   resetWallet: () => Promise<void>;
 };
@@ -82,23 +88,38 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     async ({ asset, amount, recipient, note }: SendInput): Promise<SendResult> => {
       await new Promise((resolve) => setTimeout(resolve, SEND_DELAY_MS));
       if (!(amount > 0)) return { ok: false, error: "Enter an amount to send" };
-      if (amount > balances[asset]) return { ok: false, error: "Not enough balance" };
 
-      const transaction: Transaction = {
+      const base = {
         id: `tx-${Date.now()}`,
-        type: "sent",
-        status: "completed",
-        title: recipient.name,
+        status: "completed" as const,
         asset,
         amount,
-        fee: 0, // transfers between Kora Coin users are free
         createdAt: new Date(),
         reference: makeReference(),
-        counterparty: recipient,
         note: note?.trim() || undefined,
       };
 
-      setBalances((current) => ({ ...current, [asset]: roundTo(current[asset] - amount, ASSETS[asset].decimals) }));
+      let transaction: Transaction;
+      if (recipient.kind === "kora") {
+        // Transfers between Kora Coin users are free.
+        transaction = { ...base, type: "sent", title: recipient.contact.name, fee: 0, counterparty: recipient.contact };
+      } else {
+        const quote = quoteMomoSend(asset, amount, MOCK_RATES);
+        transaction = {
+          ...base,
+          type: "sent-momo",
+          title: recipient.wallet.registeredName,
+          fee: roundTo(quote.fee, ASSETS[asset].decimals),
+          momo: recipient.wallet,
+          receivedCedis: roundTo(quote.receiveCedis, 2),
+          rate: quote.rate,
+        };
+      }
+
+      const totalDebit = transaction.amount + transaction.fee;
+      if (totalDebit > balances[asset] + 1e-9) return { ok: false, error: "Not enough balance (including the fee)" };
+
+      setBalances((current) => ({ ...current, [asset]: roundTo(current[asset] - totalDebit, ASSETS[asset].decimals) }));
       setTransactions((current) => [transaction, ...current]);
       return { ok: true, transaction };
     },
@@ -107,6 +128,16 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   const getTransaction = useCallback((id: string) => transactions.find((tx) => tx.id === id), [transactions]);
 
+  const hasSentTo = useCallback(
+    (recipient: SendRecipient) =>
+      transactions.some((tx) =>
+        recipient.kind === "kora"
+          ? tx.type === "sent" && tx.counterparty?.id === recipient.contact.id
+          : tx.type === "sent-momo" && tx.momo?.phone === recipient.wallet.phone,
+      ),
+    [transactions],
+  );
+
   const resetWallet = useCallback(async () => {
     await AsyncStorage.removeItem(STORAGE_KEY).catch(() => {});
     setBalances(MOCK_BALANCES);
@@ -114,8 +145,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<WalletValue>(
-    () => ({ isReady, balances, transactions, rates: MOCK_RATES, send, getTransaction, resetWallet }),
-    [isReady, balances, transactions, send, getTransaction, resetWallet],
+    () => ({ isReady, balances, transactions, rates: MOCK_RATES, send, getTransaction, hasSentTo, resetWallet }),
+    [isReady, balances, transactions, send, getTransaction, hasSentTo, resetWallet],
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;

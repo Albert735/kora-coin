@@ -26,7 +26,7 @@ export function useWallet() {
     );
     const inUsdt = (tx: Transaction) => (tx.amount * priceInCedis[tx.asset]) / priceInCedis.USDT;
     const monthIn = thisMonth.filter((tx) => tx.type === "received" || tx.type === "deposit").reduce((s, tx) => s + inUsdt(tx), 0);
-    const monthOut = thisMonth.filter((tx) => tx.type === "sent" || tx.type === "cash-out").reduce((s, tx) => s + inUsdt(tx), 0);
+    const monthOut = thisMonth.filter((tx) => tx.type === "sent" || tx.type === "sent-momo" || tx.type === "cash-out").reduce((s, tx) => s + inUsdt(tx), 0);
 
     return {
       // The name and number entered during onboarding, falling back to the demo user.
@@ -48,6 +48,7 @@ export function useWallet() {
       monthName: now.toLocaleDateString("en-GB", { month: "long" }),
       send: store.send,
       getTransaction: store.getTransaction,
+      hasSentTo: store.hasSentTo,
     };
   }, [store, session.firstName, session.lastName, session.phone]);
 }

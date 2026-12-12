@@ -21,17 +21,37 @@ export type Rates = {
   change24h: Record<AssetCode, number>;
 };
 
-export type TransactionType = "sent" | "received" | "converted" | "deposit" | "cash-out";
+export type TransactionType =
+  | "sent" // to another Kora Coin user
+  | "sent-momo" // to someone else's Mobile Money wallet
+  | "received"
+  | "converted"
+  | "deposit" // Mobile Money into Kora Coin
+  | "cash-out"; // Kora Coin to your own Mobile Money
 
 export type TransactionStatus = "completed" | "pending" | "failed";
 
-/** Someone you can send to. All demo contacts are Kora Coin users. */
+/** A Kora Coin user you can send to. */
 export type Contact = {
   id: string;
+  /** Legal name from their Ghana Card. This is what's shown before you send, never a nickname. */
   name: string;
   username: string;
   /** 9 local digits, e.g. "205550142". */
   phone: string;
+  /** Identity checked with the Ghana Card. */
+  isVerified: boolean;
+};
+
+export type MomoNetwork = "MTN" | "TELECEL" | "AT";
+
+/** Someone's Mobile Money wallet. */
+export type MomoRecipient = {
+  network: MomoNetwork;
+  /** 9 local digits. */
+  phone: string;
+  /** Name registered on the wallet with the network. */
+  registeredName: string;
 };
 
 export type Transaction = {
@@ -45,8 +65,13 @@ export type Transaction = {
   fee: number;
   createdAt: Date;
   reference: string;
-  /** The other person, for sends and receives. */
+  /** The other person, for Kora Coin sends and receives. */
   counterparty?: Contact;
+  /** The wallet, for sends to Mobile Money. */
+  momo?: MomoRecipient;
+  /** Cedis the Mobile Money wallet received, and the rate used. */
+  receivedCedis?: number;
+  rate?: number;
   /** Optional message, e.g. "Lunch · Friday". */
   note?: string;
 };

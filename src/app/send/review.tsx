@@ -4,30 +4,32 @@ import { View } from "react-native";
 
 import { NoticeBox } from "@/components/feedback";
 import { ScreenContainer, TopBar } from "@/components/layout";
-import { AppButton, AppText, Avatar, Card, TextField, TicketDivider } from "@/components/ui";
-import { ASSETS, MOCK_CONTACTS } from "@/data/mock";
-import { ConfirmPinSheet, DetailRows } from "@/features/send";
+import { AppButton, AppText, Avatar, Card, IconCircle, TextField, TicketDivider } from "@/components/ui";
+import { ASSETS } from "@/data/mock";
+import {
+  ConfirmPinSheet,
+  DetailRows,
+  FirstTimeWarning,
+  VerifiedName,
+  describeRecipient,
+  useRecipientFromParams,
+  type DetailRow,
+} from "@/features/send";
 import { useWallet } from "@/hooks/useWallet";
 import type { AssetCode } from "@/types/wallet";
 import { parseAmount } from "@/utils/amountInput";
+import { quoteMomoSend } from "@/utils/fees";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
-import { formatInternationalPhone } from "@/utils/phone";
 
 /** Send, step 3 (screen 26): check everything, add a note, confirm with PIN. */
 export default function ReviewTransferScreen() {
-  const params = useLocalSearchParams<{ recipientId: string; asset: AssetCode; amount: string }>();
-  const recipient = MOCK_CONTACTS.find((c) => c.id === params.recipientId);
-  const asset = params.asset;
-  const amount = parseAmount(params.amount);
-  const { rates, send } = useWallet();
+  const { recipient } = useRecipientFromParams();
+  const { asset, amount: amountParam } = useLocalSearchParams<{ asset: AssetCode; amount: string }>();
+  const amount = parseAmount(amountParam);
+  const { rates, send, hasSentTo } = useWallet();
   const [note, setNote] = useState("");
   const [isPinOpen, setIsPinOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const decimals = ASSETS[asset]?.decimals ?? 2;
-  const unit = ASSETS[asset]?.unit || "GH₵";
-  const amountText = asset === "GHS" ? formatCedis(amount) : `${formatAmount(amount, decimals)} ${unit}`;
-  const cedis = amount * (rates.priceInCedis[asset] ?? 1);
 
   const onConfirmed = useCallback(async () => {
     if (!recipient) return;
@@ -42,61 +44,88 @@ export default function ReviewTransferScreen() {
 
   if (!recipient || !ASSETS[asset]) return null;
 
-  const firstName = recipient.name.split(" ")[0];
+  const info = describeRecipient(recipient);
+  const isMomo = recipient.kind === "momo";
+  const isFirstTime = !hasSentTo(recipient);
+  const decimals = ASSETS[asset].decimals;
+  const unit = ASSETS[asset].unit || "GH₵";
+  const money = (value: number) => (asset === "GHS" ? formatCedis(value) : `${formatAmount(value, decimals)} ${unit}`);
+
+  const quote = isMomo ? quoteMomoSend(asset, amount, rates) : null;
+  const total = quote ? quote.totalDebit : amount;
+
+  const rows: DetailRow[] = quote
+    ? [
+        { label: "From", value: `${asset === "GHS" ? "Cedi" : unit} wallet` },
+        { label: "To", value: info.destination },
+        ...(asset === "GHS" ? [] : [{ label: "Rate", value: `1 ${unit} = ${formatCedis(quote.rate)}`, numeric: true }]),
+        { label: "They receive", value: formatCedis(quote.receiveCedis), numeric: true, tone: "accent" as const },
+        { label: "Fee (1%)", value: money(quote.fee), numeric: true },
+        { label: "Arrives", value: "Within a few minutes" },
+      ]
+    : [
+        { label: "From", value: `${asset === "GHS" ? "Cedi" : unit} wallet` },
+        { label: "Amount", value: money(amount), numeric: true },
+        { label: "Transfer fee", value: "Free", tone: "accent" },
+        { label: "Arrives", value: "Instantly" },
+      ];
 
   return (
     <ScreenContainer
-      footer={<AppButton title={`Send ${amountText}`} icon="lock-closed-outline" onPress={() => setIsPinOpen(true)} />}
+      footer={<AppButton title={`Send ${money(total)}`} icon="lock-closed-outline" onPress={() => setIsPinOpen(true)} />}
     >
       <TopBar title="Review transfer" />
 
       <Card className="mt-5 p-5">
         <View className="items-center">
-          <Avatar name={recipient.name} size={60} />
-          <AppText weight="semibold" className="mt-3" style={{ fontSize: 18, lineHeight: 24 }}>
-            {recipient.name}
-          </AppText>
+          {isMomo ? <IconCircle icon="phone-portrait-outline" size={60} /> : <Avatar name={info.name} size={60} />}
+          <VerifiedName name={info.name} isVerified={info.isVerified} size={18} className="mt-3" />
           <AppText variant="small" tone="secondary">
-            @{recipient.username} · {formatInternationalPhone(recipient.phone)}
+            {info.subtitle}
           </AppText>
+          {isMomo ? (
+            <AppText variant="caption" tone="secondary" className="mt-0.5">
+              Name checked with the network
+            </AppText>
+          ) : null}
           <AppText variant="amount-md" numeric className="mt-4" style={{ fontSize: 48, lineHeight: 54 }}>
-            {amountText}
+            {money(amount)}
           </AppText>
           {asset !== "GHS" ? (
             <AppText tone="secondary" numeric>
-              ≈ {formatCedis(cedis)}
+              ≈ {formatCedis(amount * rates.priceInCedis[asset])}
             </AppText>
           ) : null}
         </View>
 
         <TicketDivider className="-mx-5 my-5" />
-
-        <DetailRows
-          rows={[
-            { label: "From", value: `${asset === "GHS" ? "Cedi" : unit} wallet` },
-            { label: "Amount", value: amountText, numeric: true },
-            { label: "Transfer fee", value: "Free", tone: "accent" },
-            { label: "Arrives", value: "Instantly" },
-          ]}
-        />
+        <DetailRows rows={rows} />
         <View className="my-4 h-px bg-border-strong" />
-        <DetailRows rows={[{ label: "Total", value: amountText, numeric: true }]} />
+        <DetailRows rows={[{ label: "Total from your wallet", value: money(total), numeric: true }]} />
       </Card>
+
+      {isFirstTime ? <FirstTimeWarning firstName={info.firstName} className="mt-4" /> : null}
 
       <TextField
         className="mt-4"
         icon="chatbubble-outline"
         value={note}
         onChangeText={setNote}
-        placeholder={`Add a note for ${firstName} (optional)`}
+        placeholder={`Add a note for ${info.firstName} (optional)`}
         maxLength={60}
         returnKeyType="done"
       />
 
-      <NoticeBox
-        className="mt-4"
-        message="Transfers to Kora Coin users arrive instantly and can't be reversed. Check the name before you send."
-      />
+      {!isFirstTime ? (
+        <NoticeBox
+          className="mt-4"
+          message={
+            isMomo
+              ? "Mobile Money transfers can't be reversed once the network accepts them."
+              : "Transfers to Kora Coin users arrive instantly and can't be reversed."
+          }
+        />
+      ) : null}
       <AppText variant="caption" tone="faint" className="mt-3 text-center">
         Transfers may be subject to identity checks as required by Ghana law.
       </AppText>
@@ -108,7 +137,7 @@ export default function ReviewTransferScreen() {
 
       <ConfirmPinSheet
         visible={isPinOpen}
-        summary={`Send ${amountText} to ${firstName}`}
+        summary={`Send ${money(total)} to ${info.firstName}${isMomo ? ` (${info.destination})` : ""}`}
         onClose={() => setIsPinOpen(false)}
         onConfirmed={onConfirmed}
       />

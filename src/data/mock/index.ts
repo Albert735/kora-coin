@@ -1,3 +1,4 @@
 export { ASSET_ORDER, ASSETS } from "./assets";
-export { MOCK_CONTACTS, RECENT_CONTACT_IDS } from "./contacts";
+export { ALL_KORA_USERS, KORA_DIRECTORY, MOCK_CONTACTS, RECENT_CONTACT_IDS, RESERVED_USERNAME_WORDS } from "./contacts";
+export { lookUpMomoName, MOMO_FEE_RATE, MOMO_MIN_FEE_CEDIS, MOMO_NETWORKS, MOMO_ORDER } from "./momo";
 export { MOCK_BALANCES, MOCK_RATES, MOCK_TRANSACTIONS, MOCK_USER } from "./wallet";

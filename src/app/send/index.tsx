@@ -1,70 +1,64 @@
 import { router } from "expo-router";
-import { useMemo, useState } from "react";
+import { useCallback, useState } from "react";
 import { View } from "react-native";
 
 import { ScreenContainer, TopBar } from "@/components/layout";
-import { AppButton, TextField } from "@/components/ui";
-import { MOCK_CONTACTS, RECENT_CONTACT_IDS } from "@/data/mock";
-import { ContactList, RecentContacts } from "@/features/send";
-import type { Contact } from "@/types/wallet";
+import { AppButton, SegmentedControl } from "@/components/ui";
+import { KoraRecipientPicker, MomoRecipientForm, toRecipientParams } from "@/features/send";
+import type { SendRecipient } from "@/store/WalletProvider";
+import type { Contact, MomoRecipient } from "@/types/wallet";
 
-/** Send, step 1 (screen 23): choose who to send to. */
+type Destination = "kora" | "momo";
+
+/** Send, step 1 (screen 23): to a Kora Coin user, or to a Mobile Money wallet. */
 export default function SelectRecipientScreen() {
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState<Contact | null>(null);
+  const [destination, setDestination] = useState<Destination>("kora");
+  const [contact, setContact] = useState<Contact | null>(null);
+  const [wallet, setWallet] = useState<MomoRecipient | null>(null);
+  const [momoStartPhone, setMomoStartPhone] = useState("");
 
-  const recent = RECENT_CONTACT_IDS.map((id) => MOCK_CONTACTS.find((c) => c.id === id)).filter(
-    (c): c is Contact => !!c,
-  );
+  const recipient: SendRecipient | null =
+    destination === "kora" ? (contact ? { kind: "kora", contact } : null) : wallet ? { kind: "momo", wallet } : null;
 
-  const matches = useMemo(() => {
-    const q = query.trim().toLowerCase().replace(/^@/, "");
-    const digits = q.replace(/\D/g, "").replace(/^(233|0)/, "");
-    if (!q) return MOCK_CONTACTS;
-    return MOCK_CONTACTS.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.username.toLowerCase().includes(q) ||
-        (digits.length >= 3 && c.phone.includes(digits)),
-    );
-  }, [query]);
-
-  const onContinue = () => {
-    if (!selected) return;
-    router.push({ pathname: "/send/amount", params: { recipientId: selected.id } });
+  const onSendToMomo = (phone: string) => {
+    setMomoStartPhone(phone);
+    setDestination("momo");
   };
+
+  const onWalletChange = useCallback((value: MomoRecipient | null) => setWallet(value), []);
+
+  const firstName = recipient
+    ? (recipient.kind === "kora" ? recipient.contact.name : recipient.wallet.registeredName).split(" ")[0]
+    : null;
 
   return (
     <ScreenContainer
       footer={
         <AppButton
-          title={selected ? `Continue with ${selected.name.split(" ")[0]}` : "Choose someone"}
-          disabled={!selected}
-          onPress={onContinue}
+          title={firstName ? `Continue with ${firstName}` : destination === "kora" ? "Choose someone" : "Enter a number"}
+          disabled={!recipient}
+          onPress={() => recipient && router.push({ pathname: "/send/amount", params: toRecipientParams(recipient) })}
         />
       }
     >
       <TopBar title="Send money" />
 
-      <TextField
-        icon="search"
+      <SegmentedControl
         className="mt-5"
-        value={query}
-        onChangeText={setQuery}
-        placeholder="Name, @username or phone"
-        autoCapitalize="none"
-        autoCorrect={false}
-        returnKeyType="search"
+        value={destination}
+        onChange={setDestination}
+        options={[
+          { value: "kora", label: "Kora Coin" },
+          { value: "momo", label: "Mobile Money" },
+        ]}
       />
 
-      {query ? null : (
-        <View className="mt-6">
-          <RecentContacts contacts={recent} selectedId={selected?.id} onSelect={setSelected} />
-        </View>
-      )}
-
-      <View className="mt-6">
-        <ContactList contacts={matches} selectedId={selected?.id} onSelect={setSelected} query={query} />
+      <View className="mt-5">
+        {destination === "kora" ? (
+          <KoraRecipientPicker selected={contact} onSelect={setContact} onSendToMomo={onSendToMomo} />
+        ) : (
+          <MomoRecipientForm key={momoStartPhone} initialPhone={momoStartPhone} onChange={onWalletChange} />
+        )}
       </View>
     </ScreenContainer>
   );

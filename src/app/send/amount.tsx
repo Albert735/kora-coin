@@ -1,40 +1,47 @@
-import { router, useLocalSearchParams } from "expo-router";
+import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
 import { ScreenContainer, TopBar } from "@/components/layout";
 import { AppButton, NumberPad } from "@/components/ui";
-import { ASSETS, MOCK_CONTACTS } from "@/data/mock";
-import { AmountDisplay, AssetSwitcher, RecipientPill } from "@/features/send";
+import { ASSETS, MOMO_NETWORKS } from "@/data/mock";
+import { AmountDisplay, AssetSwitcher, RecipientPill, useRecipientFromParams } from "@/features/send";
 import { useWallet } from "@/hooks/useWallet";
 import type { AssetCode } from "@/types/wallet";
 import { applyAmountKey, parseAmount } from "@/utils/amountInput";
+import { quoteMomoSend } from "@/utils/fees";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
-/** Send, step 2 (screen 24): how much, and in which asset. */
+/** Send, step 2 (screen 24): how much, and from which asset. */
 export default function EnterAmountScreen() {
-  const { recipientId } = useLocalSearchParams<{ recipientId: string }>();
-  const recipient = MOCK_CONTACTS.find((c) => c.id === recipientId);
+  const { recipient, params } = useRecipientFromParams();
   const { balances, rates } = useWallet();
   const [asset, setAsset] = useState<AssetCode>("USDT");
   const [typed, setTyped] = useState("");
 
   if (!recipient) return null;
 
+  const isMomo = recipient.kind === "momo";
   const amount = parseAmount(typed);
   const available = balances[asset];
-  const tooMuch = amount > available;
   const unit = ASSETS[asset].unit || "GH₵";
 
-  // Show the value in cedis (or in USDT when sending cedis).
-  const inCedis = amount * rates.priceInCedis[asset];
-  const equivalent =
-    asset === "GHS" ? `≈ ${formatAmount(inCedis / rates.priceInCedis.USDT)} USDT` : `≈ ${formatCedis(inCedis)}`;
+  // Mobile Money: the wallet gets cedis; a 1% fee comes on top.
+  const quote = isMomo ? quoteMomoSend(asset, amount, rates) : null;
+  const totalDebit = quote ? quote.totalDebit : amount;
+  const tooMuch = totalDebit > available + 1e-9;
 
-  const onAssetChange = (next: AssetCode) => {
-    setAsset(next);
-    setTyped("");
-  };
+  const inCedis = amount * rates.priceInCedis[asset];
+  const equivalent = quote
+    ? amount > 0
+      ? `They get ${formatCedis(quote.receiveCedis)} · fee ${asset === "GHS" ? formatCedis(quote.fee) : `${formatAmount(quote.fee, ASSETS[asset].decimals)} ${unit}`}`
+      : "They receive cedis in their wallet"
+    : asset === "GHS"
+      ? `≈ ${formatAmount(inCedis / rates.priceInCedis.USDT)} USDT`
+      : `≈ ${formatCedis(inCedis)}`;
+
+  const pillName = isMomo ? recipient.wallet.registeredName : recipient.contact.name;
+  const pillDetail = isMomo ? MOMO_NETWORKS[recipient.wallet.network].name : `@${recipient.contact.username}`;
 
   return (
     <ScreenContainer
@@ -43,15 +50,13 @@ export default function EnterAmountScreen() {
         <AppButton
           title="Review"
           disabled={amount <= 0 || tooMuch}
-          onPress={() =>
-            router.push({ pathname: "/send/review", params: { recipientId: recipient.id, asset, amount: typed } })
-          }
+          onPress={() => router.push({ pathname: "/send/review", params: { ...params, asset, amount: typed } })}
         />
       }
     >
       <TopBar title="Enter amount" />
       <View className="mt-4">
-        <RecipientPill recipient={recipient} onChange={() => router.back()} />
+        <RecipientPill name={pillName} detail={pillDetail} isMomo={isMomo} onChange={() => router.back()} />
       </View>
 
       <View className="flex-1 justify-center">
@@ -60,10 +65,17 @@ export default function EnterAmountScreen() {
           asset={asset}
           available={available}
           equivalent={equivalent}
-          error={tooMuch ? `Not enough ${unit}` : null}
+          error={tooMuch ? (isMomo ? `Not enough ${unit} (including the fee)` : `Not enough ${unit}`) : null}
         />
         <View className="mt-5">
-          <AssetSwitcher value={asset} onChange={onAssetChange} />
+          <AssetSwitcher
+            value={asset}
+            options={isMomo ? ["USDT", "GHS"] : undefined}
+            onChange={(next) => {
+              setAsset(next);
+              setTyped("");
+            }}
+          />
         </View>
       </View>
 

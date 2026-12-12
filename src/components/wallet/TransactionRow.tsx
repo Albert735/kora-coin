@@ -13,6 +13,7 @@ import { StatusChip } from "../ui/StatusChip";
 
 const typeIcon: Record<TransactionType, IconName> = {
   sent: "arrow-up-outline",
+  "sent-momo": "phone-portrait-outline",
   received: "arrow-down-outline",
   converted: "swap-horizontal-outline",
   deposit: "add-outline",
@@ -21,6 +22,7 @@ const typeIcon: Record<TransactionType, IconName> = {
 
 const typeLabel: Record<TransactionType, string> = {
   sent: "Transfer",
+  "sent-momo": "Mobile Money",
   received: "Received",
   converted: "Convert",
   deposit: "Deposit",
@@ -29,7 +31,7 @@ const typeLabel: Record<TransactionType, string> = {
 
 /** People get an avatar; deposits, cash outs and conversions get an icon. */
 const PERSON_TYPES: TransactionType[] = ["sent", "received"];
-const OUTGOING: TransactionType[] = ["sent", "cash-out"];
+const OUTGOING: TransactionType[] = ["sent", "sent-momo", "cash-out"];
 
 type TransactionRowProps = {
   transaction: Transaction;

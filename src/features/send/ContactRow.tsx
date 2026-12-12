@@ -3,15 +3,23 @@ import { Pressable, View } from "react-native";
 import { AppText, Avatar } from "@/components/ui";
 import type { Contact } from "@/types/wallet";
 import { cn } from "@/utils/cn";
+import { maskPhone } from "@/utils/phone";
+
+import { VerifiedName } from "./VerifiedName";
 
 type ContactRowProps = {
   contact: Contact;
   isSelected: boolean;
   onPress: () => void;
+  /** Extra tag under the name, e.g. "Not in your contacts". */
+  tag?: string;
 };
 
-/** One person in the contact list: avatar, name, @username, and a radio. Selected rows get a lime outline. */
-export function ContactRow({ contact, isSelected, onPress }: ContactRowProps) {
+/**
+ * One person you can send to: avatar, verified legal name, @username and masked number, and a radio.
+ * Selected rows get a lime outline.
+ */
+export function ContactRow({ contact, isSelected, onPress, tag }: ContactRowProps) {
   return (
     <Pressable
       accessibilityRole="radio"
@@ -25,10 +33,15 @@ export function ContactRow({ contact, isSelected, onPress }: ContactRowProps) {
     >
       <Avatar name={contact.name} size={46} />
       <View className="flex-1">
-        <AppText weight="semibold">{contact.name}</AppText>
-        <AppText variant="small" tone="secondary">
-          @{contact.username} · Kora Coin
+        <VerifiedName name={contact.name} isVerified={contact.isVerified} />
+        <AppText variant="small" tone="secondary" numberOfLines={1}>
+          @{contact.username} · {maskPhone(contact.phone)}
         </AppText>
+        {tag ? (
+          <AppText variant="caption" tone="warning" className="mt-0.5">
+            {tag}
+          </AppText>
+        ) : null}
       </View>
       <View
         className={cn(

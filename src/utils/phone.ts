@@ -30,3 +30,8 @@ export function validateGhanaPhone(localDigits: string): string | null {
   if (!MOBILE_PREFIXES.includes(localDigits.slice(0, 2))) return "That doesn't look like a Ghana mobile number";
   return null;
 }
+
+/** "205550142" → "+233 20 ••• 0142". Used to confirm a recipient without showing their full number. */
+export function maskPhone(localDigits: string) {
+  return `+233 ${localDigits.slice(0, 2)} ••• ${localDigits.slice(-4)}`;
+}

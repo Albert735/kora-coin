@@ -1,9 +1,15 @@
 export { AmountDisplay } from "./AmountDisplay";
 export { AssetSwitcher } from "./AssetSwitcher";
 export { ConfirmPinSheet } from "./ConfirmPinSheet";
-export { ContactList } from "./ContactList";
 export { ContactRow } from "./ContactRow";
 export { DetailRows, type DetailRow } from "./DetailRows";
+export { FirstTimeWarning } from "./FirstTimeWarning";
+export { KoraRecipientPicker } from "./KoraRecipientPicker";
+export { MomoRecipientForm } from "./MomoRecipientForm";
+export { NetworkChips } from "./NetworkChips";
 export { RecentContacts } from "./RecentContacts";
 export { RecipientPill } from "./RecipientPill";
+export { describeRecipient, toRecipientParams, useRecipientFromParams, type RecipientParams } from "./sendRecipient";
+export { searchKoraUsers } from "./searchKoraUsers";
 export { SuccessBadge } from "./SuccessBadge";
+export { VerifiedName } from "./VerifiedName";

@@ -9,6 +9,7 @@ export { IconButton, IconCircle, type IconName } from "./IconButton";
 export { NumberPad } from "./NumberPad";
 export { PinDots } from "./PinDots";
 export { ProgressBar } from "./ProgressBar";
+export { SegmentedControl } from "./SegmentedControl";
 export { Skeleton } from "./Skeleton";
 export { StatusChip } from "./StatusChip";
 export { TextField } from "./TextField";

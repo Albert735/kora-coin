@@ -70,6 +70,20 @@ Design fixes applied in code: the UX Pilot export says "Sika", "USDC", "SK-" ref
 
 Performance: many users have low-end Android phones and weak connections. Gradients are light (one per screen plus the button). Include loading, offline and error states.
 
+## 5b. Sending safely (built into the Send flow)
+Two destinations on the Send screen:
+- **Kora Coin user**: instant and free; USDT, GH₵ or BTC.
+- **Mobile Money** (MTN MoMo, Telecel Cash, AT Money): the wallet receives cedis. USDT is converted at the indicative rate; a 1% fee (min GH₵ 1) is added on top. BTC can't be sent to MoMo.
+
+Anti-impersonation and privacy rules:
+- The phone number (OTP-checked) and Ghana Card are the identity; the @username is only a shortcut.
+- Before sending, the app always shows the **verified legal name** with a ✓ and a masked number (+233 20 ••• 0142), never a nickname.
+- Partial search ("ama") only looks in your own contacts. Anyone else needs their **full** phone number or **exact** @username, so users can't be browsed.
+- Usernames can't contain reserved words (kora, support, admin, official, help, staff, security). Searching one shows a "staff never ask for money" warning.
+- Mobile Money: the network is detected from the number prefix (editable), and you can only continue after the network's **name check** shows the registered name. Numbers ending 0000 show "No wallet found" in the demo.
+- First time sending to someone: a warning to confirm the name and number with them, plus a scam prompt.
+- Every send is confirmed with the PIN.
+
 ## 6. Navigation
 Bottom tabs: Home, Markets, Scan, Activity, Profile, in a floating dark pill bar (active tab shows its label). Native-style stacks, bottom sheets and modals.
 
@@ -107,7 +121,7 @@ Home screen content (the style anchor, screen 13), top to bottom: greeting "Good
 
 ## 9. Current status
 - Decided: concept, scope, regulatory framing, design style, the 51-screen list.
-- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo), wallet store (balances and history saved on the phone), Send flow (recipient search, amount with asset switch, review with note, PIN sheet, success receipt with share).
+- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo), wallet store (balances and history saved on the phone), Send flow (Kora Coin or Mobile Money, safe recipient search, MoMo network detection and name check, amount with asset switch and fee, review with first-time warning and note, PIN sheet, success receipt with share).
 - Next: Receive (QR and number), then Activity list and transaction details.
 
 ## 10. What I want from you next
