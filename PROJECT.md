@@ -56,7 +56,7 @@ Colors:
 Type: Inter only. Large titles and amounts in Light (300) with tight tracking; text in Regular; Medium only for names and labels. Hierarchy comes from size and color, not bold.
 
 Patterns:
-- Flat backgrounds, cards separated by hairlines. The one exception is the balance card: a warm orange glow rising from its top-right corner (colors in `gradients` in `src/theme/colors.js`)
+- Flat backgrounds, cards separated by hairlines. The one exception is the balance card: a soft copper → grey → steel-blue mesh gradient with white text, the same in light and dark mode (colors in `balanceGradient` in `src/theme/colors.js`)
 - Tab screen header: tiny orange square + small grey line, then a large light title
 - Arrow link: outlined arrow capsule + orange text ("→ See all")
 - Ticket cards with dashed divider and notches (balance, review, receipt)

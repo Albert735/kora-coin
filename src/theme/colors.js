@@ -69,20 +69,23 @@ const assetColors = {
 };
 
 /**
- * The only gradient in the app: the balance card. A warm orange glow rising
- * from one corner into the dark card, plus a faint opposite-corner sheen.
+ * The only gradient in the app: the balance card. A soft "mesh" of warm copper
+ * (bottom-left), misty grey (middle) and steel blue (top-right), the same in
+ * light and dark mode. Text on it is always white.
  */
-const gradients = {
-  dark: {
-    balanceBase: ["#26120A", "#140B07", "#0F1012"],
-    balanceGlow: ["rgba(255,81,2,0.55)", "rgba(255,81,2,0.12)", "rgba(255,81,2,0)"],
-    balanceSheen: ["rgba(255,255,255,0.07)", "rgba(255,255,255,0)"],
-  },
-  light: {
-    balanceBase: ["#FFE4D4", "#FFF4EE", "#FFFFFF"],
-    balanceGlow: ["rgba(255,81,2,0.32)", "rgba(255,81,2,0.06)", "rgba(255,81,2,0)"],
-    balanceSheen: ["rgba(255,255,255,0.9)", "rgba(255,255,255,0)"],
-  },
+const balanceGradient = {
+  /** Diagonal base: copper → grey → steel blue. */
+  base: ["#C07A3E", "#8D8D8C", "#417C9F"],
+  /** Warm copper pooling in the bottom-left. */
+  warm: ["rgba(196,118,58,0.65)", "rgba(196,118,58,0)"],
+  /** Deep blue settling in the bottom-right. */
+  deep: ["rgba(38,74,102,0.6)", "rgba(38,74,102,0)"],
+  /** Soft light across the top. */
+  light: ["rgba(255,255,255,0.22)", "rgba(255,255,255,0)"],
+  /** Text colors on the card. */
+  text: "#FFFFFF",
+  textMuted: "rgba(255,255,255,0.78)",
+  line: "rgba(255,255,255,0.4)",
 };
 
 function hexToChannels(hex) {
@@ -99,4 +102,4 @@ function toCssVars(palette) {
   return out;
 }
 
-module.exports = { dark, light, assetColors, gradients, toCssVars };
+module.exports = { dark, light, assetColors, balanceGradient, toCssVars };

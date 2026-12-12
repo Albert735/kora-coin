@@ -20,14 +20,16 @@ export type Palette = {
   error: string;
 };
 
-export type Gradients = {
-  balanceBase: [string, string, string];
-  balanceGlow: [string, string, string];
-  balanceSheen: [string, string];
-};
-
 export declare const dark: Palette;
 export declare const light: Palette;
 export declare const assetColors: { cedi: string; usdt: string; btc: string };
-export declare const gradients: { dark: Gradients; light: Gradients };
+export declare const balanceGradient: {
+  base: [string, string, string];
+  warm: [string, string];
+  deep: [string, string];
+  light: [string, string];
+  text: string;
+  textMuted: string;
+  line: string;
+};
 export declare function toCssVars(palette: Palette): Record<string, string>;
