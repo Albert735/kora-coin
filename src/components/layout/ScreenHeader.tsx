@@ -20,7 +20,7 @@ export function ScreenHeader({ eyebrow, title, action, className }: ScreenHeader
   return (
     <View className={cn("flex-row items-end justify-between", className)}>
       <View className="flex-1">
-        <AppText variant="heading" tone="secondary" weight="regular" className="text-[20px]">
+        <AppText variant="heading" tone="secondary" weight="regular" style={{ fontSize: 20, lineHeight: 26 }}>
           {eyebrow}
         </AppText>
         <AppText variant="hero" numberOfLines={1} adjustsFontSizeToFit>
