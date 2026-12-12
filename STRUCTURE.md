@@ -15,7 +15,8 @@ kora-coin/
 │   ├── app/                SCREENS. Every file here is a page you can navigate to
 │   │   ├── _layout.tsx     Root layout (wraps every screen)
 │   │   ├── index.tsx       First screen the app opens
-│   │   ├── (onboarding)/   Splash, Welcome, phone, OTP, PIN, Face ID, KYC (screens 1-12)
+│   │   ├── (onboarding)/   welcome → phone → verify-code → create-pin → confirm-pin →
+│   │   │                   your-details → ghana-card → selfie → verification-status
 │   │   ├── (tabs)/         Bottom tabs: Home, Markets, Scan, Activity, Profile
 │   │   ├── send/           Send flow (screens 22-28)
 │   │   ├── receive/        Receive QR (screen 29)
@@ -40,12 +41,12 @@ kora-coin/
 │   │   ├── money/          ProviderPicker (MTN, Telecel, AT)...
 │   │   ├── activity/       TransactionRow, ActivityFilters...
 │   │   ├── profile/        SettingsRow...
-│   │   └── onboarding/     PinPad, OtpInput, KycStep...
+│   │   └── onboarding/     OnboardingHeader, StepTitle, PhoneNumberField, SelfieCapture...
 │   │
 │   ├── theme/              Colors (light + dark), fonts, spacing, ThemeProvider / useTheme
 │   ├── data/mock/          Fake data: balances, contacts, transactions (test funds only)
-│   ├── services/           Talking to the outside world: rates API, storage
-│   ├── store/              App-wide state: wallet balances, user, settings
+│   ├── services/           Talking to the outside world: secureStorage (PIN), later the rates API
+│   ├── store/              App-wide state: SessionProvider (onboarding, name, phone, PIN)
 │   ├── hooks/              Reusable logic: useWallet, useRates...
 │   ├── utils/              Small helper functions: formatCurrency, cn...
 │   └── types/              TypeScript types shared across the app
@@ -113,3 +114,13 @@ Every components folder has an `index.ts` that lists what it exports. Add new co
 | A function that calls CoinGecko | `src/services/` |
 | A function that formats a number | `src/utils/` |
 | A UX Pilot screen export | `designs/` |
+
+## How the app decides what to show
+
+`src/app/_layout.tsx` wraps the app in `ThemeProvider` and `SessionProvider`, then uses `Stack.Protected`:
+- not onboarded → the `(onboarding)` screens, starting at `welcome`
+- onboarded → the `(tabs)` screens
+
+Finishing onboarding (or Log In) sets `isOnboarded`, and the app switches to Home by itself. Profile → Reset demo clears it and goes back to Welcome.
+
+Screens that act automatically (for example when the last code digit is typed) must clear their input afterwards, so the action can't fire again when the screen re-renders.

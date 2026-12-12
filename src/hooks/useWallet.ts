@@ -1,12 +1,16 @@
 import { useMemo } from "react";
 
 import { ASSET_ORDER, MOCK_BALANCES, MOCK_RATES, MOCK_TRANSACTIONS, MOCK_USER } from "@/data/mock";
+import { useSession } from "@/store/SessionProvider";
+import { formatInternationalPhone } from "@/utils/phone";
 
 /**
  * Wallet data for screens. Reads mock data for now; later this reads from
  * src/store so sends and conversions update balances. Screens won't change.
  */
 export function useWallet() {
+  const session = useSession();
+
   return useMemo(() => {
     const { priceInCedis } = MOCK_RATES;
     const totalInCedis = ASSET_ORDER.reduce((sum, code) => sum + MOCK_BALANCES[code] * priceInCedis[code], 0);
@@ -21,7 +25,13 @@ export function useWallet() {
     const monthOut = thisMonth.filter((tx) => tx.type === "sent" || tx.type === "cash-out").reduce((s, tx) => s + inUsdt(tx), 0);
 
     return {
-      user: MOCK_USER,
+      // The name and number entered during onboarding, falling back to the demo user.
+      user: {
+        ...MOCK_USER,
+        firstName: session.firstName || MOCK_USER.firstName,
+        lastName: session.lastName || MOCK_USER.lastName,
+        phone: session.phone ? formatInternationalPhone(session.phone) : MOCK_USER.phone,
+      },
       balances: MOCK_BALANCES,
       rates: MOCK_RATES,
       transactions: MOCK_TRANSACTIONS,
@@ -33,5 +43,5 @@ export function useWallet() {
       monthOut,
       monthName: now.toLocaleDateString("en-GB", { month: "long" }),
     };
-  }, []);
+  }, [session.firstName, session.lastName, session.phone]);
 }

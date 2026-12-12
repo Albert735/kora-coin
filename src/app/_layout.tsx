@@ -7,18 +7,35 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { SessionProvider, useSession } from "@/store/SessionProvider";
 import { fontFiles, ThemeProvider, useTheme } from "@/theme";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-/** Screens, status bar and background follow the current theme. */
-function ThemedStack() {
+/**
+ * Onboarding until the user finishes it, then the tabs.
+ * Stack.Protected swaps between them automatically when isOnboarded changes.
+ */
+function RootStack() {
   const { scheme, colors } = useTheme();
+  const { isReady, isOnboarded } = useSession();
+
+  useEffect(() => {
+    if (isReady) SplashScreen.hideAsync().catch(() => {});
+  }, [isReady]);
+
+  if (!isReady) return null;
+
   return (
     <>
       <StatusBar style={scheme === "dark" ? "light" : "dark"} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
-        <Stack.Screen name="(tabs)" />
+        <Stack.Protected guard={isOnboarded} redirectTo="/welcome">
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+        <Stack.Protected guard={!isOnboarded} redirectTo="/">
+          <Stack.Screen name="(onboarding)" />
+        </Stack.Protected>
       </Stack>
     </>
   );
@@ -26,18 +43,14 @@ function ThemedStack() {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(fontFiles);
-  const ready = fontsLoaded || !!fontError;
-
-  useEffect(() => {
-    if (ready) SplashScreen.hideAsync().catch(() => {});
-  }, [ready]);
-
-  if (!ready) return null;
+  if (!fontsLoaded && !fontError) return null;
 
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <ThemedStack />
+        <SessionProvider>
+          <RootStack />
+        </SessionProvider>
       </ThemeProvider>
     </SafeAreaProvider>
   );

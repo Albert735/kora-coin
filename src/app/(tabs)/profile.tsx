@@ -1,18 +1,38 @@
 import { View } from "react-native";
 
-import { EmptyState } from "@/components/feedback";
 import { ScreenContainer, ScreenHeader } from "@/components/layout";
-import { AppearanceCard } from "@/features/profile";
+import { AppText, Avatar, Card } from "@/components/ui";
+import { AppearanceCard, ResetDemoCard } from "@/features/profile";
+import { useWallet } from "@/hooks/useWallet";
 
-/** Profile. Appearance works now; the rest of the screen comes from the design next. */
+/** Profile. Appearance and Reset demo work now; security, notifications and help come next. */
 export default function ProfileScreen() {
+  const { user } = useWallet();
+  const fullName = `${user.firstName} ${user.lastName}`;
+
   return (
     <ScreenContainer hasTabBar>
       <ScreenHeader eyebrow="Your" title="Profile" />
-      <View className="mt-5">
+
+      <Card className="mt-5 flex-row items-center gap-4">
+        <Avatar name={fullName} size={56} />
+        <View className="flex-1">
+          <AppText weight="semibold" style={{ fontSize: 18, lineHeight: 24 }}>
+            {fullName}
+          </AppText>
+          <AppText variant="small" tone="secondary">
+            {user.phone}
+          </AppText>
+          <AppText variant="small" tone="success" className="mt-0.5">
+            Identity verified
+          </AppText>
+        </View>
+      </Card>
+
+      <View className="mt-3 gap-3">
         <AppearanceCard />
+        <ResetDemoCard />
       </View>
-      <EmptyState icon="person-outline" title="More settings coming soon" message="Security, notifications and help are next." />
     </ScreenContainer>
   );
 }
