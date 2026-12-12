@@ -69,23 +69,46 @@ const assetColors = {
 };
 
 /**
- * The only gradient in the app: the balance card. A soft "mesh" of warm copper
- * (bottom-left), misty grey (middle) and steel blue (top-right), the same in
- * light and dark mode. Text on it is always white.
+ * The only gradient in the app: the balance card. Same in light and dark mode,
+ * text on it is always white. Two looks are kept; BALANCE_CARD_STYLE picks one.
+ * Each look is four layers: a diagonal base, then three soft overlays.
  */
+const balanceGradients = {
+  /** Graphite: dark charcoal with a soft silver light rising from the bottom-right. */
+  graphite: {
+    base: ["#232325", "#101011", "#0A0A0B"],
+    warm: ["rgba(255,255,255,0.07)", "rgba(255,255,255,0)"], // faint lift top-left
+    deep: ["rgba(175,175,184,0.6)", "rgba(175,175,184,0)"], // silver glow, bottom-right corner only
+    light: ["rgba(255,255,255,0.03)", "rgba(255,255,255,0)"],
+    /** How far each overlay reaches along its diagonal before fading out (0 to 1). */
+    deepReach: 0.42,
+    warmReach: 0.5,
+    warmFromBottom: false,
+    /** Base runs top-left → bottom-right (false) or bottom-left → top-right (true). */
+    baseFromBottom: false,
+  },
+  /** Mesh: warm copper bottom-left, misty grey middle, steel blue top-right. */
+  mesh: {
+    base: ["#C07A3E", "#8D8D8C", "#417C9F"],
+    warm: ["rgba(196,118,58,0.65)", "rgba(196,118,58,0)"],
+    deep: ["rgba(38,74,102,0.6)", "rgba(38,74,102,0)"],
+    light: ["rgba(255,255,255,0.22)", "rgba(255,255,255,0)"],
+    deepReach: 0.7,
+    warmReach: 0.6,
+    warmFromBottom: true,
+    baseFromBottom: true,
+  },
+};
+
+/** Which balance card look the app uses: "graphite" or "mesh". */
+const BALANCE_CARD_STYLE = "graphite";
+
 const balanceGradient = {
-  /** Diagonal base: copper → grey → steel blue. */
-  base: ["#C07A3E", "#8D8D8C", "#417C9F"],
-  /** Warm copper pooling in the bottom-left. */
-  warm: ["rgba(196,118,58,0.65)", "rgba(196,118,58,0)"],
-  /** Deep blue settling in the bottom-right. */
-  deep: ["rgba(38,74,102,0.6)", "rgba(38,74,102,0)"],
-  /** Soft light across the top. */
-  light: ["rgba(255,255,255,0.22)", "rgba(255,255,255,0)"],
+  ...balanceGradients[BALANCE_CARD_STYLE],
   /** Text colors on the card. */
   text: "#FFFFFF",
-  textMuted: "rgba(255,255,255,0.78)",
-  line: "rgba(255,255,255,0.4)",
+  textMuted: "rgba(255,255,255,0.72)",
+  line: "rgba(255,255,255,0.28)",
 };
 
 function hexToChannels(hex) {

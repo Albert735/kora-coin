@@ -28,6 +28,10 @@ export declare const balanceGradient: {
   warm: [string, string];
   deep: [string, string];
   light: [string, string];
+  deepReach: number;
+  warmReach: number;
+  warmFromBottom: boolean;
+  baseFromBottom: boolean;
   text: string;
   textMuted: string;
   line: string;

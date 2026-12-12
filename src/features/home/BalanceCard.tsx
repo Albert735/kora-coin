@@ -21,7 +21,7 @@ const HIDDEN = "••••";
 const FILL = { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 } as const;
 
 /**
- * Ticket-style card on a soft copper-grey-blue gradient (same in light and dark mode):
+ * Ticket-style card on a layered gradient (same in light and dark mode, see BALANCE_CARD_STYLE):
  * total balance up top, money in and out this month below the notched line.
  */
 export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, monthOut, monthName }: BalanceCardProps) {
@@ -31,11 +31,31 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
 
   return (
     <View className="overflow-hidden rounded-card border border-border-strong p-5">
-      {/* Layered gradients blend like a mesh: copper bottom-left, grey middle, steel blue top-right */}
-      <LinearGradient colors={g.base} start={{ x: 0, y: 1 }} end={{ x: 1, y: 0 }} style={FILL} pointerEvents="none" />
-      <LinearGradient colors={g.warm} start={{ x: 0, y: 0.9 }} end={{ x: 0.6, y: 0.35 }} style={FILL} pointerEvents="none" />
-      <LinearGradient colors={g.deep} start={{ x: 1, y: 1 }} end={{ x: 0.45, y: 0.45 }} style={FILL} pointerEvents="none" />
-      <LinearGradient colors={g.light} start={{ x: 0.4, y: 0 }} end={{ x: 0.5, y: 0.65 }} style={FILL} pointerEvents="none" />
+      {/* Layered gradients; the colors come from balanceGradient in src/theme/colors.js */}
+      <LinearGradient
+        colors={g.base}
+        start={g.baseFromBottom ? { x: 0, y: 1 } : { x: 0, y: 0 }}
+        end={g.baseFromBottom ? { x: 1, y: 0 } : { x: 1, y: 1 }}
+        style={FILL}
+        pointerEvents="none"
+      />
+      <LinearGradient
+        colors={g.warm}
+        locations={[0, g.warmReach]}
+        start={g.warmFromBottom ? { x: 0, y: 1 } : { x: 0, y: 0 }}
+        end={g.warmFromBottom ? { x: 1, y: 0 } : { x: 1, y: 1 }}
+        style={FILL}
+        pointerEvents="none"
+      />
+      <LinearGradient
+        colors={g.deep}
+        locations={[0, g.deepReach]}
+        start={{ x: 1, y: 1 }}
+        end={{ x: 0, y: 0 }}
+        style={FILL}
+        pointerEvents="none"
+      />
+      <LinearGradient colors={g.light} locations={[0, 0.6]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={FILL} pointerEvents="none" />
 
       <View className="flex-row items-center justify-between">
         <AppText variant="small" style={muted}>
