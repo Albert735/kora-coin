@@ -11,6 +11,15 @@ export function useWallet() {
     const { priceInCedis } = MOCK_RATES;
     const totalInCedis = ASSET_ORDER.reduce((sum, code) => sum + MOCK_BALANCES[code] * priceInCedis[code], 0);
 
+    // Money in and out this month, in USDT (cedi amounts converted at the current rate).
+    const now = new Date();
+    const thisMonth = MOCK_TRANSACTIONS.filter(
+      (tx) => tx.createdAt.getMonth() === now.getMonth() && tx.createdAt.getFullYear() === now.getFullYear(),
+    );
+    const inUsdt = (tx: (typeof MOCK_TRANSACTIONS)[number]) => (tx.amount * priceInCedis[tx.asset]) / priceInCedis.USDT;
+    const monthIn = thisMonth.filter((tx) => tx.type === "received" || tx.type === "deposit").reduce((s, tx) => s + inUsdt(tx), 0);
+    const monthOut = thisMonth.filter((tx) => tx.type === "sent" || tx.type === "cash-out").reduce((s, tx) => s + inUsdt(tx), 0);
+
     return {
       user: MOCK_USER,
       balances: MOCK_BALANCES,
@@ -20,6 +29,9 @@ export function useWallet() {
       /** Total shown in digital dollars, the app's main unit. */
       totalInUsdt: totalInCedis / priceInCedis.USDT,
       usdtRate: priceInCedis.USDT,
+      monthIn,
+      monthOut,
+      monthName: now.toLocaleDateString("en-GB", { month: "long" }),
     };
   }, []);
 }

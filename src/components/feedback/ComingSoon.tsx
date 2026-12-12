@@ -1,22 +1,21 @@
 import { View } from "react-native";
 
-import { AppText } from "../ui/AppText";
+import { ScreenHeader } from "../layout/ScreenHeader";
 import type { IconName } from "../ui/IconButton";
 
 import { EmptyState } from "./EmptyState";
 
 type ComingSoonProps = {
+  eyebrow: string;
   title: string;
   icon?: IconName;
 };
 
-/** Placeholder for screens that aren't built yet. */
-export function ComingSoon({ title, icon = "construct-outline" }: ComingSoonProps) {
+/** Placeholder for tab screens that aren't built yet. */
+export function ComingSoon({ eyebrow, title, icon = "construct-outline" }: ComingSoonProps) {
   return (
     <View className="flex-1">
-      <AppText variant="title" className="mt-2">
-        {title}
-      </AppText>
+      <ScreenHeader eyebrow={eyebrow} title={title} />
       <View className="flex-1 justify-center">
         <EmptyState icon={icon} title="Coming soon" message="This screen is next on the build list." />
       </View>

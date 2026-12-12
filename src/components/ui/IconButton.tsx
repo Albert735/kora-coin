@@ -1,37 +1,52 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { ComponentProps } from "react";
-import { Pressable, type PressableProps } from "react-native";
+import { Pressable, View, type PressableProps } from "react-native";
 
 import { colors } from "@/theme";
 import { cn } from "@/utils/cn";
 
 export type IconName = ComponentProps<typeof Ionicons>["name"];
 
-type IconButtonProps = Omit<PressableProps, "children"> & {
+type IconCircleProps = {
   icon: IconName;
-  /** Read out by screen readers, e.g. "Notifications". */
-  label: string;
   size?: number;
-  /** "sage" (default): forest icon on a pale disc. "lime": forest icon on lime. */
-  tone?: "sage" | "lime";
+  /** Icon color. White by default. */
+  color?: string;
   className?: string;
 };
 
-/** Round icon disc: a single dark symbol on a pale circle. */
-export function IconButton({ icon, label, size = 48, tone = "sage", className, ...props }: IconButtonProps) {
+/** Dark circle holding a white icon. Not pressable: used inside tiles and rows. */
+export function IconCircle({ icon, size = 40, color = colors.text, className }: IconCircleProps) {
+  return (
+    <View
+      style={{ width: size, height: size, borderRadius: size / 2 }}
+      className={cn("items-center justify-center border border-border-strong bg-circle", className)}
+    >
+      <Ionicons name={icon} size={Math.round(size * 0.45)} color={color} />
+    </View>
+  );
+}
+
+type IconButtonProps = Omit<PressableProps, "children"> & {
+  icon: IconName;
+  /** Read out by screen readers, e.g. "Back" or "Notifications". */
+  label: string;
+  size?: number;
+  className?: string;
+};
+
+/** Round dark button with a white icon: back, calendar, QR, filters. */
+export function IconButton({ icon, label, size = 44, className, ...props }: IconButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      hitSlop={6}
       style={{ width: size, height: size, borderRadius: size / 2 }}
-      className={cn(
-        "items-center justify-center",
-        tone === "lime" ? "bg-primary active:bg-primary-pressed" : "bg-surface active:bg-surface-pressed",
-        className,
-      )}
+      className={cn("items-center justify-center border border-border-strong bg-card active:bg-card-raised", className)}
       {...props}
     >
-      <Ionicons name={icon} size={Math.round(size * 0.42)} color={colors.forest} />
+      <Ionicons name={icon} size={Math.round(size * 0.45)} color={colors.text} />
     </Pressable>
   );
 }

@@ -5,7 +5,7 @@ import { ScreenContainer } from "@/components/layout";
 export default function ProfileScreen() {
   return (
     <ScreenContainer hasTabBar scrollable={false}>
-      <ComingSoon title="Profile" icon="person-outline" />
+      <ComingSoon eyebrow="Your" title="Profile" icon="person-outline" />
     </ScreenContainer>
   );
 }

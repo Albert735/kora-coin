@@ -1,4 +1,5 @@
-import { BarlowCondensed_900Black } from "@expo-google-fonts/barlow-condensed/900Black";
+import { BarlowCondensed_600SemiBold } from "@expo-google-fonts/barlow-condensed/600SemiBold";
+import { BarlowCondensed_800ExtraBold } from "@expo-google-fonts/barlow-condensed/800ExtraBold";
 import { Inter_400Regular } from "@expo-google-fonts/inter/400Regular";
 import { Inter_500Medium } from "@expo-google-fonts/inter/500Medium";
 import { Inter_600SemiBold } from "@expo-google-fonts/inter/600SemiBold";
@@ -10,20 +11,22 @@ export const fontFiles = {
   Inter_500Medium,
   Inter_600SemiBold,
   Inter_700Bold,
-  BarlowCondensed_900Black,
+  BarlowCondensed_600SemiBold,
+  BarlowCondensed_800ExtraBold,
 };
 
 /**
- * Inter for all text; Barlow Condensed Black for big display numbers and
- * uppercase headline blocks. Each weight is its own font file, so pick the
- * family by weight instead of using fontWeight.
+ * Inter for all text. Barlow Condensed for the big uppercase screen words
+ * ("MONEY", "ACTIVITY") and for amounts and the number pad.
+ * Each weight is its own font file, so pick the family instead of fontWeight.
  */
 export const fonts = {
   regular: "Inter_400Regular",
   medium: "Inter_500Medium",
   semibold: "Inter_600SemiBold",
   bold: "Inter_700Bold",
-  display: "BarlowCondensed_900Black",
+  hero: "BarlowCondensed_800ExtraBold",
+  number: "BarlowCondensed_600SemiBold",
 } as const;
 
-export type FontWeight = keyof Omit<typeof fonts, "display">;
+export type FontWeight = "regular" | "medium" | "semibold" | "bold";

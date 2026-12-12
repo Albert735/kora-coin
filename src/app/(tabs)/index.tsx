@@ -3,43 +3,39 @@ import { View } from "react-native";
 
 import { DemoModeBanner } from "@/components/feedback";
 import { ScreenContainer } from "@/components/layout";
-import {
-  AssetCardList,
-  BalanceCard,
-  HomeHeader,
-  QuickActions,
-  RecentTransactions,
-  SafetyNotice,
-} from "@/features/home";
+import { ActionTiles, AssetList, BalanceCard, HomeHeader, RecentTransactions } from "@/features/home";
 import { useWallet } from "@/hooks/useWallet";
 
-/** Home (screen 13). Only arranges components; each piece lives in src/features/home. */
+/** Home. Only arranges components; each piece lives in src/features/home. */
 export default function HomeScreen() {
-  const { user, balances, rates, transactions, totalInCedis, totalInUsdt, usdtRate } = useWallet();
+  const wallet = useWallet();
 
   return (
     <ScreenContainer hasTabBar>
-      <HomeHeader fullName={`${user.firstName} ${user.lastName}`} />
-      <DemoModeBanner className="mt-4" />
+      <HomeHeader firstName={wallet.user.firstName} />
+      <DemoModeBanner className="mt-3" />
 
-      <View className="mt-4">
-        <BalanceCard totalInUsdt={totalInUsdt} totalInCedis={totalInCedis} usdtRate={usdtRate} />
+      <View className="mt-5">
+        <BalanceCard
+          totalInUsdt={wallet.totalInUsdt}
+          totalInCedis={wallet.totalInCedis}
+          usdtRate={wallet.usdtRate}
+          monthIn={wallet.monthIn}
+          monthOut={wallet.monthOut}
+          monthName={wallet.monthName}
+        />
       </View>
 
-      <View className="mt-6">
-        <QuickActions />
+      <View className="mt-3">
+        <ActionTiles />
       </View>
 
-      <View className="mt-6">
-        <AssetCardList balances={balances} rates={rates} />
+      <View className="mt-3">
+        <AssetList balances={wallet.balances} rates={wallet.rates} />
       </View>
 
-      <View className="mt-6">
-        <SafetyNotice />
-      </View>
-
-      <View className="mt-6">
-        <RecentTransactions transactions={transactions} onSeeAllPress={() => router.navigate("/activity")} />
+      <View className="mt-3">
+        <RecentTransactions transactions={wallet.transactions} onSeeAllPress={() => router.navigate("/activity")} />
       </View>
     </ScreenContainer>
   );

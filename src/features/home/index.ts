@@ -1,7 +1,5 @@
-export { AssetCard } from "./AssetCard";
-export { AssetCardList } from "./AssetCardList";
+export { ActionTiles, type HomeAction } from "./ActionTiles";
+export { AssetList } from "./AssetList";
 export { BalanceCard } from "./BalanceCard";
 export { HomeHeader } from "./HomeHeader";
-export { QuickActions, type QuickAction } from "./QuickActions";
 export { RecentTransactions } from "./RecentTransactions";
-export { SafetyNotice } from "./SafetyNotice";

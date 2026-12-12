@@ -5,7 +5,7 @@ import { ScreenContainer } from "@/components/layout";
 export default function ActivityScreen() {
   return (
     <ScreenContainer hasTabBar scrollable={false}>
-      <ComingSoon title="Activity" icon="time-outline" />
+      <ComingSoon eyebrow="All your" title="Activity" icon="time-outline" />
     </ScreenContainer>
   );
 }

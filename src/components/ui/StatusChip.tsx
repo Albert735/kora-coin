@@ -1,24 +1,19 @@
-import { View } from "react-native";
-
 import type { TransactionStatus } from "@/types/wallet";
-import { cn } from "@/utils/cn";
 
 import { AppText } from "./AppText";
 
-const chipStyles: Record<TransactionStatus, { container: string; tone: "success" | "warning" | "error"; label: string }> = {
-  completed: { container: "bg-success/10", tone: "success", label: "Completed" },
-  pending: { container: "bg-warning/10", tone: "warning", label: "Pending" },
-  failed: { container: "bg-error/10", tone: "error", label: "Failed" },
+const statusStyles: Record<TransactionStatus, { tone: "success" | "warning" | "error"; label: string }> = {
+  completed: { tone: "success", label: "Completed" },
+  pending: { tone: "warning", label: "Pending" },
+  failed: { tone: "error", label: "Failed" },
 };
 
-/** Small colored pill: Completed, Pending or Failed. */
+/** Status as colored text: Completed (green), Pending (amber), Failed (red). */
 export function StatusChip({ status, className }: { status: TransactionStatus; className?: string }) {
-  const chip = chipStyles[status];
+  const s = statusStyles[status];
   return (
-    <View className={cn("self-end rounded-full px-2 py-0.5", chip.container, className)}>
-      <AppText variant="tiny" tone={chip.tone}>
-        {chip.label}
-      </AppText>
-    </View>
+    <AppText variant="caption" tone={s.tone} className={className}>
+      {s.label}
+    </AppText>
   );
 }

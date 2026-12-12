@@ -40,29 +40,36 @@ The client wants users to be able to share virtual assets such as USDT and Bitco
 - This is general information, not legal advice. A real launch needs a Ghanaian fintech lawyer.
 
 ## 5. Design direction
-Layouts and screen content: `designs/uxpilot-export-2026-12-12.pdf`. Visual style: light, flat, optimistic fintech (white canvas, pale sage surfaces, forest ink, lime actions). Tokens live in `src/theme/`.
+Screen content and flows: `designs/uxpilot-export-2026-12-12.pdf`. Visual style: the reference video (dark wallet with electric lime). Tokens live in `src/theme/`.
+
+Look: near-black screens with a soft olive glow at the top, dark rounded cards with thin outlines, electric lime for actions, selection and positive amounts. Calm, premium, easy to read.
 
 Colors:
-- Canvas white #FFFFFF; pale sage surfaces #ECEFEB (flat cards, icon discs); hairline dividers #E2E2E2
-- Forest #163300: headings on dark cards, the balance card, reversed buttons, links on white
-- Lime #9FE870: primary buttons, the Send action, highlights on forest. Never lime text on white
-- Text: ink #0E0F0C (headings), charcoal #454745 (body), grey #868685 (hints, inactive)
-- Mint #E2F6D5 for soft tints and text on forest
-- Status (readable on white): success #2E7D32, warning #B26A00, error #C62828
+- Background #0D0E0A, cards #181A14, tiles and chips #22251C, icon circles #1F211B, outlines white at 7–14%
+- Lime #C8FF2E: active chip, links ("See all"), positive amounts, selected row outline, active tab outline
+- Olive #2C3612: active tab pill, centre of the glowing button
+- Text #F5F6F0, secondary #9A9D92, faint #62655C
+- Status: Completed #3DDC97, Pending #F5A524, Failed #FF5A5F; warning notice box #2A2119
 - Asset colors (icons only): GH₵ gold, USDT #26A17B, BTC #F7931A
 
-Type: Inter for all text (400/500/600/700). Barlow Condensed Black for big numbers (the balance) and short uppercase headline blocks (e.g. Welcome). Tighter tracking on titles.
+Type: Inter for text. Barlow Condensed ExtraBold for the big uppercase screen word ("MONEY", "ACTIVITY") under a small grey line ("Akwaaba Kofi, here's your"). Barlow Condensed SemiBold for amounts and the number pad.
 
-Shape: pill buttons (52pt), 28pt card radius, 36pt for the balance card, 16pt inputs, round icon discs, 20pt screen margins. Cards are flat: no outlines, no glass, no gradients. The only shadow is on the floating tab bar.
-
-Components: AppButton (primary, reversed, outline, ghost), TextField (default, focused, error), StatusChip, Skeleton, EmptyState, ErrorState, Card (sage, forest), IconButton, Avatar, BottomTabBar.
+Patterns:
+- Screen header: small grey line + huge condensed uppercase word, round icon button on the right
+- 2 × 2 action tiles (icon circle, title, hint)
+- Ticket cards: dashed divider with half-circle notches (balance card, review, receipt)
+- Primary button: glowing pill with lime edges and dark olive centre; secondary is a dark outlined pill
+- Filter chips: lime when selected
+- Selected list row: lime outline and lime radio
+- Floating tab bar: icons in dark circles; the active tab becomes an olive pill with a lime outline and its label
+- Success: check in a glowing ring, then a receipt ticket
 
 Design fixes applied in code: the UX Pilot export says "Sika", "USDC", "SK-" references and "AirtelTigo". The app uses "Kora Coin", "USDT", "KC-" references and "AT Money".
 
-Performance: many users have low-end Android phones and weak connections. Include loading, offline and error states.
+Performance: many users have low-end Android phones and weak connections. Gradients are light (one per screen plus the button). Include loading, offline and error states.
 
 ## 6. Navigation
-Bottom tabs: Home, Markets, Scan (center, forest button with lime icon), Activity, Profile, in a floating white pill bar. Native-style stacks, bottom sheets and modals.
+Bottom tabs: Home, Markets, Scan, Activity, Profile, in a floating dark pill bar (active tab shows its label). Native-style stacks, bottom sheets and modals.
 
 ## 7. The 51 screens
 Onboarding and auth (1-12): 1 Splash; 2 Welcome ("Your money. Your way."); 3 Phone number (+233); 4 OTP; 5 Create PIN; 6 Confirm PIN; 7 Face ID; 8 KYC personal details; 9 KYC Ghana Card number and photo; 10 KYC selfie; 11 KYC review and submit; 12 KYC status (pending, approved, rejected).

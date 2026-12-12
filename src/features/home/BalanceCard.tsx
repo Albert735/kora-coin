@@ -2,7 +2,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 
-import { AppText, Card } from "@/components/ui";
+import { AppText, Card, TicketDivider } from "@/components/ui";
 import { colors } from "@/theme";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
@@ -10,18 +10,22 @@ type BalanceCardProps = {
   totalInUsdt: number;
   totalInCedis: number;
   usdtRate: number;
+  /** Money in and out this month, in USDT. */
+  monthIn: number;
+  monthOut: number;
+  monthName: string;
 };
 
-const HIDDEN = "••••••";
+const HIDDEN = "••••";
 
-/** Forest card: total balance in USDT (big lime number), cedi value, rate and a hide/show eye. */
-export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate }: BalanceCardProps) {
+/** Ticket-style card: total balance up top, money in and out this month below the notched line. */
+export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, monthOut, monthName }: BalanceCardProps) {
   const [isHidden, setIsHidden] = useState(false);
 
   return (
-    <Card tone="forest" className="rounded-panel p-6">
+    <Card className="p-5">
       <View className="flex-row items-center justify-between">
-        <AppText variant="small" tone="mint" weight="medium">
+        <AppText variant="small" tone="secondary">
           Total balance
         </AppText>
         <Pressable
@@ -30,28 +34,54 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate }: BalanceCard
           onPress={() => setIsHidden((v) => !v)}
           hitSlop={12}
         >
-          <Ionicons name={isHidden ? "eye-off-outline" : "eye-outline"} size={20} color={colors.mint} />
+          <Ionicons name={isHidden ? "eye-off-outline" : "eye-outline"} size={19} color={colors["text-secondary"]} />
         </Pressable>
       </View>
 
-      <View className="mt-3 flex-row items-end">
-        <AppText variant="display" tone="lime" numeric>
+      <View className="mt-1 flex-row items-end">
+        <AppText variant="amount" numeric>
           {isHidden ? HIDDEN : formatAmount(totalInUsdt)}
         </AppText>
-        <AppText variant="heading" tone="mint" className="mb-1 ml-2">
+        <AppText variant="amount-sm" tone="lime" className="mb-2.5 ml-2">
           USDT
         </AppText>
       </View>
 
-      <AppText tone="mint" numeric className="mt-2 opacity-80">
-        ≈ {isHidden ? `GH₵ ${HIDDEN}` : formatCedis(totalInCedis)}
-      </AppText>
-
-      <View className="mt-5 flex-row items-center gap-1.5 self-start rounded-full bg-white/10 px-3 py-1.5">
-        <Ionicons name="trending-up" size={13} color={colors.primary} />
-        <AppText variant="caption" tone="mint" numeric>
+      <View className="flex-row items-center justify-between">
+        <AppText tone="secondary" numeric>
+          ≈ {isHidden ? `GH₵ ${HIDDEN}` : formatCedis(totalInCedis)}
+        </AppText>
+        <AppText variant="caption" tone="secondary" numeric>
           1 USDT = {formatCedis(usdtRate)}
         </AppText>
+      </View>
+
+      <TicketDivider className="-mx-5 my-5" />
+
+      <View className="flex-row">
+        <View className="flex-1">
+          <View className="flex-row items-center gap-1.5">
+            <Ionicons name="arrow-down-outline" size={14} color={colors.lime} />
+            <AppText variant="caption" tone="secondary">
+              In · {monthName}
+            </AppText>
+          </View>
+          <AppText variant="amount-sm" tone="lime" numeric className="mt-1">
+            +{formatAmount(monthIn)}
+          </AppText>
+        </View>
+        <View className="mx-3 w-px bg-border-strong" />
+        <View className="flex-1 pl-2">
+          <View className="flex-row items-center gap-1.5">
+            <Ionicons name="arrow-up-outline" size={14} color={colors.text} />
+            <AppText variant="caption" tone="secondary">
+              Out · {monthName}
+            </AppText>
+          </View>
+          <AppText variant="amount-sm" numeric className="mt-1">
+            −{formatAmount(monthOut)}
+          </AppText>
+        </View>
       </View>
     </Card>
   );

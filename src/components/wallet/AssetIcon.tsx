@@ -6,20 +6,16 @@ import type { AssetCode } from "@/types/wallet";
 
 import { AppText } from "../ui/AppText";
 
-/** Solid colored circle with the asset's symbol: ₵ gold, ₮ green, ₿ orange. */
-export function AssetIcon({ code, size = 36 }: { code: AssetCode; size?: number }) {
+/** Round asset mark: colored symbol (₵ gold, ₮ green, ₿ orange) on a dark circle. */
+export function AssetIcon({ code, size = 40 }: { code: AssetCode; size?: number }) {
   const asset = ASSETS[code];
+  const color = colors[asset.color];
   return (
     <View
-      style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: colors[asset.color] }}
-      className="items-center justify-center"
+      style={{ width: size, height: size, borderRadius: size / 2, borderColor: color + "55", backgroundColor: color + "1F" }}
+      className="items-center justify-center border"
     >
-      <AppText
-        className="text-white"
-        style={{ fontFamily: fonts.bold, fontSize: size * 0.42, lineHeight: size * 0.55 }}
-      >
-        {asset.glyph}
-      </AppText>
+      <AppText style={{ color, fontFamily: fonts.bold, fontSize: size * 0.42, lineHeight: size * 0.55 }}>{asset.glyph}</AppText>
     </View>
   );
 }

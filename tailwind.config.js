@@ -6,24 +6,26 @@ module.exports = {
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
-      // Colors live in src/theme/colors.js: bg-surface, bg-forest, text-ink, text-body, border-border...
+      // Colors live in src/theme/colors.js: bg-background, bg-card, bg-lime, text-text-secondary, border-border...
       colors,
       borderRadius: {
-        input: "16px",
-        card: "28px",
-        panel: "36px",
+        tile: "22px",
+        card: "26px",
       },
       spacing: {
         screen: "20px",
-        control: "52px",
+        control: "54px",
       },
-      // Size / line height. Fonts and weights are set by <AppText>.
+      // Size / line height. Fonts are set by <AppText>.
       fontSize: {
-        display: ["56px", { lineHeight: "50px" }],
-        title: ["30px", { lineHeight: "36px", letterSpacing: "-0.9px" }],
-        heading: ["20px", { lineHeight: "26px", letterSpacing: "-0.3px" }],
-        body: ["16px", { lineHeight: "24px" }],
-        small: ["14px", { lineHeight: "20px" }],
+        hero: ["60px", { lineHeight: "60px" }],
+        amount: ["64px", { lineHeight: "68px" }],
+        "amount-md": ["40px", { lineHeight: "44px" }],
+        "amount-sm": ["26px", { lineHeight: "30px" }],
+        title: ["17px", { lineHeight: "22px" }],
+        heading: ["18px", { lineHeight: "24px" }],
+        body: ["15px", { lineHeight: "21px" }],
+        small: ["13px", { lineHeight: "18px" }],
         caption: ["12px", { lineHeight: "16px" }],
         tiny: ["11px", { lineHeight: "14px" }],
       },

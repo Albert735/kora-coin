@@ -5,7 +5,7 @@ import { ScreenContainer } from "@/components/layout";
 export default function MarketsScreen() {
   return (
     <ScreenContainer hasTabBar scrollable={false}>
-      <ComingSoon title="Markets" icon="stats-chart-outline" />
+      <ComingSoon eyebrow="Watch the" title="Markets" icon="stats-chart-outline" />
     </ScreenContainer>
   );
 }

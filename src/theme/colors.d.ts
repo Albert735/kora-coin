@@ -1,21 +1,26 @@
 export declare const colors: {
   background: string;
-  surface: string;
-  "surface-pressed": string;
-  forest: string;
+  card: string;
+  "card-raised": string;
+  circle: string;
   border: string;
   "border-strong": string;
-  primary: string;
-  "primary-pressed": string;
-  "on-primary": string;
-  mint: string;
-  ink: string;
-  body: string;
-  muted: string;
+  lime: string;
+  "lime-deep": string;
+  olive: string;
+  "on-lime": string;
+  text: string;
+  "text-secondary": string;
+  "text-faint": string;
   success: string;
   warning: string;
+  "warning-surface": string;
   error: string;
   cedi: string;
   usdt: string;
   btc: string;
 };
+
+export declare const screenGlow: [string, string, string];
+export declare const buttonGlow: [string, string, string, string, string];
+export declare const highlightGradient: [string, string];
