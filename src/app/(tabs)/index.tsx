@@ -13,8 +13,8 @@ export default function HomeScreen() {
   return (
     <ScreenContainer hasTabBar>
       <HomeHeader
+        firstName={wallet.user.firstName}
         fullName={`${wallet.user.firstName} ${wallet.user.lastName}`}
-        hasUnreadNotifications
         onAvatarPress={() => router.navigate("/profile")}
       />
       <DemoModeBanner className="mt-4" />

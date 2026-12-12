@@ -1,41 +1,28 @@
 import { Pressable, View } from "react-native";
 
-import { AppText, Avatar, IconButton } from "@/components/ui";
+import { AppText, Avatar } from "@/components/ui";
 
 type HomeHeaderProps = {
+  firstName: string;
   fullName: string;
-  /** Shows a red dot on the bell. */
-  hasUnreadNotifications?: boolean;
   onAvatarPress?: () => void;
-  onNotificationsPress?: () => void;
 };
 
-/** Round profile picture, "Akwaaba 👋" above the user's name, and the bell on the right. */
-export function HomeHeader({ fullName, hasUnreadNotifications, onAvatarPress, onNotificationsPress }: HomeHeaderProps) {
+/** "Akwaaba, Kofi!" with a short line under it, and the profile picture on the right. */
+export function HomeHeader({ firstName, fullName, onAvatarPress }: HomeHeaderProps) {
   return (
-    <View className="flex-row items-center">
+    <View className="flex-row items-center justify-between">
+      <View className="flex-1 pr-4">
+        <AppText weight="bold" style={{ fontSize: 28, lineHeight: 34, letterSpacing: -0.4 }}>
+          Akwaaba, {firstName}!
+        </AppText>
+        <AppText tone="secondary" className="mt-1" style={{ fontSize: 16, lineHeight: 22 }}>
+          Send money across Ghana, instantly
+        </AppText>
+      </View>
       <Pressable accessibilityRole="button" accessibilityLabel="Profile" onPress={onAvatarPress} hitSlop={6}>
-        <Avatar name={fullName} size={52} />
+        <Avatar name={fullName} size={56} shape="rounded" />
       </Pressable>
-
-      <View className="ml-3 flex-1">
-        <AppText tone="secondary" style={{ fontSize: 15, lineHeight: 20 }}>
-          Akwaaba 👋
-        </AppText>
-        <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 20, lineHeight: 26 }}>
-          {fullName}
-        </AppText>
-      </View>
-
-      <View>
-        <IconButton icon="notifications-outline" label="Notifications" size={48} onPress={onNotificationsPress} />
-        {hasUnreadNotifications ? (
-          <View
-            pointerEvents="none"
-            className="absolute right-2.5 top-2.5 h-2.5 w-2.5 rounded-full border border-card bg-error"
-          />
-        ) : null}
-      </View>
     </View>
   );
 }
