@@ -1,13 +1,31 @@
-import { Text, View } from "react-native";
+import { View } from "react-native";
 
-export default function Index() {
+import { DemoModeBanner } from "@/components/feedback";
+import { ScreenContainer } from "@/components/layout";
+import { AppButton, AppText, Card } from "@/components/ui";
+
+/** Temporary start screen. Replaced by the Splash/Welcome flow later. */
+export default function StartScreen() {
   return (
-    <View className="flex-1 items-center justify-center bg-bg px-6">
-      <Text className="text-4xl font-bold text-white">Kora Coin</Text>
-      <Text className="mt-2 text-base text-muted">Expo + NativeWind is working.</Text>
-      <View className="mt-8 rounded-2xl bg-accent px-6 py-3">
-        <Text className="font-semibold text-white">Ready to build</Text>
+    <ScreenContainer scrollable={false} className="justify-center">
+      <AppText variant="title">Kora Coin</AppText>
+      <AppText variant="small" className="mt-2">
+        Folder structure and base components are ready.
+      </AppText>
+
+      <Card className="mt-8">
+        <AppText variant="caption">Component check</AppText>
+        <AppText variant="heading" className="mt-1">
+          Card, AppText, AppButton
+        </AppText>
+      </Card>
+
+      <View className="mt-6 gap-3">
+        <AppButton title="Primary button" />
+        <AppButton title="Secondary button" variant="secondary" />
       </View>
-    </View>
+
+      <DemoModeBanner className="mt-6" />
+    </ScreenContainer>
   );
 }

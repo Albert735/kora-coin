@@ -1,0 +1,107 @@
+# Kora Coin: folder structure and naming rules
+
+Read this before adding a file. If you're not sure where something goes, the answer is in the table at the bottom.
+
+## The folders
+
+```
+kora-coin/
+├── assets/                 Images, icons and fonts bundled into the app
+│   ├── images/
+│   ├── icons/
+│   └── fonts/
+├── designs/                UX Pilot exports (screen images). Reference only, not used by the app
+├── src/
+│   ├── app/                SCREENS. Every file here is a page you can navigate to
+│   │   ├── _layout.tsx     Root layout (wraps every screen)
+│   │   ├── index.tsx       First screen the app opens
+│   │   ├── (onboarding)/   Splash, Welcome, phone, OTP, PIN, Face ID, KYC (screens 1-12)
+│   │   ├── (tabs)/         Bottom tabs: Home, Markets, Scan, Activity, Profile
+│   │   ├── send/           Send flow (screens 22-28)
+│   │   ├── receive/        Receive QR (screen 29)
+│   │   ├── convert/        Convert flow (screens 32-35)
+│   │   ├── add-money/      Mobile Money deposit (screens 36-38)
+│   │   ├── cash-out/       Mobile Money withdrawal (screens 39-41)
+│   │   └── transaction/    Transaction details and receipt (screen 44)
+│   │
+│   ├── components/         REUSABLE pieces used on many screens
+│   │   ├── ui/             Basic building blocks: AppText, AppButton, Card, Input...
+│   │   ├── layout/         Page structure: ScreenContainer, Header, Section...
+│   │   └── feedback/       Messages and states: DemoModeBanner, EmptyState, ErrorState...
+│   │
+│   ├── features/           Pieces that belong to ONE part of the app
+│   │   ├── home/           BalanceCard, QuickActions, AssetList, RecentTransactions...
+│   │   ├── markets/        RateRow, PriceChart, AlertRow...
+│   │   ├── send/           RecipientRow, AmountPad, SendSummary...
+│   │   ├── receive/        QrCodeCard...
+│   │   ├── convert/        ConvertForm, RateCountdown...
+│   │   ├── money/          ProviderPicker (MTN, Telecel, AT)...
+│   │   ├── activity/       TransactionRow, ActivityFilters...
+│   │   ├── profile/        SettingsRow...
+│   │   └── onboarding/     PinPad, OtpInput, KycStep...
+│   │
+│   ├── theme/              Colors and spacing. Change a color here and it changes everywhere
+│   ├── data/mock/          Fake data: balances, contacts, transactions (test funds only)
+│   ├── services/           Talking to the outside world: rates API, storage
+│   ├── store/              App-wide state: wallet balances, user, settings
+│   ├── hooks/              Reusable logic: useWallet, useRates...
+│   ├── utils/              Small helper functions: formatCurrency, cn...
+│   └── types/              TypeScript types shared across the app
+│
+├── PROJECT.md              The product brief
+├── STRUCTURE.md            This file
+└── tailwind.config.js      NativeWind setup (reads colors from src/theme)
+```
+
+## The three rules
+
+1. **Screens are thin.** A file in `src/app/` only arranges components. Buttons, cards and lists live in `components/` or `features/` so they can be reused or swapped out.
+2. **Used on many screens → `components/`. Used in one area → `features/<area>/`.** If a feature component starts being used elsewhere, move it to `components/`.
+3. **One component per file.** The file name is the component name.
+
+## Naming
+
+| What | Style | Example |
+|---|---|---|
+| Component files | PascalCase | `BalanceCard.tsx`, `AppButton.tsx` |
+| Screen (route) files and folders | kebab-case (they become URLs) | `add-money/`, `enter-amount.tsx` |
+| Route groups (don't appear in URLs) | (lowercase) | `(tabs)/`, `(onboarding)/` |
+| Other folders | lowercase, kebab-case | `data/mock/`, `features/home/` |
+| Hooks | camelCase starting with `use` | `useWallet.ts` |
+| Utils and services | camelCase verb or noun | `formatCurrency.ts`, `ratesService.ts` |
+| Types | PascalCase names in a camelCase file | `type AssetCode` in `types/wallet.ts` |
+| Constants | UPPER_SNAKE_CASE | `DEMO_MODE`, `QUOTE_REFRESH_SECONDS` |
+
+Names say what the thing is, in plain words: `RecentTransactions`, not `RTList`; `formatCedis`, not `fmt`.
+
+## Imports
+
+Use the `@/` shortcut for anything in `src/`, and import from a folder's `index.ts`:
+
+```tsx
+import { AppButton, AppText, Card } from "@/components/ui";
+import { ScreenContainer } from "@/components/layout";
+import { colors } from "@/theme";
+```
+
+Every components folder has an `index.ts` that lists what it exports. Add new components to it.
+
+## Styling
+
+- Style with NativeWind classes (`className="bg-surface rounded-card p-4"`), not `StyleSheet`.
+- Use the named colors from `src/theme/colors.js` (`bg-accent`, `text-text-secondary`), never raw hex codes in screens.
+- Use `colors` from `@/theme` only where a class can't reach (icon colors, charts, gradients).
+
+## Where does it go?
+
+| I'm adding... | Put it in |
+|---|---|
+| A new page | `src/app/<flow>/<page-name>.tsx` |
+| A button style, input or card used everywhere | `src/components/ui/` |
+| The Home balance card | `src/features/home/BalanceCard.tsx` |
+| An empty, loading or error state | `src/components/feedback/` |
+| A new color or font size | `src/theme/` and `tailwind.config.js` |
+| Fake transactions | `src/data/mock/` |
+| A function that calls CoinGecko | `src/services/` |
+| A function that formats a number | `src/utils/` |
+| A UX Pilot screen export | `designs/` |
