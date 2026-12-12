@@ -29,7 +29,7 @@ export default function HomeScreen() {
       </View>
 
       <View className="mt-3">
-        <ActionTiles />
+        <ActionTiles onPress={(action) => (action === "send" ? router.push("/send") : null)} />
       </View>
 
       <View className="mt-3">

@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { SessionProvider, useSession } from "@/store/SessionProvider";
+import { WalletProvider } from "@/store/WalletProvider";
 import { fontFiles, ThemeProvider, useTheme } from "@/theme";
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -32,6 +33,7 @@ function RootStack() {
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}>
         <Stack.Protected guard={isOnboarded} redirectTo="/welcome">
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="send" />
         </Stack.Protected>
         <Stack.Protected guard={!isOnboarded} redirectTo="/">
           <Stack.Screen name="(onboarding)" />
@@ -49,7 +51,9 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <SessionProvider>
-          <RootStack />
+          <WalletProvider>
+            <RootStack />
+          </WalletProvider>
         </SessionProvider>
       </ThemeProvider>
     </SafeAreaProvider>

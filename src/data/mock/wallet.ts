@@ -1,5 +1,7 @@
 import type { Balances, Rates, Transaction, User } from "@/types/wallet";
 
+import { MOCK_CONTACTS } from "./contacts";
+
 /** Fake test data only. No real money, no real blockchain. */
 
 export const MOCK_USER: User = {
@@ -36,7 +38,8 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     title: "Ama Mensah",
     asset: "USDT",
     amount: 20,
-    fee: 0.1,
+    fee: 0,
+    counterparty: MOCK_CONTACTS[0],
     createdAt: daysAgo(0, 10, 24),
     reference: "KC-7F3A92C1",
   },
@@ -45,6 +48,7 @@ export const MOCK_TRANSACTIONS: Transaction[] = [
     type: "received",
     status: "completed",
     title: "Kwame Boateng",
+    counterparty: MOCK_CONTACTS[1],
     asset: "USDT",
     amount: 50,
     fee: 0,

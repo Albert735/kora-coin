@@ -107,8 +107,8 @@ Home screen content (the style anchor, screen 13), top to bottom: greeting "Good
 
 ## 9. Current status
 - Decided: concept, scope, regulatory framing, design style, the 51-screen list.
-- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo).
-- Next: wallet store so balances change, then the Send flow (recipient, amount, review, PIN confirm, success).
+- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo), wallet store (balances and history saved on the phone), Send flow (recipient search, amount with asset switch, review with note, PIN sheet, success receipt with share).
+- Next: Receive (QR and number), then Activity list and transaction details.
 
 ## 10. What I want from you next
 1. Set up this project folder with this note as `PROJECT.md`.

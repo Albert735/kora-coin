@@ -18,7 +18,7 @@ kora-coin/
 │   │   ├── (onboarding)/   welcome → phone → verify-code → create-pin → confirm-pin →
 │   │   │                   your-details → ghana-card → selfie → verification-status
 │   │   ├── (tabs)/         Bottom tabs: Home, Markets, Scan, Activity, Profile
-│   │   ├── send/           Send flow (screens 22-28)
+│   │   ├── send/           index (pick recipient) → amount → review (+ PIN sheet) → success
 │   │   ├── receive/        Receive QR (screen 29)
 │   │   ├── convert/        Convert flow (screens 32-35)
 │   │   ├── add-money/      Mobile Money deposit (screens 36-38)
@@ -27,7 +27,7 @@ kora-coin/
 │   │
 │   ├── components/         REUSABLE pieces used on many screens
 │   │   ├── ui/             Basic building blocks: AppText, AppButton, Card, Chip, TextField, TicketDivider, IconButton...
-│   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, SectionHeader...
+│   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader...
 │   │   ├── feedback/       Messages and states: DemoModeBanner, NoticeBox, EmptyState, ErrorState, ComingSoon...
 │   │   ├── navigation/     BottomTabBar
 │   │   └── wallet/         Money pieces used in many places: AssetIcon, TransactionRow...
@@ -35,7 +35,7 @@ kora-coin/
 │   ├── features/           Pieces that belong to ONE part of the app
 │   │   ├── home/           HomeHeader, BalanceCard, ActionTiles, AssetList, RecentTransactions
 │   │   ├── markets/        RateRow, PriceChart, AlertRow...
-│   │   ├── send/           RecipientRow, AmountPad, SendSummary...
+│   │   ├── send/           RecentContacts, ContactList, AmountDisplay, AssetSwitcher, ConfirmPinSheet, DetailRows...
 │   │   ├── receive/        QrCodeCard...
 │   │   ├── convert/        ConvertForm, RateCountdown...
 │   │   ├── money/          ProviderPicker (MTN, Telecel, AT)...
@@ -46,7 +46,8 @@ kora-coin/
 │   ├── theme/              Colors (light + dark), fonts, spacing, ThemeProvider / useTheme
 │   ├── data/mock/          Fake data: balances, contacts, transactions (test funds only)
 │   ├── services/           Talking to the outside world: secureStorage (PIN), later the rates API
-│   ├── store/              App-wide state: SessionProvider (onboarding, name, phone, PIN)
+│   ├── store/              App-wide state: SessionProvider (onboarding, name, phone, PIN),
+│   │                       WalletProvider (balances, transactions, send)
 │   ├── hooks/              Reusable logic: useWallet, useRates...
 │   ├── utils/              Small helper functions: formatCurrency, cn...
 │   └── types/              TypeScript types shared across the app
@@ -99,6 +100,7 @@ Every components folder has an `index.ts` that lists what it exports. Add new co
 - Fonts are loaded in `src/app/_layout.tsx` from `src/theme/fonts.ts`.
 - Light and dark mode: every color class reads a CSS variable that `ThemeProvider` switches, so the same `bg-card` works in both. Never hardcode a hex color.
 - Where a class can't reach (icon colors, gradients), use `const { colors, gradients } = useTheme()`. Don't import palette colors directly.
+- Anything in a `Modal` renders outside the themed tree: put `style={themeStyle}` (from `useTheme()`) on its root View, as `BottomSheet` does.
 - Use `text-accent` / `tone="accent"` for lime text and icons (deep green in light mode). Use `bg-lime` only for fills like the selected chip.
 
 ## Where does it go?

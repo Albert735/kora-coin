@@ -20,6 +20,11 @@ type ThemeValue = {
   /** Raw color values for places classes can't reach (icon colors, gradients, status bar). */
   colors: Palette & typeof assetColors;
   gradients: Gradients;
+  /**
+   * The theme's CSS variables as a style. Apply it to the root View of anything rendered
+   * outside the normal tree (a Modal), so its color classes still work.
+   */
+  themeStyle: (typeof cssVars)["dark"];
   setPreference: (preference: ThemePreference) => void;
 };
 
@@ -47,6 +52,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       scheme,
       colors: { ...(scheme === "dark" ? dark : light), ...assetColors },
       gradients: gradients[scheme],
+      themeStyle: cssVars[scheme],
       setPreference: (next) => {
         setPreferenceState(next);
         AsyncStorage.setItem(STORAGE_KEY, next).catch(() => {});

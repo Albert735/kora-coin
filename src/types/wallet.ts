@@ -25,6 +25,15 @@ export type TransactionType = "sent" | "received" | "converted" | "deposit" | "c
 
 export type TransactionStatus = "completed" | "pending" | "failed";
 
+/** Someone you can send to. All demo contacts are Kora Coin users. */
+export type Contact = {
+  id: string;
+  name: string;
+  username: string;
+  /** 9 local digits, e.g. "205550142". */
+  phone: string;
+};
+
 export type Transaction = {
   id: string;
   type: TransactionType;
@@ -36,6 +45,10 @@ export type Transaction = {
   fee: number;
   createdAt: Date;
   reference: string;
+  /** The other person, for sends and receives. */
+  counterparty?: Contact;
+  /** Optional message, e.g. "Lunch · Friday". */
+  note?: string;
 };
 
 export type User = {
