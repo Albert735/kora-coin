@@ -36,13 +36,13 @@ export function SelfieCapture({ isDone, onCaptured }: SelfieCaptureProps) {
         disabled={state === "capturing"}
         className={cn(
           "h-60 w-60 items-center justify-center rounded-full border-2 bg-card",
-          state === "done" ? "border-lime" : "border-dashed border-border-strong",
+          state === "done" ? "border-signal" : "border-dashed border-border-strong",
         )}
       >
         {state === "idle" ? (
           <>
             <Ionicons name="camera-outline" size={40} color={colors.accent} />
-            <AppText weight="semibold" className="mt-3">
+            <AppText weight="medium" className="mt-3">
               Tap to open camera
             </AppText>
           </>
@@ -55,10 +55,10 @@ export function SelfieCapture({ isDone, onCaptured }: SelfieCaptureProps) {
           </>
         ) : (
           <>
-            <View className="h-16 w-16 items-center justify-center rounded-full bg-lime">
-              <Ionicons name="checkmark" size={34} color={colors["on-lime"]} />
+            <View className="h-16 w-16 items-center justify-center rounded-full bg-signal">
+              <Ionicons name="checkmark" size={34} color={colors["on-signal"]} />
             </View>
-            <AppText weight="semibold" className="mt-3">
+            <AppText weight="medium" className="mt-3">
               Selfie captured
             </AppText>
             <AppText variant="small" tone="secondary">

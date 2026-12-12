@@ -22,7 +22,7 @@ export function HomeHeader({ fullName, hasUnreadNotifications, onAvatarPress, on
         <AppText tone="secondary" style={{ fontSize: 15, lineHeight: 20 }}>
           Welcome back 👋
         </AppText>
-        <AppText weight="semibold" numberOfLines={1} style={{ fontSize: 20, lineHeight: 26 }}>
+        <AppText weight="medium" numberOfLines={1} style={{ fontSize: 20, lineHeight: 26 }}>
           {fullName}
         </AppText>
       </View>
@@ -30,7 +30,7 @@ export function HomeHeader({ fullName, hasUnreadNotifications, onAvatarPress, on
       <View>
         <IconButton icon="notifications-outline" label="Notifications" size={48} onPress={onNotificationsPress} />
         {hasUnreadNotifications ? (
-          <View pointerEvents="none" className="absolute right-3 top-3 h-2.5 w-2.5 rounded-full bg-error" />
+          <View pointerEvents="none" className="absolute right-3 top-3 h-2 w-2 rounded-[2px] bg-signal" />
         ) : null}
       </View>
     </View>

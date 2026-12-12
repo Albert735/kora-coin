@@ -90,14 +90,14 @@ export function MomoRecipientForm({ initialPhone = "", onChange }: MomoRecipient
             </>
           ) : check.state === "found" ? (
             <>
-              <View className="h-10 w-10 items-center justify-center rounded-full bg-lime">
-                <Ionicons name="checkmark" size={22} color={colors["on-lime"]} />
+              <View className="h-10 w-10 items-center justify-center rounded-full bg-signal">
+                <Ionicons name="checkmark" size={22} color={colors["on-signal"]} />
               </View>
               <View className="flex-1">
                 <AppText variant="small" tone="secondary">
                   Registered name
                 </AppText>
-                <AppText weight="semibold" style={{ fontSize: 17, lineHeight: 23 }}>
+                <AppText weight="medium" style={{ fontSize: 17, lineHeight: 23 }}>
                   {check.name}
                 </AppText>
                 <AppText variant="caption" tone="secondary">
@@ -109,7 +109,7 @@ export function MomoRecipientForm({ initialPhone = "", onChange }: MomoRecipient
             <>
               <Ionicons name="close-circle" size={26} color={colors.error} />
               <View className="flex-1">
-                <AppText weight="semibold">No wallet found</AppText>
+                <AppText weight="medium">No wallet found</AppText>
                 <AppText variant="small" tone="secondary">
                   There's no {network ? MOMO_NETWORKS[network].name : "Mobile Money"} wallet on this number. Check the number or the network.
                 </AppText>

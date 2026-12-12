@@ -21,7 +21,7 @@ export function RecipientPill({ name, detail, isMomo, onChange }: RecipientPillP
       </AppText>
       {onChange ? (
         <Pressable accessibilityRole="button" onPress={onChange} hitSlop={8}>
-          <AppText variant="small" tone="accent" weight="semibold" className="ml-1">
+          <AppText variant="small" tone="accent" weight="medium" className="ml-1">
             Change
           </AppText>
         </Pressable>

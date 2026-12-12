@@ -21,10 +21,10 @@ export function ActionTiles({ onPress }: { onPress?: (action: HomeAction) => voi
           accessibilityRole="button"
           accessibilityLabel={action.title}
           onPress={() => onPress?.(action.id)}
-          className="w-[48.5%] rounded-tile border border-border bg-card-raised p-4 active:bg-card"
+          className="w-[48.5%] rounded-card border border-border bg-card p-4 active:bg-card-raised"
         >
           <IconCircle icon={action.icon} size={38} />
-          <AppText weight="semibold" className="mt-6">
+          <AppText weight="medium" className="mt-6">
             {action.title}
           </AppText>
           <AppText variant="caption" tone="secondary" className="mt-0.5" numberOfLines={1}>

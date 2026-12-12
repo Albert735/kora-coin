@@ -19,7 +19,7 @@ export function DetailRows({ rows, className }: { rows: DetailRow[]; className?:
       {rows.map((row) => (
         <View key={row.label} className="flex-row items-center justify-between gap-4">
           <AppText tone="secondary">{row.label}</AppText>
-          <AppText weight="semibold" tone={row.tone ?? "primary"} numeric={row.numeric} className="flex-shrink text-right">
+          <AppText weight="medium" tone={row.tone ?? "primary"} numeric={row.numeric} className="flex-shrink text-right">
             {row.value}
           </AppText>
         </View>

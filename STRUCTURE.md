@@ -94,15 +94,15 @@ Every components folder has an `index.ts` that lists what it exports. Add new co
 ## Styling
 
 - Style with NativeWind classes (`className="bg-surface rounded-card p-4"`), not `StyleSheet`.
-- Use the named colors from `src/theme/colors.js` (`bg-background`, `bg-card`, `bg-card-raised`, `bg-lime`, `text-text-secondary`, `border-border`), never raw hex codes in screens.
-- Use `<AppText variant tone weight>` for all text. Don't put `font-bold` etc. in className: each Inter weight is its own font file, so AppText picks it with the `weight` prop.
-- Use `<AppButton variant>` for buttons: `primary` (solid lime), `secondary` (dark outline), `ghost`.
-- Tab screens start with `<ScreenHeader eyebrow title>` ("All your" / "ACTIVITY").
+- Use the named colors from `src/theme/colors.js` (`bg-background`, `bg-card`, `bg-card-raised`, `bg-signal`, `bg-inverse`, `text-text-secondary`, `border-border`), never raw hex codes in screens.
+- Use `<AppText variant tone weight>` for all text. Weights are `light`, `regular`, `medium` (no bold). Don't put `font-*` in className: each Inter weight is its own font file, so AppText picks it with the `weight` prop.
+- Use `<AppButton variant>` for buttons: `primary` (solid orange), `secondary` (dark outline), `ghost`.
+- Tab screens start with `<ScreenHeader eyebrow title>` ("All your" / "Activity"). Text links use `<ArrowLink>`.
 - Fonts are loaded in `src/app/_layout.tsx` from `src/theme/fonts.ts`.
 - Light and dark mode: every color class reads a CSS variable that `ThemeProvider` switches, so the same `bg-card` works in both. Never hardcode a hex color.
 - Where a class can't reach (icon colors, gradients), use `const { colors, gradients } = useTheme()`. Don't import palette colors directly.
 - Anything in a `Modal` renders outside the themed tree: put `style={themeStyle}` (from `useTheme()`) on its root View, as `BottomSheet` does.
-- Use `text-accent` / `tone="accent"` for lime text and icons (deep green in light mode). Use `bg-lime` only for fills like the selected chip.
+- Orange is a signal, not a theme: `tone="accent"` / `bg-signal` only for links, the main button, markers, PIN dots and focus. Selected chips use `bg-inverse`.
 
 ## Where does it go?
 

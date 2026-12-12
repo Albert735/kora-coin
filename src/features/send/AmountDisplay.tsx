@@ -45,7 +45,7 @@ export function AmountDisplay({ typed, asset, available, equivalent, error }: Am
           {formatTypedAmount(typed)}
         </AppText>
         {!isCedi ? (
-          <AppText variant="amount-sm" tone="accent" className="mb-3 ml-2">
+          <AppText variant="amount-sm" tone="secondary" className="mb-3 ml-2">
             {unit}
           </AppText>
         ) : null}

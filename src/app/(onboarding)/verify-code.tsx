@@ -63,7 +63,7 @@ export default function VerifyCodeScreen() {
         )}
         {isDone ? (
           <Pressable accessibilityRole="button" onPress={restart} hitSlop={8}>
-            <AppText variant="small" tone="accent" weight="semibold">
+            <AppText variant="small" tone="accent" weight="medium">
               Resend code
             </AppText>
           </Pressable>

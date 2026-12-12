@@ -12,7 +12,7 @@ type CodeBoxesProps = {
   className?: string;
 };
 
-/** One box per digit of a verification code. The next empty box gets the lime outline. */
+/** One box per digit of a verification code. The next empty box gets the orange outline. */
 export function CodeBoxes({ value, length = 6, hasError, className }: CodeBoxesProps) {
   return (
     <View className={cn("flex-row justify-between gap-2", className)}>

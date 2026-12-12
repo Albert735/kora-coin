@@ -37,10 +37,10 @@ export default function SendSuccessScreen() {
     ...(isMomo && tx.momo
       ? [
           { label: "To", value: `${networkName} · ${maskPhone(tx.momo.phone)}` },
-          { label: "They received", value: formatCedis(tx.receivedCedis ?? 0), numeric: true, tone: "accent" as const },
+          { label: "They received", value: formatCedis(tx.receivedCedis ?? 0), numeric: true },
           { label: "Fee", value: money(tx.fee), numeric: true },
         ]
-      : [{ label: "Fee", value: "Free", tone: "accent" as const }]),
+      : [{ label: "Fee", value: "Free" }]),
     ...(tx.note ? [{ label: "Note", value: tx.note }] : []),
     { label: "Reference", value: tx.reference, numeric: true },
     { label: "Status", value: "Completed", tone: "success" },

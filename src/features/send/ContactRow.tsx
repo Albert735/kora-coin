@@ -17,7 +17,7 @@ type ContactRowProps = {
 
 /**
  * One person you can send to: avatar, verified legal name, @username and masked number, and a radio.
- * Selected rows get a lime outline.
+ * Selected rows get an orange outline.
  */
 export function ContactRow({ contact, isSelected, onPress, tag }: ContactRowProps) {
   return (
@@ -28,7 +28,7 @@ export function ContactRow({ contact, isSelected, onPress, tag }: ContactRowProp
       onPress={onPress}
       className={cn(
         "flex-row items-center gap-3 rounded-tile border px-3 py-3",
-        isSelected ? "border-lime bg-olive/40" : "border-transparent active:bg-card-raised",
+        isSelected ? "border-signal bg-signal-soft" : "border-transparent active:bg-card-raised",
       )}
     >
       <Avatar name={contact.name} size={46} />
@@ -46,10 +46,10 @@ export function ContactRow({ contact, isSelected, onPress, tag }: ContactRowProp
       <View
         className={cn(
           "h-6 w-6 items-center justify-center rounded-full border-2",
-          isSelected ? "border-lime" : "border-border-strong",
+          isSelected ? "border-signal" : "border-border-strong",
         )}
       >
-        {isSelected ? <View className="h-3 w-3 rounded-full bg-lime" /> : null}
+        {isSelected ? <View className="h-3 w-3 rounded-full bg-signal" /> : null}
       </View>
     </Pressable>
   );

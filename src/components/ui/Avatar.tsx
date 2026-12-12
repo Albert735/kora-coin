@@ -19,14 +19,14 @@ function initialsOf(name: string) {
     .join("");
 }
 
-/** Round avatar with initials in lime on dark olive, e.g. "KA" for Kofi Asante. */
+/** Quiet round avatar with initials, e.g. "KA" for Kofi Asante. */
 export function Avatar({ name, size = 44, className }: AvatarProps) {
   return (
     <View
       style={{ width: size, height: size, borderRadius: size / 2 }}
-      className={cn("items-center justify-center border border-border-strong bg-olive", className)}
+      className={cn("items-center justify-center border border-border bg-card-raised", className)}
     >
-      <AppText tone="accent" weight="semibold" style={{ fontSize: size * 0.36, lineHeight: size * 0.5 }}>
+      <AppText weight="regular" style={{ fontSize: size * 0.34, lineHeight: size * 0.46 }}>
         {initialsOf(name)}
       </AppText>
     </View>

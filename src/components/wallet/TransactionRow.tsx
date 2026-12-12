@@ -57,7 +57,7 @@ export function TransactionRow({ transaction, onPress, className }: TransactionR
       )}
 
       <View className="flex-1">
-        <AppText weight="semibold" numberOfLines={1}>
+        <AppText weight="medium" numberOfLines={1}>
           {transaction.title}
         </AppText>
         <AppText variant="small" tone="secondary" className="mt-0.5">
@@ -66,7 +66,7 @@ export function TransactionRow({ transaction, onPress, className }: TransactionR
       </View>
 
       <View className="items-end">
-        <AppText numeric weight="semibold" tone={isOutgoing ? "primary" : "accent"}>
+        <AppText numeric weight="medium" tone="primary">
           {formatSignedAmount(transaction.amount, unit, isOutgoing)}
         </AppText>
         <StatusChip status={transaction.status} className="mt-0.5" />

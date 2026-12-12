@@ -1,9 +1,8 @@
-import { LinearGradient } from "expo-linear-gradient";
 import type { ReactNode } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView, View } from "react-native";
 import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 
-import { layout, useTheme } from "@/theme";
+import { layout } from "@/theme";
 import { cn } from "@/utils/cn";
 
 type ScreenContainerProps = {
@@ -18,7 +17,7 @@ type ScreenContainerProps = {
   className?: string;
 };
 
-/** Wraps every screen: background with the soft glow at the top, safe area, side padding and an optional pinned footer. */
+/** Wraps every screen: flat stage background, safe area, side padding and an optional pinned footer. */
 export function ScreenContainer({
   children,
   scrollable = true,
@@ -27,19 +26,10 @@ export function ScreenContainer({
   edges = hasTabBar ? ["top"] : ["top", "bottom"],
   className,
 }: ScreenContainerProps) {
-  const { gradients } = useTheme();
   const bottomSpace = hasTabBar ? layout.tabBarClearance : footer ? 16 : 32;
 
   return (
     <View className="flex-1 bg-background">
-      <LinearGradient
-        colors={gradients.screenGlow}
-        locations={[0, 0.4, 0.75]}
-        start={{ x: 0.15, y: 0 }}
-        end={{ x: 0.6, y: 0.7 }}
-        style={{ position: "absolute", top: 0, left: 0, right: 0, height: 520 }}
-        pointerEvents="none"
-      />
       <SafeAreaView edges={edges} className="flex-1">
         <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
           {scrollable ? (

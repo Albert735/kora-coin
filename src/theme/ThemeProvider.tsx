@@ -3,7 +3,7 @@ import { vars } from "nativewind";
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useColorScheme, View } from "react-native";
 
-import { assetColors, dark, gradients, light, toCssVars, type Gradients, type Palette } from "./colors";
+import { assetColors, dark, light, toCssVars, type Palette } from "./colors";
 
 /** What the user picked in Profile → Appearance. */
 export type ThemePreference = "system" | "light" | "dark";
@@ -17,9 +17,8 @@ const cssVars = { dark: vars(toCssVars(dark)), light: vars(toCssVars(light)) };
 type ThemeValue = {
   preference: ThemePreference;
   scheme: ColorScheme;
-  /** Raw color values for places classes can't reach (icon colors, gradients, status bar). */
+  /** Raw color values for places classes can't reach (icon colors, status bar). */
   colors: Palette & typeof assetColors;
-  gradients: Gradients;
   /**
    * The theme's CSS variables as a style. Apply it to the root View of anything rendered
    * outside the normal tree (a Modal), so its color classes still work.
@@ -51,7 +50,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       preference,
       scheme,
       colors: { ...(scheme === "dark" ? dark : light), ...assetColors },
-      gradients: gradients[scheme],
       themeStyle: cssVars[scheme],
       setPreference: (next) => {
         setPreferenceState(next);
@@ -70,7 +68,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Current theme: colors, gradients, light/dark, and the setter for Profile → Appearance. */
+/** Current theme: colors, light/dark, and the setter for Profile → Appearance. */
 export function useTheme() {
   const theme = useContext(ThemeContext);
   if (!theme) throw new Error("useTheme must be used inside ThemeProvider");

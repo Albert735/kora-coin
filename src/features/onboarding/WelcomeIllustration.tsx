@@ -1,63 +1,70 @@
 import { View } from "react-native";
 
-import { AssetIcon } from "@/components/wallet";
 import { useTheme } from "@/theme";
 
 /**
- * Three asset coins (₵, ₮, ₿) orbiting a glowing Kora Coin mark.
- * Built from plain views, so it's light on low-end phones.
+ * The Welcome "object": two separated rounded plates floating on the dark stage,
+ * tilted in opposite directions with a faint light catching their top edges.
+ * A small orange mark sits on the front plate. Plain views, light on low-end phones.
  */
-export function WelcomeIllustration({ size = 280 }: { size?: number }) {
-  const { colors } = useTheme();
-  const ring = (scale: number, opacity: number) => (
+export function WelcomeIllustration({ size = 300 }: { size?: number }) {
+  const { scheme } = useTheme();
+  const isDark = scheme === "dark";
+  const plateW = size * 0.66;
+  const plateH = size * 0.42;
+
+  const plate = (rotate: string, offsetY: number, face: string, side: string, highlight: string, z: number) => (
     <View
       style={{
         position: "absolute",
-        width: size * scale,
-        height: size * scale,
-        borderRadius: (size * scale) / 2,
-        borderWidth: 1,
-        borderColor: colors.accent,
-        opacity,
+        width: plateW,
+        height: plateH,
+        borderRadius: plateH * 0.22,
+        backgroundColor: face,
+        borderTopWidth: 1,
+        borderLeftWidth: 0.5,
+        borderRightWidth: 0.5,
+        borderBottomWidth: 6,
+        borderTopColor: highlight,
+        borderLeftColor: highlight,
+        borderRightColor: highlight,
+        borderBottomColor: side,
+        transform: [{ translateY: offsetY }, { rotate }],
+        zIndex: z,
       }}
     />
   );
 
   return (
-    <View style={{ width: size, height: size }} className="items-center justify-center self-center">
-      {ring(1, 0.12)}
-      {ring(0.72, 0.22)}
-      {ring(0.44, 0.35)}
-
-      {/* Centre mark */}
+    <View style={{ width: size, height: size * 0.8 }} className="items-center justify-center self-center">
+      {plate(
+        "10deg",
+        size * 0.13,
+        isDark ? "#141416" : "#E4E4E8",
+        isDark ? "#050506" : "#CFCFD4",
+        isDark ? "rgba(255,255,255,0.18)" : "rgba(255,255,255,0.9)",
+        1,
+      )}
+      {plate(
+        "-8deg",
+        -size * 0.08,
+        isDark ? "#1E1E21" : "#FFFFFF",
+        isDark ? "#0A0A0B" : "#D9D9DE",
+        isDark ? "rgba(255,255,255,0.45)" : "rgba(255,255,255,1)",
+        2,
+      )}
+      {/* Orange mark on the front plate */}
       <View
         style={{
-          width: size * 0.3,
-          height: size * 0.3,
-          borderRadius: size * 0.15,
-          shadowColor: colors.lime,
-          shadowOpacity: 0.55,
-          shadowRadius: 30,
-          shadowOffset: { width: 0, height: 0 },
-          elevation: 12,
+          position: "absolute",
+          zIndex: 3,
+          width: size * 0.07,
+          height: size * 0.07,
+          borderRadius: size * 0.018,
+          transform: [{ translateY: -size * 0.08 }, { rotate: "-8deg" }],
         }}
-        className="items-center justify-center bg-lime"
-      >
-        <View className="h-1/2 w-1/2 items-center justify-center rounded-full border-4 border-on-lime">
-          <View className="h-2 w-2 rounded-full bg-on-lime" />
-        </View>
-      </View>
-
-      {/* Orbiting coins */}
-      <View style={{ position: "absolute", top: size * 0.04, right: size * 0.14 }}>
-        <AssetIcon code="BTC" size={size * 0.17} />
-      </View>
-      <View style={{ position: "absolute", bottom: size * 0.12, left: size * 0.02 }}>
-        <AssetIcon code="USDT" size={size * 0.19} />
-      </View>
-      <View style={{ position: "absolute", bottom: size * 0.02, right: size * 0.22 }}>
-        <AssetIcon code="GHS" size={size * 0.14} />
-      </View>
+        className="bg-signal"
+      />
     </View>
   );
 }

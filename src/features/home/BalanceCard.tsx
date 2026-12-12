@@ -43,7 +43,7 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
         <AppText variant="amount" numeric>
           {isHidden ? HIDDEN : formatAmount(totalInUsdt)}
         </AppText>
-        <AppText variant="amount-sm" tone="accent" className="mb-2.5 ml-2">
+        <AppText variant="amount-sm" tone="secondary" className="mb-2.5 ml-2">
           USDT
         </AppText>
       </View>
@@ -62,19 +62,19 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
       <View className="flex-row">
         <View className="flex-1">
           <View className="flex-row items-center gap-1.5">
-            <Ionicons name="arrow-down-outline" size={14} color={colors.accent} />
+            <Ionicons name="arrow-down-outline" size={14} color={colors["text-secondary"]} />
             <AppText variant="caption" tone="secondary">
               In · {monthName}
             </AppText>
           </View>
-          <AppText variant="amount-sm" tone="accent" numeric className="mt-1">
+          <AppText variant="amount-sm" numeric className="mt-1">
             +{formatAmount(monthIn)}
           </AppText>
         </View>
         <View className="mx-3 w-px bg-border-strong" />
         <View className="flex-1 pl-2">
           <View className="flex-row items-center gap-1.5">
-            <Ionicons name="arrow-up-outline" size={14} color={colors.text} />
+            <Ionicons name="arrow-up-outline" size={14} color={colors["text-secondary"]} />
             <AppText variant="caption" tone="secondary">
               Out · {monthName}
             </AppText>

@@ -55,15 +55,15 @@ export default function GhanaCardScreen() {
         onPress={() => setHasPhoto(true)}
         className={cn(
           "h-44 items-center justify-center rounded-card border-2 bg-card",
-          hasPhoto ? "border-lime" : submitted ? "border-dashed border-error" : "border-dashed border-border-strong",
+          hasPhoto ? "border-signal" : submitted ? "border-dashed border-error" : "border-dashed border-border-strong",
         )}
       >
         {hasPhoto ? (
           <View className="items-center">
-            <View className="h-14 w-14 items-center justify-center rounded-full bg-lime">
-              <Ionicons name="checkmark" size={30} color={colors["on-lime"]} />
+            <View className="h-14 w-14 items-center justify-center rounded-full bg-signal">
+              <Ionicons name="checkmark" size={30} color={colors["on-signal"]} />
             </View>
-            <AppText weight="semibold" className="mt-3">
+            <AppText weight="medium" className="mt-3">
               Card photo added
             </AppText>
             <AppText variant="small" tone="secondary">
@@ -73,7 +73,7 @@ export default function GhanaCardScreen() {
         ) : (
           <View className="items-center">
             <Ionicons name="card-outline" size={36} color={colors.accent} />
-            <AppText weight="semibold" className="mt-2">
+            <AppText weight="medium" className="mt-2">
               Take a photo
             </AppText>
             <AppText variant="small" tone="secondary">

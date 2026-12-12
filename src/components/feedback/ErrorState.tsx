@@ -18,12 +18,12 @@ export function ErrorState({ title = "Something went wrong", onRetry, className 
   return (
     <View className={cn("items-center py-8", className)}>
       <IconCircle icon="warning-outline" size={56} color={colors.error} />
-      <AppText weight="semibold" className="mt-4">
+      <AppText weight="medium" className="mt-4">
         {title}
       </AppText>
       {onRetry ? (
         <Pressable accessibilityRole="button" onPress={onRetry} className="mt-2 px-4 py-2">
-          <AppText tone="accent" weight="semibold">
+          <AppText tone="accent" weight="medium">
             Try again
           </AppText>
         </Pressable>

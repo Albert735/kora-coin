@@ -18,8 +18,8 @@ export function EmptyState({ title, message, icon = "receipt-outline", className
   const { colors } = useTheme();
   return (
     <View className={cn("items-center py-8", className)}>
-      <IconCircle icon={icon} size={56} color={colors.accent} />
-      <AppText weight="semibold" className="mt-4">
+      <IconCircle icon={icon} size={56} color={colors["text-secondary"]} />
+      <AppText weight="medium" className="mt-4">
         {title}
       </AppText>
       {message ? (

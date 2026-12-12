@@ -35,13 +35,13 @@ export function AssetList({ balances, rates, onAssetPress, onConvertPress }: Ass
             >
               <AssetIcon code={code} size={42} />
               <View className="flex-1">
-                <AppText weight="semibold">{ASSET_NAMES[code]}</AppText>
-                <AppText variant="small" tone={change < 0 ? "error" : change > 0 ? "accent" : "secondary"} numeric>
+                <AppText weight="medium">{ASSET_NAMES[code]}</AppText>
+                <AppText variant="small" tone={change < 0 ? "error" : change > 0 ? "success" : "secondary"} numeric>
                   {formatChange(change)} today
                 </AppText>
               </View>
               <View className="items-end">
-                <AppText weight="semibold" numeric>
+                <AppText weight="medium" numeric>
                   {isCedi ? formatCedis(balances[code]) : `${formatAmount(balances[code], asset.decimals)} ${asset.unit}`}
                 </AppText>
                 {!isCedi ? (

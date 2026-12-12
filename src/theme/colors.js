@@ -1,58 +1,64 @@
 /**
  * Kora Coin colors: the single source of truth, for dark and light mode.
+ * Style: objects emerging from darkness. Black stages, off-black surfaces,
+ * porcelain light mode, and one signal orange used sparingly (main button,
+ * links, small markers, money arriving).
  * Both palettes have the same names. Tailwind classes (bg-card, text-text...)
- * read CSS variables that ThemeProvider switches, so screens never need to
- * know which mode is on. Plain JavaScript so Tailwind can read it.
+ * read CSS variables that ThemeProvider switches. Plain JavaScript so Tailwind can read it.
  */
 
 const dark = {
   // Backgrounds
-  background: "#0D0E0A",
-  card: "#181A14",
-  "card-raised": "#22251C",
-  circle: "#1F211B",
-  border: "rgba(255,255,255,0.07)",
-  "border-strong": "rgba(255,255,255,0.14)",
+  background: "#000000", // stage black
+  card: "#0F1012", // off-black surfaces
+  "card-raised": "#1A1A1A", // pills, chips, pressed states
+  circle: "#161618", // icon circles
+  border: "rgba(255,255,255,0.08)", // hairlines
+  "border-strong": "rgba(255,255,255,0.18)",
 
-  // Brand
-  lime: "#C8FF2E", // fills: active chip, selected radio
-  accent: "#C8FF2E", // lime used as text or icon color (links, positive amounts)
-  olive: "#2C3612", // active tab pill, avatar background
-  "on-lime": "#0D0E0A",
+  // Signal
+  signal: "#FF5102", // fills: main button, PIN dots, small markers
+  accent: "#FF5102", // orange used as text or icon color (links, money arriving)
+  "signal-soft": "rgba(255,81,2,0.14)", // faint orange wash: selected rows
+  "on-signal": "#FFFFFF", // text on orange
+  inverse: "#F2F2F4", // selected chip / tab background (porcelain on black)
+  "on-inverse": "#0F1012",
 
   // Text
-  text: "#F5F6F0",
-  "text-secondary": "#9A9D92",
-  "text-faint": "#62655C",
+  text: "#F2F2F4", // porcelain
+  "text-secondary": "#8A8A8C",
+  "text-faint": "#5A5A5C",
 
   // Status
-  success: "#3DDC97",
+  success: "#30C77B",
   warning: "#F5A524",
-  "warning-surface": "#2A2119",
-  error: "#FF5A5F",
+  "warning-surface": "#1C1610",
+  error: "#FF453A",
 };
 
 const light = {
-  background: "#F4F5F0",
+  background: "#F2F2F4", // porcelain
   card: "#FFFFFF",
-  "card-raised": "#F8F9F4",
-  circle: "#F0F2EA",
-  border: "rgba(13,14,10,0.07)",
-  "border-strong": "rgba(13,14,10,0.13)",
+  "card-raised": "#E9E9EC",
+  circle: "#EDEDF0",
+  border: "rgba(15,16,18,0.08)",
+  "border-strong": "rgba(15,16,18,0.16)",
 
-  lime: "#C8FF2E",
-  accent: "#4E7A00", // lime is unreadable as text on white, so text uses a deep green
-  olive: "#EAF7C2",
-  "on-lime": "#0D0E0A",
+  signal: "#FF5102",
+  accent: "#E04500", // slightly deeper orange so text stays readable on white
+  "signal-soft": "rgba(255,81,2,0.08)",
+  "on-signal": "#FFFFFF",
+  inverse: "#0F1012",
+  "on-inverse": "#F2F2F4",
 
-  text: "#111310",
-  "text-secondary": "#5E6259",
-  "text-faint": "#9EA198",
+  text: "#0F1012",
+  "text-secondary": "#6B6B6A",
+  "text-faint": "#A3A3A6",
 
-  success: "#16865A",
+  success: "#1E9E5E",
   warning: "#B26B00",
-  "warning-surface": "#FFF3DF",
-  error: "#D63B3B",
+  "warning-surface": "#FFF4E5",
+  error: "#D93025",
 };
 
 /** Same in both modes (icons only). */
@@ -62,22 +68,12 @@ const assetColors = {
   btc: "#F7931A",
 };
 
-const gradients = {
-  dark: {
-    /** Soft olive glow at the top of every screen. */
-    screenGlow: ["#252E0F", "#121409", "#0D0E0A"],
-  },
-  light: {
-    screenGlow: ["#E4F3B5", "#F1F4E6", "#F4F5F0"],
-  },
-};
-
 function hexToChannels(hex) {
   const n = parseInt(hex.replace("#", ""), 16);
   return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
 }
 
-/** CSS variables for NativeWind's vars(). Hex colors become "r g b" so opacity classes (bg-lime/20) work. */
+/** CSS variables for NativeWind's vars(). Hex colors become "r g b" so opacity classes (bg-signal/20) work. */
 function toCssVars(palette) {
   const out = {};
   for (const [name, value] of Object.entries(palette)) {
@@ -86,4 +82,4 @@ function toCssVars(palette) {
   return out;
 }
 
-module.exports = { dark, light, assetColors, gradients, toCssVars };
+module.exports = { dark, light, assetColors, toCssVars };

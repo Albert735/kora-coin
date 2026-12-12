@@ -10,11 +10,11 @@ type RecentContactsProps = {
   onSelect: (contact: Contact) => void;
 };
 
-/** Horizontal row of recent people: avatar with first name. The selected one gets a lime ring. */
+/** Horizontal row of recent people: avatar with first name. The selected one gets an orange ring. */
 export function RecentContacts({ contacts, selectedId, onSelect }: RecentContactsProps) {
   return (
     <View>
-      <AppText variant="caption" tone="secondary" className="uppercase tracking-wider">
+      <AppText variant="caption" tone="secondary" >
         Recent
       </AppText>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} className="-mx-screen mt-3" contentContainerClassName="gap-4 px-screen">
@@ -28,7 +28,7 @@ export function RecentContacts({ contacts, selectedId, onSelect }: RecentContact
               onPress={() => onSelect(contact)}
               className="items-center"
             >
-              <View className={cn("rounded-full border-2 p-0.5", isSelected ? "border-lime" : "border-transparent")}>
+              <View className={cn("rounded-full border-2 p-0.5", isSelected ? "border-signal" : "border-transparent")}>
                 <Avatar name={contact.name} size={58} />
               </View>
               <AppText variant="small" tone={isSelected ? "primary" : "secondary"} className="mt-1.5">

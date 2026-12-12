@@ -59,14 +59,14 @@ export default function ReviewTransferScreen() {
         { label: "From", value: `${asset === "GHS" ? "Cedi" : unit} wallet` },
         { label: "To", value: info.destination },
         ...(asset === "GHS" ? [] : [{ label: "Rate", value: `1 ${unit} = ${formatCedis(quote.rate)}`, numeric: true }]),
-        { label: "They receive", value: formatCedis(quote.receiveCedis), numeric: true, tone: "accent" as const },
+        { label: "They receive", value: formatCedis(quote.receiveCedis), numeric: true },
         { label: "Fee (1%)", value: money(quote.fee), numeric: true },
         { label: "Arrives", value: "Within a few minutes" },
       ]
     : [
         { label: "From", value: `${asset === "GHS" ? "Cedi" : unit} wallet` },
         { label: "Amount", value: money(amount), numeric: true },
-        { label: "Transfer fee", value: "Free", tone: "accent" },
+        { label: "Transfer fee", value: "Free" },
         { label: "Arrives", value: "Instantly" },
       ];
 

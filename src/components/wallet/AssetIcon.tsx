@@ -15,7 +15,7 @@ export function AssetIcon({ code, size = 40 }: { code: AssetCode; size?: number 
       style={{ width: size, height: size, borderRadius: size / 2, borderColor: color + "55", backgroundColor: color + "1F" }}
       className="items-center justify-center border"
     >
-      <AppText style={{ color, fontFamily: fonts.bold, fontSize: size * 0.42, lineHeight: size * 0.55 }}>{asset.glyph}</AppText>
+      <AppText style={{ color, fontFamily: fonts.semibold, fontSize: size * 0.42, lineHeight: size * 0.55 }}>{asset.glyph}</AppText>
     </View>
   );
 }

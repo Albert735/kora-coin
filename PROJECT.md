@@ -40,35 +40,33 @@ The client wants users to be able to share virtual assets such as USDT and Bitco
 - This is general information, not legal advice. A real launch needs a Ghanaian fintech lawyer.
 
 ## 5. Design direction
-Screen content and flows: `designs/uxpilot-export-2026-12-12.pdf`. Visual style: the reference video (dark wallet with electric lime). Tokens live in `src/theme/`.
+Screen content and flows: `designs/uxpilot-export-2026-12-12.pdf`. Visual style: "objects emerging from darkness" (cinematic, calm, scientific). Tokens live in `src/theme/`.
 
-Modes: light and dark. The app follows the phone's setting; Profile → Appearance lets the user pick System, Light or Dark (saved on the device). Light mode uses an off-white background (#F4F5F0), white cards, a pale lime glow and deep green (#4E7A00) for lime-coloured text.
-
-Dark look: near-black screens with a soft olive glow at the top, dark rounded cards with thin outlines, electric lime for actions, selection and positive amounts. Calm, premium, easy to read.
+Modes: light and dark. The app follows the phone's setting; Profile → Appearance lets the user pick System, Light or Dark (saved on the device).
 
 Colors:
-- Background #0D0E0A, cards #181A14, tiles and chips #22251C, icon circles #1F211B, outlines white at 7–14%
-- Lime #C8FF2E: active chip, links ("See all"), positive amounts, selected row outline, active tab outline
-- Olive #2C3612: active tab pill, centre of the glowing button
-- Text #F5F6F0, secondary #9A9D92, faint #62655C
-- Status: Completed #3DDC97, Pending #F5A524, Failed #FF5A5F; warning notice box #2A2119
+- Dark: stage black #000000 background, off-black #0F1012 cards, #1A1A1A pills and chips, white hairlines at 8–18%
+- Light: porcelain #F2F2F4 background, white cards, ink #0F1012 text
+- Signal orange #FF5102, used sparingly: the main button, links (with a small arrow capsule), PIN dots, focus outlines and tiny square markers. Not for amounts or large areas
+- Selected chips and tabs are porcelain on black (inverted), not orange
+- Text: porcelain #F2F2F4, secondary #8A8A8C, faint #5A5A5C (dark mode)
+- Status: success #30C77B, warning #F5A524, error #FF453A
 - Asset colors (icons only): GH₵ gold, USDT #26A17B, BTC #F7931A
 
-Type: Inter for text. Barlow Condensed ExtraBold for the big uppercase screen word ("MONEY", "ACTIVITY") under a small grey line ("Akwaaba Kofi, here's your"). Barlow Condensed SemiBold for amounts and the number pad.
+Type: Inter only. Large titles and amounts in Light (300) with tight tracking; text in Regular; Medium only for names and labels. Hierarchy comes from size and color, not bold.
 
 Patterns:
-- Screen header: small grey line + huge condensed uppercase word, round icon button on the right
-- 2 × 2 action tiles (icon circle, title, hint)
-- Ticket cards: dashed divider with half-circle notches (balance card, review, receipt)
-- Primary button: solid lime pill with dark text (no gradient); secondary is a dark outlined pill
-- Filter chips: lime when selected
-- Selected list row: lime outline and lime radio
-- Floating tab bar: icons in dark circles; the active tab becomes an olive pill with a lime outline and its label
-- Success: check in a glowing ring, then a receipt ticket
+- Flat backgrounds (no glows or gradients), cards separated by hairlines
+- Tab screen header: tiny orange square + small grey line, then a large light title
+- Arrow link: outlined arrow capsule + orange text ("→ See all")
+- Ticket cards with dashed divider and notches (balance, review, receipt)
+- Primary button: solid orange pill, white text; secondary: quiet grey pill with hairline
+- Floating off-black tab bar: icons with labels, active tab brighter with a tiny orange marker
+- Welcome: two tilted plates floating on black with an orange mark, then "Kora Coin" low on the screen in orange with a short promise
 
 Design fixes applied in code: the UX Pilot export says "Sika", "USDC", "SK-" references and "AirtelTigo". The app uses "Kora Coin", "USDT", "KC-" references and "AT Money".
 
-Performance: many users have low-end Android phones and weak connections. Gradients are light (one per screen plus the button). Include loading, offline and error states.
+Performance: many users have low-end Android phones and weak connections. Flat colors, no blur. Include loading, offline and error states.
 
 ## 5b. Sending safely (built into the Send flow)
 Two destinations on the Send screen:
@@ -85,7 +83,7 @@ Anti-impersonation and privacy rules:
 - Every send is confirmed with the PIN.
 
 ## 6. Navigation
-Bottom tabs: Home, Markets, Scan, Activity, Profile, in a floating dark pill bar (active tab shows its label). Native-style stacks, bottom sheets and modals.
+Bottom tabs: Home, Markets, Scan, Activity, Profile, in a floating off-black bar (active tab brighter with an orange marker). Native-style stacks, bottom sheets and modals.
 
 ## 7. The 51 screens
 Onboarding and auth (1-12): 1 Splash; 2 Welcome ("Your money. Your way."); 3 Phone number (+233); 4 OTP; 5 Create PIN; 6 Confirm PIN; 7 Face ID; 8 KYC personal details; 9 KYC Ghana Card number and photo; 10 KYC selfie; 11 KYC review and submit; 12 KYC status (pending, approved, rejected).

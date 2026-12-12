@@ -8,7 +8,7 @@ import { AppText } from "../ui/AppText";
 
 type NoticeBoxProps = {
   message: string;
-  /** "warning" is the brown box with an amber icon; "info" is a dark box with a lime icon. */
+  /** "warning" is the brown box with an amber icon; "info" is a dark box with an orange icon. */
   tone?: "warning" | "info";
   className?: string;
 };

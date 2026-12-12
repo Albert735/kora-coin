@@ -70,7 +70,7 @@ export function KoraRecipientPicker({ selected, onSelect, onSendToMomo }: KoraRe
 
       {result.phoneWithNoAccount ? (
         <Card className="mt-6">
-          <AppText weight="semibold">No Kora Coin account on {formatInternationalPhone(result.phoneWithNoAccount)}</AppText>
+          <AppText weight="medium">No Kora Coin account on {formatInternationalPhone(result.phoneWithNoAccount)}</AppText>
           <AppText variant="small" tone="secondary" className="mt-1">
             You can still send cedis to their Mobile Money wallet.
           </AppText>

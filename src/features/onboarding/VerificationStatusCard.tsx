@@ -12,7 +12,7 @@ type VerificationStatusCardProps = {
   ghanaCardNumber: string;
 };
 
-/** Glowing status badge (pending spinner or lime check) above a receipt-style summary. */
+/** Status badge (pending spinner or orange check) above a receipt-style summary. */
 export function VerificationStatusCard({ status, fullName, phone, ghanaCardNumber }: VerificationStatusCardProps) {
   const { colors } = useTheme();
   const isApproved = status === "approved";
@@ -26,10 +26,7 @@ export function VerificationStatusCard({ status, fullName, phone, ghanaCardNumbe
 
   return (
     <View className="mt-10 items-center">
-      <View
-        className="h-28 w-28 items-center justify-center rounded-full border-2 border-lime bg-card"
-        style={{ shadowColor: colors.lime, shadowOpacity: 0.45, shadowRadius: 24, shadowOffset: { width: 0, height: 0 } }}
-      >
+      <View className="h-28 w-28 items-center justify-center rounded-full border border-signal bg-signal-soft">
         {isApproved ? (
           <Ionicons name="checkmark" size={52} color={colors.accent} />
         ) : (
@@ -37,7 +34,7 @@ export function VerificationStatusCard({ status, fullName, phone, ghanaCardNumbe
         )}
       </View>
 
-      <AppText weight="bold" className="mt-6 text-center" style={{ fontSize: 26, lineHeight: 32 }}>
+      <AppText weight="light" className="mt-6 text-center" style={{ fontSize: 30, lineHeight: 36, letterSpacing: -0.7 }}>
         {isApproved ? "You're verified" : "Checking your details"}
       </AppText>
       <AppText tone="secondary" className="mt-2 text-center">
@@ -53,7 +50,7 @@ export function VerificationStatusCard({ status, fullName, phone, ghanaCardNumbe
           <View key={label} className="flex-row justify-between py-2">
             <AppText tone="secondary">{label}</AppText>
             <AppText
-              weight="semibold"
+              weight="medium"
               tone={label === "Status" ? (isApproved ? "success" : "warning") : "primary"}
               numeric
             >

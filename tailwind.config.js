@@ -17,24 +17,24 @@ module.exports = {
     extend: {
       colors: { ...themeColors, ...assetColors },
       borderRadius: {
-        tile: "22px",
-        card: "26px",
+        tile: "16px",
+        card: "20px",
       },
       spacing: {
         screen: "20px",
         control: "54px",
       },
-      // Size / line height. Fonts are set by <AppText>.
+      // Size / line height / tracking. Ordinary text tightens to -0.02em; fonts are set by <AppText>.
       fontSize: {
-        hero: ["60px", { lineHeight: "60px" }],
-        amount: ["64px", { lineHeight: "68px" }],
-        "amount-md": ["40px", { lineHeight: "44px" }],
-        "amount-sm": ["26px", { lineHeight: "30px" }],
-        title: ["17px", { lineHeight: "22px" }],
-        heading: ["18px", { lineHeight: "24px" }],
-        body: ["15px", { lineHeight: "21px" }],
-        small: ["13px", { lineHeight: "18px" }],
-        caption: ["12px", { lineHeight: "16px" }],
+        hero: ["44px", { lineHeight: "50px", letterSpacing: "-0.9px" }],
+        amount: ["60px", { lineHeight: "68px", letterSpacing: "-1.8px" }],
+        "amount-md": ["40px", { lineHeight: "46px", letterSpacing: "-1px" }],
+        "amount-sm": ["24px", { lineHeight: "29px", letterSpacing: "-0.5px" }],
+        title: ["17px", { lineHeight: "22px", letterSpacing: "-0.3px" }],
+        heading: ["19px", { lineHeight: "24px", letterSpacing: "-0.4px" }],
+        body: ["15px", { lineHeight: "20px", letterSpacing: "-0.3px" }],
+        small: ["13px", { lineHeight: "17px", letterSpacing: "-0.2px" }],
+        caption: ["12px", { lineHeight: "15px", letterSpacing: "-0.1px" }],
         tiny: ["11px", { lineHeight: "14px" }],
       },
     },

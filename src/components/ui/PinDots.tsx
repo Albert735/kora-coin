@@ -10,7 +10,7 @@ type PinDotsProps = {
   className?: string;
 };
 
-/** Row of dots for PIN entry: filled dots turn lime, red on error. The PIN itself is never shown. */
+/** Row of dots for PIN entry: filled dots turn orange, red on error. The PIN itself is never shown. */
 export function PinDots({ filled, length = 4, hasError, className }: PinDotsProps) {
   return (
     <View className={cn("flex-row justify-center gap-5", className)} accessibilityLabel={`${filled} of ${length} digits entered`}>
@@ -19,7 +19,7 @@ export function PinDots({ filled, length = 4, hasError, className }: PinDotsProp
           key={i}
           className={cn(
             "h-4 w-4 rounded-full border",
-            hasError ? "border-error bg-error" : i < filled ? "border-lime bg-lime" : "border-border-strong bg-transparent",
+            hasError ? "border-error bg-error" : i < filled ? "border-signal bg-signal" : "border-border-strong bg-transparent",
           )}
         />
       ))}

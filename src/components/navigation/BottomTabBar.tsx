@@ -1,6 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import type { BottomTabBarProps } from "expo-router/js-tabs";
-import { Pressable, useWindowDimensions, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme";
@@ -9,33 +9,31 @@ import { AppText } from "../ui/AppText";
 import type { IconName } from "../ui/IconButton";
 
 /** Icon and label for each tab, keyed by the route file name in src/app/(tabs). */
-const TABS: Record<string, { label: string; icon: IconName }> = {
-  index: { label: "Home", icon: "home-outline" },
-  markets: { label: "Markets", icon: "stats-chart-outline" },
-  scan: { label: "Scan", icon: "scan-outline" },
-  activity: { label: "Activity", icon: "time-outline" },
-  profile: { label: "Profile", icon: "person-outline" },
+const TABS: Record<string, { label: string; icon: IconName; activeIcon: IconName }> = {
+  index: { label: "Home", icon: "home-outline", activeIcon: "home" },
+  markets: { label: "Markets", icon: "stats-chart-outline", activeIcon: "stats-chart" },
+  scan: { label: "Scan", icon: "scan-outline", activeIcon: "scan" },
+  activity: { label: "Activity", icon: "time-outline", activeIcon: "time" },
+  profile: { label: "Profile", icon: "person-outline", activeIcon: "person" },
 };
 
 /**
- * Floating dark pill. Each tab is an icon in a circle; the active tab grows
- * into an olive pill with a lime outline and its label.
+ * Floating off-black bar. Every tab shows its icon and label; the active one is
+ * brighter with a tiny orange square marker above it.
  */
 export function BottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
-  const { width } = useWindowDimensions();
-  // Big buttons (54pt), shrinking only on narrow phones so all five tabs fit.
-  // Room = screen − side margins (40) − bar padding (16) − gaps (24) − active pill (~125), shared by 4 circles.
-  const size = Math.max(44, Math.min(54, Math.floor((width - 40 - 16 - 24 - 125) / 4)));
 
   return (
     <View
       pointerEvents="box-none"
-      className="absolute inset-x-0 bottom-0 items-center px-screen"
+      className="absolute inset-x-0 bottom-0 px-screen"
       style={{ paddingBottom: Math.max(insets.bottom, 12) }}
     >
-      <View className="w-full flex-row items-center justify-between gap-1.5 rounded-full border border-border-strong bg-card p-2">
+      <View
+        className="flex-row items-center rounded-2xl border border-border-strong bg-card px-1 py-2"
+      >
         {state.routes.map((route, index) => {
           const tab = TABS[route.name];
           if (!tab) return null;
@@ -53,19 +51,17 @@ export function BottomTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
               accessibilityLabel={tab.label}
               accessibilityState={{ selected: isActive }}
               onPress={onPress}
-              style={isActive ? { height: size } : { height: size, width: size }}
-              className={
-                isActive
-                  ? "flex-row items-center gap-2 rounded-full border border-accent/60 bg-olive px-4"
-                  : "items-center justify-center rounded-full border border-border bg-circle active:bg-card-raised"
-              }
+              className="flex-1 items-center py-1.5 active:opacity-60"
             >
-              <Ionicons name={tab.icon} size={Math.round(size * 0.44)} color={isActive ? colors.accent : colors["text-secondary"]} />
-              {isActive ? (
-                <AppText weight="semibold" style={{ fontSize: 16, lineHeight: 22 }}>
-                  {tab.label}
-                </AppText>
-              ) : null}
+              <View className={isActive ? "mb-1.5 h-1.5 w-1.5 rounded-[2px] bg-signal" : "mb-1.5 h-1.5 w-1.5"} />
+              <Ionicons
+                name={isActive ? tab.activeIcon : tab.icon}
+                size={25}
+                color={isActive ? colors.text : colors["text-faint"]}
+              />
+              <AppText variant="caption" tone={isActive ? "primary" : "faint"} className="mt-1" style={{ fontSize: 12.5 }}>
+                {tab.label}
+              </AppText>
             </Pressable>
           );
         })}

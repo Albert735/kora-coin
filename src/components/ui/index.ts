@@ -1,5 +1,6 @@
 export { AppButton } from "./AppButton";
 export { AppText } from "./AppText";
+export { ArrowLink } from "./ArrowLink";
 export { Avatar } from "./Avatar";
 export { BottomSheet } from "./BottomSheet";
 export { Card } from "./Card";

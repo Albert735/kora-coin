@@ -17,7 +17,7 @@ export default function ProfileScreen() {
       <Card className="mt-5 flex-row items-center gap-4">
         <Avatar name={fullName} size={56} />
         <View className="flex-1">
-          <AppText weight="semibold" style={{ fontSize: 18, lineHeight: 24 }}>
+          <AppText weight="medium" style={{ fontSize: 18, lineHeight: 24 }}>
             {fullName}
           </AppText>
           <AppText variant="small" tone="secondary">

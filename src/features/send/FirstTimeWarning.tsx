@@ -12,7 +12,7 @@ export function FirstTimeWarning({ firstName, className }: { firstName: string; 
     <View className={cn("rounded-tile border border-warning/40 bg-warning-surface p-4", className)}>
       <View className="flex-row items-center gap-2">
         <Ionicons name="shield-outline" size={18} color={colors.warning} />
-        <AppText weight="semibold" tone="warning">
+        <AppText weight="medium" tone="warning">
           First time sending to {firstName}
         </AppText>
       </View>

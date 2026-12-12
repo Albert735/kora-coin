@@ -35,7 +35,7 @@ export function PhoneNumberField({
       leading={
         <View className="flex-row items-center gap-2 border-r border-border-strong pr-3">
           <AppText>🇬🇭</AppText>
-          <AppText weight="semibold">+233</AppText>
+          <AppText weight="medium">+233</AppText>
         </View>
       }
       value={formatLocalPhone(value)}

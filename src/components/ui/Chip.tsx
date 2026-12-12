@@ -10,7 +10,7 @@ type ChipProps = Omit<PressableProps, "children"> & {
   className?: string;
 };
 
-/** Filter pill: lime when selected, dark otherwise (All · Money in · Money out). */
+/** Small pill: glass when idle, porcelain-on-black when selected (All · Money in · Money out). */
 export function Chip({ label, selected, className, ...props }: ChipProps) {
   return (
     <Pressable
@@ -18,12 +18,12 @@ export function Chip({ label, selected, className, ...props }: ChipProps) {
       accessibilityState={{ selected: !!selected }}
       className={cn(
         "h-9 items-center justify-center rounded-full px-4",
-        selected ? "bg-lime" : "border border-border-strong bg-card-raised active:bg-card",
+        selected ? "bg-inverse" : "bg-card-raised active:opacity-70",
         className,
       )}
       {...props}
     >
-      <AppText variant="small" weight={selected ? "semibold" : "medium"} tone={selected ? "on-lime" : "secondary"}>
+      <AppText variant="small" tone={selected ? "on-inverse" : "secondary"} weight={selected ? "medium" : "regular"}>
         {label}
       </AppText>
     </Pressable>

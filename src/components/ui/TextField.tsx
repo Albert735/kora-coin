@@ -36,7 +36,7 @@ export function TextField({ label, icon, leading, error, hint, className, onFocu
       <View
         className={cn(
           "h-control flex-row items-center gap-3 rounded-full border bg-card px-5",
-          error ? "border-error" : focused ? "border-lime" : "border-border-strong",
+          error ? "border-error" : focused ? "border-signal" : "border-border-strong",
         )}
       >
         {icon ? <Ionicons name={icon} size={18} color={colors["text-secondary"]} /> : null}

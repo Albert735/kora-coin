@@ -14,7 +14,7 @@ type RecentTransactionsProps = {
   onTransactionPress?: (transaction: Transaction) => void;
 };
 
-/** "Recent" card on Home: the latest few transactions with a lime See all link. */
+/** "Recent" card on Home: the latest few transactions with an orange See all link. */
 export function RecentTransactions({ transactions, limit = 3, onSeeAllPress, onTransactionPress }: RecentTransactionsProps) {
   const recent = transactions.slice(0, limit);
 

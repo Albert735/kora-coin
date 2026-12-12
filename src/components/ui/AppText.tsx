@@ -4,10 +4,10 @@ import { fonts, type FontWeight } from "@/theme";
 import { cn } from "@/utils/cn";
 
 type Variant =
-  | "hero" // big uppercase screen word: "MONEY", "ACTIVITY"
-  | "amount" // the main amount on a screen: "$250"
+  | "hero" // big light screen word: "Activity", "Money"
+  | "amount" // the main amount on a screen: "25.50"
   | "amount-md" // amounts on cards
-  | "amount-sm" // small condensed amounts
+  | "amount-sm" // small amounts
   | "title" // centred screen title: "Enter amount"
   | "heading" // card and section titles
   | "body"
@@ -15,10 +15,19 @@ type Variant =
   | "caption"
   | "tiny";
 
-type Tone = "primary" | "secondary" | "faint" | "accent" | "success" | "warning" | "error" | "on-lime";
+type Tone =
+  | "primary"
+  | "secondary"
+  | "faint"
+  | "accent" // signal orange: links, money arriving
+  | "success"
+  | "warning"
+  | "error"
+  | "on-signal" // text on the orange button
+  | "on-inverse"; // text on a selected (porcelain) chip
 
 const variantSize: Record<Variant, string> = {
-  hero: "text-hero uppercase",
+  hero: "text-hero",
   amount: "text-amount",
   "amount-md": "text-amount-md",
   "amount-sm": "text-amount-sm",
@@ -30,20 +39,17 @@ const variantSize: Record<Variant, string> = {
   tiny: "text-tiny",
 };
 
-const CONDENSED: Partial<Record<Variant, string>> = {
-  hero: fonts.hero,
-  amount: fonts.number,
-  "amount-md": fonts.number,
-  "amount-sm": fonts.number,
-};
-
-/** Default Inter weight per variant. */
-const variantWeight: Partial<Record<Variant, FontWeight>> = {
-  title: "semibold",
-  heading: "semibold",
+/** Default weight per variant: large type is Light, ordinary text Regular. */
+const variantWeight: Record<Variant, FontWeight> = {
+  hero: "light",
+  amount: "light",
+  "amount-md": "light",
+  "amount-sm": "light",
+  title: "medium",
+  heading: "regular",
   body: "regular",
   small: "regular",
-  caption: "medium",
+  caption: "regular",
   tiny: "medium",
 };
 
@@ -51,17 +57,18 @@ const toneStyles: Record<Tone, string> = {
   primary: "text-text",
   secondary: "text-text-secondary",
   faint: "text-text-faint",
-  accent: "text-accent", // lime in dark mode, deep green in light mode
+  accent: "text-accent",
   success: "text-success",
   warning: "text-warning",
   error: "text-error",
-  "on-lime": "text-on-lime",
+  "on-signal": "text-on-signal",
+  "on-inverse": "text-on-inverse",
 };
 
 type AppTextProps = TextProps & {
   variant?: Variant;
   tone?: Tone;
-  /** Overrides the Inter weight. Ignored for hero and amount variants. */
+  /** Overrides the variant's weight. */
   weight?: FontWeight;
   /** Tabular numbers so amounts line up. */
   numeric?: boolean;
@@ -70,7 +77,7 @@ type AppTextProps = TextProps & {
 
 /** All text in the app goes through this, so fonts, sizes and colors stay consistent. */
 export function AppText({ variant = "body", tone = "primary", weight, numeric, className, style, ...props }: AppTextProps) {
-  const fontFamily = CONDENSED[variant] ?? fonts[weight ?? variantWeight[variant] ?? "regular"];
+  const fontFamily = fonts[weight ?? variantWeight[variant]];
 
   return (
     <Text
