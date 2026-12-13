@@ -12,10 +12,12 @@ type NetworkChipsProps = {
 /** MTN MoMo · Telecel Cash · AT Money. Picked automatically from the number; tap to correct it. */
 export function NetworkChips({ value, onChange }: NetworkChipsProps) {
   return (
-    <View className="flex-row flex-wrap gap-2">
+    <View className="flex-row gap-2">
       {MOMO_ORDER.map((network) => (
         <Chip
           key={network}
+          compact
+          className="flex-1"
           label={MOMO_NETWORKS[network].name}
           selected={network === value}
           onPress={() => onChange(network)}

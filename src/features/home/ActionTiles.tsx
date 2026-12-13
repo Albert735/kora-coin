@@ -5,8 +5,8 @@ import { AppText, IconCircle, type IconName } from "@/components/ui";
 export type HomeAction = "send" | "receive" | "add-money" | "cash-out";
 
 const ACTIONS: { id: HomeAction; title: string; subtitle: string; icon: IconName }[] = [
-  { id: "send", title: "Send", subtitle: "To anyone on Kora Coin", icon: "arrow-up-outline" },
-  { id: "receive", title: "Receive", subtitle: "Your QR or number", icon: "arrow-down-outline" },
+  { id: "send", title: "Send", subtitle: "Kora Coin or MoMo", icon: "arrow-up-outline" },
+  { id: "receive", title: "Receive", subtitle: "QR code or number", icon: "arrow-down-outline" },
   { id: "add-money", title: "Add money", subtitle: "From Mobile Money", icon: "add-outline" },
   { id: "cash-out", title: "Cash out", subtitle: "To your MoMo wallet", icon: "business-outline" },
 ];

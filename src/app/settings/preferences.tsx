@@ -44,7 +44,7 @@ export default function PreferencesScreen() {
         <SettingsRow
           icon="eye-off-outline"
           title="Hide balances"
-          subtitle="Home opens with amounts hidden. Tap the eye to show them"
+          subtitle="Home opens with amounts hidden"
           right={<Toggle label="Hide balances" value={hideBalances} onChange={(v) => updateSettings({ hideBalances: v })} />}
         />
       </SettingsGroup>

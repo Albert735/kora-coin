@@ -56,17 +56,17 @@ export function TransactionRow({ transaction, onPress, className }: TransactionR
         <IconCircle icon={typeIcon[transaction.type]} size={44} />
       )}
 
-      <View className="flex-1">
+      <View className="min-w-0 flex-1">
         <AppText weight="medium" numberOfLines={1}>
           {transaction.title}
         </AppText>
-        <AppText variant="small" tone="secondary" className="mt-0.5">
+        <AppText variant="small" tone="secondary" className="mt-0.5" numberOfLines={1}>
           {typeLabel[transaction.type]} · {formatRelativeDate(transaction.createdAt)}
         </AppText>
       </View>
 
-      <View className="items-end">
-        <AppText numeric weight="medium" tone="primary">
+      <View className="flex-shrink-0 items-end">
+        <AppText numeric weight="medium" tone="primary" numberOfLines={1}>
           {transaction.type === "converted" && transaction.toAsset
             ? formatSignedAmount(transaction.toAmount ?? 0, ASSETS[transaction.toAsset].unit || "GH₵", false, ASSETS[transaction.toAsset].decimals)
             : formatSignedAmount(transaction.amount, unit, isOutgoing, ASSETS[transaction.asset].decimals)}

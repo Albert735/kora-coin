@@ -4,9 +4,9 @@ function isSameDay(a: Date, b: Date) {
   return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 }
 
-/** "Today, 10:24" · "Yesterday" · "Mon" · "12 Jun" */
+/** "10:24" (today) · "Yesterday" · "Mon" · "12 Jun". Short, so it fits on one line in lists. */
 export function formatRelativeDate(date: Date, now = new Date()) {
-  if (isSameDay(date, now)) return `Today, ${time(date)}`;
+  if (isSameDay(date, now)) return time(date);
 
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);

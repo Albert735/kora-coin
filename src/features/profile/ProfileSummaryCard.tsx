@@ -7,13 +7,12 @@ import { useTheme } from "@/theme";
 type ProfileSummaryCardProps = {
   name: string;
   username: string;
-  phone: string;
   isVerified: boolean;
   onPress: () => void;
 };
 
-/** Top of Profile: avatar, verified name, @username and number. Opens Personal information. */
-export function ProfileSummaryCard({ name, username, phone, isVerified, onPress }: ProfileSummaryCardProps) {
+/** Top of Profile: avatar, verified name and @username. Opens Personal information. */
+export function ProfileSummaryCard({ name, username, isVerified, onPress }: ProfileSummaryCardProps) {
   const { colors } = useTheme();
   return (
     <Pressable
@@ -31,7 +30,7 @@ export function ProfileSummaryCard({ name, username, phone, isVerified, onPress 
           {isVerified ? <Ionicons name="checkmark-circle" size={16} color={colors.success} /> : null}
         </View>
         <AppText variant="small" tone="secondary" numberOfLines={1}>
-          @{username} · {phone}
+          @{username}
         </AppText>
         <AppText variant="small" tone={isVerified ? "success" : "warning"} className="mt-0.5">
           {isVerified ? "Identity verified" : "Verification in progress"}

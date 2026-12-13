@@ -26,7 +26,6 @@ export default function ProfileScreen() {
       <ProfileSummaryCard
         name={fullName}
         username={user.username}
-        phone={user.phone}
         isVerified={isVerified}
         onPress={() => router.push("/settings/personal-information")}
       />
@@ -70,7 +69,7 @@ export default function ProfileScreen() {
         <SettingsRow
           icon="help-buoy-outline"
           title="Help and support"
-          subtitle="Answers, contact us, report a scam"
+          subtitle="FAQs, contact us, report a scam"
           onPress={() => router.push("/settings/help")}
         />
       </SettingsGroup>

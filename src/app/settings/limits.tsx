@@ -17,6 +17,8 @@ export default function LimitsScreen() {
   const isVerified = kycStatus === "approved";
   const limits = isVerified ? ACCOUNT_LIMITS.verified : ACCOUNT_LIMITS.unverified;
   const spent = spentSoFar(transactions, rates);
+  // "GH₵ 5 – 10,000": whole cedis keep these on one line.
+  const momoRange = `${formatCedis(MOMO_LIMITS.min, 0)} – ${MOMO_LIMITS.max.toLocaleString("en-US")}`;
   const month = new Date().toLocaleDateString("en-GB", { month: "long" });
 
   return (
@@ -38,10 +40,10 @@ export default function LimitsScreen() {
         <View className="mt-2">
           <DetailRows
             rows={[
-              { label: "To a Kora Coin user", value: `Up to ${formatCedis(limits.daily)}` },
-              { label: "Mobile Money", value: `${formatCedis(MOMO_LIMITS.min)} – ${formatCedis(MOMO_LIMITS.max)}` },
-              { label: "Add money", value: `${formatCedis(MOMO_LIMITS.min)} – ${formatCedis(MOMO_LIMITS.max)}` },
-              { label: "Cash out", value: `${formatCedis(MOMO_LIMITS.min)} – ${formatCedis(MOMO_LIMITS.max)}` },
+              { label: "Kora Coin user", value: `Up to ${formatCedis(limits.daily, 0)}` },
+              { label: "Mobile Money", value: momoRange },
+              { label: "Add money", value: momoRange },
+              { label: "Cash out", value: momoRange },
             ]}
           />
         </View>

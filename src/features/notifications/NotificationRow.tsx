@@ -34,19 +34,19 @@ export function NotificationRow({ notification, onPress, showDivider }: Notifica
     >
       <IconCircle icon={ICONS[kind]} size={40} color={kind === "security" ? colors.accent : undefined} />
       <View className="min-w-0 flex-1">
-        <View className="flex-row items-center gap-2">
-          <AppText weight="medium" tone={isRead ? "secondary" : "primary"} numberOfLines={1} className="flex-shrink">
-            {title}
-          </AppText>
-          {isRead ? null : <View className="h-2 w-2 rounded-[2px] bg-signal" />}
-        </View>
+        <AppText weight="medium" tone={isRead ? "secondary" : "primary"} numberOfLines={2}>
+          {title}
+        </AppText>
         <AppText variant="small" tone="secondary" className="mt-0.5" numberOfLines={2}>
           {body}
         </AppText>
       </View>
-      <AppText variant="caption" tone="faint" className="mt-0.5">
-        {time}
-      </AppText>
+      <View className="mt-0.5 items-end gap-2">
+        <AppText variant="caption" tone="faint">
+          {time}
+        </AppText>
+        {isRead ? null : <View className="h-2 w-2 rounded-[2px] bg-signal" />}
+      </View>
     </Pressable>
   );
 }

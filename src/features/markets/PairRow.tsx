@@ -1,4 +1,4 @@
-import { Pressable, View } from "react-native";
+import { Pressable, useWindowDimensions, View } from "react-native";
 
 import { Sparkline } from "@/components/charts";
 import { AppText } from "@/components/ui";
@@ -18,6 +18,8 @@ type PairRowProps = {
 /** One rate in the Markets list: asset, pair, 24h trend line, price and change. */
 export function PairRow({ pair, onPress, showDivider }: PairRowProps) {
   const { colors } = useTheme();
+  // Small phones: drop the trend line so the name and price have room.
+  const showTrend = useWindowDimensions().width >= 380;
   const isDown = pair.change24h < 0;
   const trendColor = isDown ? colors.error : pair.change24h > 0 ? colors.success : colors["text-secondary"];
 
@@ -37,8 +39,8 @@ export function PairRow({ pair, onPress, showDivider }: PairRowProps) {
           {pairLabel(pair)}
         </AppText>
       </View>
-      <Sparkline values={priceHistory(pair, "1D")} color={trendColor} width={44} />
-      <View className="w-[112px] items-end">
+      {showTrend ? <Sparkline values={priceHistory(pair, "1D")} color={trendColor} width={44} /> : null}
+      <View className={showTrend ? "w-[112px] items-end" : "items-end"}>
         <AppText weight="medium" numeric numberOfLines={1}>
           {formatPairPriceShort(pair, pair.price)}
         </AppText>

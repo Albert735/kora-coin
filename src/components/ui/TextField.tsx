@@ -71,7 +71,7 @@ export function TextField({
               setFocused(false);
               onBlur?.(e);
             }}
-            className="h-full flex-1 text-body text-text"
+            className="h-full min-w-0 flex-1 text-body text-text"
             // outlineStyle: hides the browser focus ring in the web preview (the pill border shows focus instead).
             style={[
               { fontFamily: fonts.regular, outlineStyle: "none" } as object,
