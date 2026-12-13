@@ -116,6 +116,7 @@ Every components folder has an `index.ts` that lists what it exports. Add new co
 - Light and dark mode: every color class reads a CSS variable that `ThemeProvider` switches, so the same `bg-card` works in both. Never hardcode a hex color.
 - Where a class can't reach (icon colors, gradients), use `const { colors, gradients } = useTheme()`. Don't import palette colors directly.
 - Anything in a `Modal` renders outside the themed tree: put `style={themeStyle}` (from `useTheme()`) on its root View, as `BottomSheet` does.
+- Animations: use the pieces in `components/motion` (Appear, PopIn, Shake…). Never put `className` on a Reanimated `Animated.View`: on iOS/Android the animated style wipes the classes (margins vanish). Put the classes on a plain `View` around it.
 - Orange is a signal, not a theme: `tone="accent"` / `bg-signal` only for links, the main button, markers, PIN dots and focus. Selected chips use `bg-inverse`.
 
 ## Where does it go?
