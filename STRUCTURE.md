@@ -6,7 +6,7 @@ Read this before adding a file. If you're not sure where something goes, the ans
 
 ```
 kora-coin/
-├── scripts/            make-icons.py (app icon, Android icons, splash, favicon)
+├── scripts/            make-icons.py (app icon, Android icons, splash, favicon from the wallet mark)
 ├── assets/                 Images, icons and fonts bundled into the app
 │   ├── images/
 │   ├── icons/
