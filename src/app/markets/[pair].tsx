@@ -3,12 +3,14 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 
 import { LineChart } from "@/components/charts";
+import { ErrorState } from "@/components/feedback";
 import { ScreenContainer, TopBar } from "@/components/layout";
 import { AppButton, AppText, Card, DetailRows } from "@/components/ui";
 import { AssetIcon } from "@/components/wallet";
 import { MARKET_PAIRS, priceHistory, rangeLabel, type ChartRange, type PairId } from "@/data/mock";
 import { AddAlertSheet, RangeChips } from "@/features/markets";
 import { useAlerts } from "@/store/AlertsProvider";
+import { useNotificationsStore } from "@/store/NotificationsProvider";
 import { useTheme } from "@/theme";
 import { formatChange } from "@/utils/formatCurrency";
 import { formatPairPrice, pairLabel } from "@/utils/formatPrice";
@@ -19,12 +21,26 @@ export default function RateDetailsScreen() {
   const pair = MARKET_PAIRS.find((p) => p.id === pairId);
   const { colors } = useTheme();
   const { addAlert } = useAlerts();
+  const { notify } = useNotificationsStore();
   const [range, setRange] = useState<ChartRange>("1D");
   const [scrubIndex, setScrubIndex] = useState<number | null>(null);
   const [isAlertOpen, setIsAlertOpen] = useState(false);
 
   const values = useMemo(() => (pair ? priceHistory(pair, range) : []), [pair, range]);
-  if (!pair) return null;
+  if (!pair) {
+    return (
+      <ScreenContainer>
+        <TopBar title="Rate" />
+        <ErrorState
+          title="We couldn't find that rate"
+          message="It may have been removed."
+          actionLabel="Back to Markets"
+          onRetry={() => router.replace("/markets")}
+          className="mt-16"
+        />
+      </ScreenContainer>
+    );
+  }
 
   const shown = scrubIndex !== null ? values[scrubIndex]! : pair.price;
   const first = values[0]!;
@@ -93,7 +109,15 @@ export default function RateDetailsScreen() {
         visible={isAlertOpen}
         pair={pair}
         onClose={() => setIsAlertOpen(false)}
-        onSave={(direction, price) => addAlert({ pair: pair.id, direction, price })}
+        onSave={(direction, price) => {
+          addAlert({ pair: pair.id, direction, price });
+          notify({
+            kind: "price",
+            title: "Price alert set",
+            body: `We'll tell you when ${pairLabel(pair)} ${direction === "above" ? "goes above" : "drops below"} ${formatPairPrice(pair, price)}.`,
+            link: { pathname: "/markets/[pair]", params: { pair: pair.id } },
+          });
+        }}
       />
     </ScreenContainer>
   );

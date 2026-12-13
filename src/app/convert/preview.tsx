@@ -7,6 +7,7 @@ import { AppButton, AppText, Card, DetailRows, TicketDivider } from "@/component
 import { AssetIcon } from "@/components/wallet";
 import { ASSETS } from "@/data/mock";
 import { useLiveRate } from "@/features/convert";
+import { useIsOnline } from "@/hooks/useIsOnline";
 import { useWallet } from "@/hooks/useWallet";
 import type { AssetCode } from "@/types/wallet";
 import { parseAmount } from "@/utils/amountInput";
@@ -24,6 +25,7 @@ export default function ConvertPreviewScreen() {
   const to = params.to;
   const amount = parseAmount(params.amount);
   const { convert } = useWallet();
+  const isOnline = useIsOnline();
   const { rate, secondsLeft } = useLiveRate(from, to, HOLD_SECONDS);
   const [isConverting, setIsConverting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -46,7 +48,14 @@ export default function ConvertPreviewScreen() {
   };
 
   return (
-    <ScreenContainer footer={<AppButton title="Convert now" loading={isConverting} onPress={onConvert} />}>
+    <ScreenContainer footer={
+        <AppButton
+          title={isOnline ? "Convert now" : "You're offline"}
+          disabled={!isOnline}
+          loading={isConverting}
+          onPress={onConvert}
+        />
+      }>
       <TopBar title="Preview" />
 
       <Card className="mt-5 p-5">

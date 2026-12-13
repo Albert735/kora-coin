@@ -28,3 +28,9 @@ export function formatSignedAmount(amount: number, unit: string, isOutgoing: boo
   if (unit === "GH₵") return `${sign}GH₵ ${formatAmount(amount)}`;
   return `${sign}${formatAmount(amount, maxDecimals)} ${unit}`;
 }
+
+/** An amount with its unit: "GH₵ 100.00", "25.00 USDT", "0.0042 BTC". */
+export function formatAssetAmount(amount: number, asset: "GHS" | "USDT" | "BTC") {
+  if (asset === "GHS") return formatCedis(amount);
+  return `${formatAmount(amount, asset === "BTC" ? 8 : 2)} ${asset}`;
+}

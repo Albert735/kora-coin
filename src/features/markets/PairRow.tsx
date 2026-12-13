@@ -37,8 +37,8 @@ export function PairRow({ pair, onPress, showDivider }: PairRowProps) {
           {pairLabel(pair)}
         </AppText>
       </View>
-      <Sparkline values={priceHistory(pair, "1D")} color={trendColor} width={52} />
-      <View className="w-32 items-end">
+      <Sparkline values={priceHistory(pair, "1D")} color={trendColor} width={44} />
+      <View className="w-[112px] items-end">
         <AppText weight="medium" numeric numberOfLines={1}>
           {formatPairPriceShort(pair, pair.price)}
         </AppText>

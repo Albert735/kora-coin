@@ -3,17 +3,20 @@ import { View } from "react-native";
 
 import { ScreenContainer } from "@/components/layout";
 import { ActionTiles, AssetList, BalanceCard, HomeHeader, RecentTransactions } from "@/features/home";
+import { useNotifications } from "@/hooks/useNotifications";
 import { useWallet } from "@/hooks/useWallet";
 
 /** Home. Only arranges components; each piece lives in src/features/home. */
 export default function HomeScreen() {
   const wallet = useWallet();
+  const { unreadCount } = useNotifications();
 
   return (
     <ScreenContainer hasTabBar>
       <HomeHeader
         fullName={`${wallet.user.firstName} ${wallet.user.lastName}`}
-        hasUnreadNotifications
+        hasUnreadNotifications={unreadCount > 0}
+        onNotificationsPress={() => router.push("/notifications")}
         onAvatarPress={() => router.navigate("/profile")}
       />
 

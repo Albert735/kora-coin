@@ -5,6 +5,8 @@ import { SafeAreaView, type Edge } from "react-native-safe-area-context";
 import { layout } from "@/theme";
 import { cn } from "@/utils/cn";
 
+import { OfflineBanner } from "../feedback/OfflineBanner";
+
 type ScreenContainerProps = {
   children: ReactNode;
   /** Scrollable by default. Set false for screens that fit (number pad, scanner). */
@@ -31,6 +33,7 @@ export function ScreenContainer({
   return (
     <View className="flex-1 bg-background">
       <SafeAreaView edges={edges} className="flex-1">
+        <OfflineBanner />
         <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
           {scrollable ? (
             <ScrollView

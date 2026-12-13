@@ -8,6 +8,7 @@ import { AppButton, AppText, Card, DetailRows, IconCircle, TicketDivider } from 
 import { ConfirmPinSheet } from "@/components/wallet";
 import { MOMO_NETWORKS } from "@/data/mock";
 import { useWalletFromParams } from "@/features/money";
+import { useIsOnline } from "@/hooks/useIsOnline";
 import { useWallet } from "@/hooks/useWallet";
 import { parseAmount } from "@/utils/amountInput";
 import { quoteMomoSend } from "@/utils/fees";
@@ -21,6 +22,7 @@ export default function CashOutReviewScreen() {
   const asset = params.asset === "USDT" ? "USDT" : "GHS";
   const amount = parseAmount(params.amount);
   const { rates, cashOut } = useWallet();
+  const isOnline = useIsOnline();
   const [isPinOpen, setIsPinOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -43,7 +45,14 @@ export default function CashOutReviewScreen() {
 
   return (
     <ScreenContainer
-      footer={<AppButton title={`Cash out ${money(quote.totalDebit)}`} icon="lock-closed-outline" onPress={() => setIsPinOpen(true)} />}
+      footer={
+        <AppButton
+          title={isOnline ? `Cash out ${money(quote.totalDebit)}` : "You're offline"}
+          icon={isOnline ? "lock-closed-outline" : "cloud-offline-outline"}
+          disabled={!isOnline}
+          onPress={() => setIsPinOpen(true)}
+        />
+      }
     >
       <TopBar title="Review cash out" />
 

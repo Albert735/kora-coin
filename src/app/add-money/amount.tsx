@@ -6,6 +6,7 @@ import { ScreenContainer, TopBar } from "@/components/layout";
 import { AppButton, NumberPad, SegmentedControl } from "@/components/ui";
 import { QuickAmounts, useWalletFromParams, WalletPill } from "@/features/money";
 import { AmountDisplay } from "@/features/send";
+import { useIsOnline } from "@/hooks/useIsOnline";
 import { useWallet } from "@/hooks/useWallet";
 import { applyAmountKey, parseAmount } from "@/utils/amountInput";
 import { MOMO_LIMITS, quoteDeposit } from "@/utils/fees";
@@ -17,6 +18,7 @@ type ReceiveAs = "GHS" | "USDT";
 export default function AddMoneyAmountScreen() {
   const wallet = useWalletFromParams();
   const { rates, startDeposit } = useWallet();
+  const isOnline = useIsOnline();
   const [typed, setTyped] = useState("");
   const [receiveAs, setReceiveAs] = useState<ReceiveAs>("GHS");
 
@@ -49,7 +51,11 @@ export default function AddMoneyAmountScreen() {
     <ScreenContainer
       scrollable={false}
       footer={
-        <AppButton title={cedis > 0 ? `Add ${formatCedis(cedis)}` : "Add money"} disabled={cedis <= 0 || !!error} onPress={onContinue} />
+        <AppButton
+          title={!isOnline ? "You're offline" : cedis > 0 ? `Add ${formatCedis(cedis)}` : "Add money"}
+          disabled={!isOnline || cedis <= 0 || !!error}
+          onPress={onContinue}
+        />
       }
     >
       <TopBar title="Add money" />

@@ -13,6 +13,7 @@ import {
   describeRecipient,
   useRecipientFromParams,
 } from "@/features/send";
+import { useIsOnline } from "@/hooks/useIsOnline";
 import { useWallet } from "@/hooks/useWallet";
 import type { AssetCode } from "@/types/wallet";
 import { parseAmount } from "@/utils/amountInput";
@@ -25,6 +26,7 @@ export default function ReviewTransferScreen() {
   const { asset, amount: amountParam } = useLocalSearchParams<{ asset: AssetCode; amount: string }>();
   const amount = parseAmount(amountParam);
   const { rates, send, hasSentTo } = useWallet();
+  const isOnline = useIsOnline();
   const [note, setNote] = useState("");
   const [isPinOpen, setIsPinOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -70,7 +72,14 @@ export default function ReviewTransferScreen() {
 
   return (
     <ScreenContainer
-      footer={<AppButton title={`Send ${money(total)}`} icon="lock-closed-outline" onPress={() => setIsPinOpen(true)} />}
+      footer={
+        <AppButton
+          title={isOnline ? `Send ${money(total)}` : "You're offline"}
+          icon={isOnline ? "lock-closed-outline" : "cloud-offline-outline"}
+          disabled={!isOnline}
+          onPress={() => setIsPinOpen(true)}
+        />
+      }
     >
       <TopBar title="Review transfer" />
 

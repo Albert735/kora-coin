@@ -5,6 +5,7 @@ import { View } from "react-native";
 import { ScreenContainer, StepTitle, TopBar } from "@/components/layout";
 import { AppButton, AppText, NumberPad, PinDots } from "@/components/ui";
 import { SuccessBadge } from "@/features/send";
+import { useNotificationsStore } from "@/store/NotificationsProvider";
 import { useSession } from "@/store/SessionProvider";
 import { PIN_LENGTH, validatePinStrength } from "@/utils/pin";
 
@@ -21,6 +22,7 @@ const COPY: Record<Exclude<Step, "done">, { title: string; subtitle: string }> =
 /** Change PIN: current PIN → new PIN → confirm. Log In demo users (no PIN yet) skip the first step. */
 export default function ChangePinScreen() {
   const { hasPin, checkPin, savePin } = useSession();
+  const { notify } = useNotificationsStore();
   // Remember whether this is a change or a first PIN (hasPin flips to true once saved).
   const [hadPin] = useState(hasPin);
   const [step, setStep] = useState<Step>(hasPin ? "current" : "new");
@@ -62,11 +64,17 @@ export default function ChangePinScreen() {
           return;
         }
         await savePin(entered);
+        notify({
+          kind: "security",
+          title: hadPin ? "Your PIN was changed" : "PIN created",
+          body: "If this wasn't you, contact support straight away.",
+          link: { pathname: "/settings/security" },
+        });
         setStep("done");
       }
     }, 180);
     return () => clearTimeout(timer);
-  }, [pin, step, checkPin, savePin, wrongTries, currentPin, newPin]);
+  }, [pin, step, checkPin, savePin, wrongTries, currentPin, newPin, notify, hadPin]);
 
   const onKeyPress = (key: string) => {
     if (isBlocked) return;

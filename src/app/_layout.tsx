@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AppLock } from "@/features/lock";
 import { AlertsProvider } from "@/store/AlertsProvider";
+import { NotificationsProvider } from "@/store/NotificationsProvider";
 import { SessionProvider, useSession } from "@/store/SessionProvider";
 import { SettingsProvider, useSettings } from "@/store/SettingsProvider";
 import { WalletProvider } from "@/store/WalletProvider";
@@ -46,6 +47,7 @@ function RootStack() {
           <Stack.Screen name="markets/[pair]" />
           <Stack.Screen name="transaction/[id]" />
           <Stack.Screen name="settings" />
+          <Stack.Screen name="notifications" />
         </Stack.Protected>
         <Stack.Protected guard={!isOnboarded} redirectTo="/">
           <Stack.Screen name="(onboarding)" />
@@ -67,7 +69,9 @@ export default function RootLayout() {
           <SettingsProvider>
             <WalletProvider>
               <AlertsProvider>
-                <RootStack />
+                <NotificationsProvider>
+                  <RootStack />
+                </NotificationsProvider>
               </AlertsProvider>
             </WalletProvider>
           </SettingsProvider>

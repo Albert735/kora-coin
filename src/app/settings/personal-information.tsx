@@ -8,6 +8,7 @@ import { AppButton, AppText, BottomSheet, TextField } from "@/components/ui";
 import { SettingsGroup, SettingsRow } from "@/features/profile";
 import { useWallet } from "@/hooks/useWallet";
 import { useSession } from "@/store/SessionProvider";
+import { useNotificationsStore } from "@/store/NotificationsProvider";
 import { useSettings } from "@/store/SettingsProvider";
 import { useTheme } from "@/theme";
 
@@ -25,6 +26,7 @@ export default function PersonalInformationScreen() {
   const { user } = useWallet();
   const { ghanaCardNumber, kycStatus } = useSession();
   const { email, updateSettings } = useSettings();
+  const { notify } = useNotificationsStore();
   const [isEditingEmail, setIsEditingEmail] = useState(false);
   const [draft, setDraft] = useState(email);
   const [copied, setCopied] = useState(false);
@@ -118,6 +120,12 @@ export default function PersonalInformationScreen() {
           disabled={!!emailError || trimmed === email}
           onPress={() => {
             updateSettings({ email: trimmed });
+            notify({
+              kind: "security",
+              title: email ? "Email changed" : "Email added",
+              body: `Receipts will go to ${trimmed}.`,
+              link: { pathname: "/settings/personal-information" },
+            });
             setIsEditingEmail(false);
           }}
         />

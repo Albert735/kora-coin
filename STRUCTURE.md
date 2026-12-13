@@ -22,6 +22,7 @@ kora-coin/
 │   │   ├── receive.tsx     Receive: your QR code, details, request an amount
 │   │   ├── convert/        index (pick assets, amount, live rate) → preview (rate held 15s) → done
 │   │   ├── markets/        [pair].tsx: rate details with chart, high/low, price alert
+│   │   ├── notifications.tsx  Notifications inbox (from the Home bell)
 │   │   ├── settings/       Profile pages: personal-information, limits, security, change-pin, preferences, help
 │   │   ├── add-money/      index (your MoMo wallet) → amount → approve (MoMo prompt, receipt)
 │   │   ├── cash-out/       index (your MoMo wallet) → amount → review (+ PIN) → done
@@ -30,7 +31,7 @@ kora-coin/
 │   ├── components/         REUSABLE pieces used on many screens
 │   │   ├── ui/             Basic building blocks: AppText, AppButton, Card, Chip, TextField, TicketDivider, IconButton...
 │   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader, StepTitle
-│   │   ├── feedback/       Messages and states: DemoModeBanner, NoticeBox, EmptyState, ErrorState, ComingSoon...
+│   │   ├── feedback/       Messages and states: OfflineBanner (on every screen), NoticeBox, EmptyState, ErrorState, ComingSoon...
 │   │   ├── navigation/     BottomTabBar
 │   │   ├── charts/         Sparkline (small trend line), LineChart (big chart you can scrub)
 │   │   └── wallet/         Money pieces used in many places: AssetIcon, TransactionRow, TransactionReceipt, PhoneNumberField,
@@ -38,7 +39,7 @@ kora-coin/
 │   │
 │   ├── features/           Pieces that belong to ONE part of the app
 │   │   ├── home/           HomeHeader, BalanceCard, ActionTiles, AssetList, RecentTransactions
-│   │   ├── markets/        PairRow, RangeChips, AlertRow, AddAlertSheet
+│   │   ├── markets/        PairRow, PairRowSkeleton, RangeChips, AlertRow, AddAlertSheet, useRatesStatus
 │   │   ├── send/           KoraRecipientPicker, MomoRecipientForm, AmountDisplay,
 │   │   │                   FirstTimeWarning, searchKoraUsers (search rules), sendRecipient (route params)...
 │   │   ├── receive/        QrCard, CopyRow, RequestAmount
@@ -47,6 +48,7 @@ kora-coin/
 │   │   ├── money/          WalletPill, QuickAmounts, MomoPrompt, OwnWalletNotice (own-name rule)
 │   │   ├── activity/       ActivityFilterChips, TransactionGroupCard, activityFilters (filter + group by day)
 │   │   ├── profile/        ProfileSummaryCard, SettingsGroup, SettingsRow, LimitMeter, FaqItem, limits, faqs
+│   │   ├── notifications/  NotificationRow, groupNotifications (filters + Today/Yesterday)
 │   │   ├── lock/           AppLock (when to lock), LockScreen (PIN / Face ID unlock)
 │   │   └── onboarding/     OnboardingHeader, StepTitle, PhoneNumberField, SelfieCapture...
 │   │
@@ -55,8 +57,9 @@ kora-coin/
 │   ├── services/           Talking to the outside world: secureStorage (PIN), biometrics (Face ID / fingerprint), later the rates API
 │   ├── store/              App-wide state: SessionProvider (onboarding, name, phone, PIN),
 │   │                       WalletProvider (balances, transactions, send, convert),
-│   │                       AlertsProvider (price alerts), SettingsProvider (security, notifications, display)
-│   ├── hooks/              Reusable logic: useWallet, useRates...
+│   │                       AlertsProvider (price alerts), SettingsProvider (security, notifications, display),
+│   │                       NotificationsProvider (security/price/account messages + what's been read)
+│   ├── hooks/              Reusable logic: useWallet, useNotifications, useIsOnline, useBiometricLabel...
 │   ├── utils/              Small helper functions: formatCurrency, formatRate, formatPrice, fees, payLink (QR contents), receipt (share text), cn...
 │   └── types/              TypeScript types shared across the app
 │

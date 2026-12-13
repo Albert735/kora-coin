@@ -1,32 +1,80 @@
 import { router } from "expo-router";
 import { View } from "react-native";
 
-import { ScreenContainer, ScreenHeader, SectionHeader } from "@/components/layout";
+import { NoticeBox } from "@/components/feedback";
+import {
+  ScreenContainer,
+  ScreenHeader,
+  SectionHeader,
+} from "@/components/layout";
 import { AppText, Card } from "@/components/ui";
 import { MARKET_PAIRS } from "@/data/mock";
-import { AlertRow, PairRow } from "@/features/markets";
+import {
+  AlertRow,
+  PairRow,
+  PairRowSkeleton,
+  useRatesStatus,
+} from "@/features/markets";
 import { useAlerts } from "@/store/AlertsProvider";
 
 /** Markets (screens 17–20): indicative rates with 24h trends, and your price alerts. */
 export default function MarketsScreen() {
   const { alerts, removeAlert } = useAlerts();
+  const { isLoading, isOnline, updatedAt, refresh } = useRatesStatus();
+  const updatedText = updatedAt
+    ? updatedAt.toLocaleTimeString("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
+      })
+    : null;
 
   return (
     <ScreenContainer hasTabBar>
       <ScreenHeader eyebrow="Watch the" title="Markets" />
-      <AppText tone="secondary" className="mt-2">
-        Indicative rates, updated through the day.
-      </AppText>
+      <View className="mt-2 flex-row items-center justify-between">
+        <AppText tone="secondary">
+          {isLoading
+            ? "Getting latest rates…"
+            : updatedText
+              ? `Updated ${updatedText}`
+              : "Indicative rates"}
+        </AppText>
+        {isOnline && !isLoading ? (
+          <AppText
+            tone="accent"
+            weight="medium"
+            onPress={refresh}
+            accessibilityRole="button"
+          >
+            Refresh
+          </AppText>
+        ) : null}
+      </View>
+      {!isOnline ? (
+        <NoticeBox
+          className="mt-3"
+          message={`You're offline. These are the last saved rates${updatedText ? ` from ${updatedText}` : ""} and may be out of date.`}
+        />
+      ) : null}
 
       <Card className="mt-5 py-1">
-        {MARKET_PAIRS.map((pair, index) => (
-          <PairRow
-            key={pair.id}
-            pair={pair}
-            showDivider={index > 0}
-            onPress={() => router.push({ pathname: "/markets/[pair]", params: { pair: pair.id } })}
-          />
-        ))}
+        {isLoading
+          ? MARKET_PAIRS.map((pair, index) => (
+              <PairRowSkeleton key={pair.id} showDivider={index > 0} />
+            ))
+          : MARKET_PAIRS.map((pair, index) => (
+              <PairRow
+                key={pair.id}
+                pair={pair}
+                showDivider={index > 0}
+                onPress={() =>
+                  router.push({
+                    pathname: "/markets/[pair]",
+                    params: { pair: pair.id },
+                  })
+                }
+              />
+            ))}
       </Card>
 
       <Card className="mt-3">
@@ -38,7 +86,12 @@ export default function MarketsScreen() {
         ) : (
           <View className="mt-1">
             {alerts.map((alert, index) => (
-              <AlertRow key={alert.id} alert={alert} showDivider={index > 0} onRemove={() => removeAlert(alert.id)} />
+              <AlertRow
+                key={alert.id}
+                alert={alert}
+                showDivider={index > 0}
+                onRemove={() => removeAlert(alert.id)}
+              />
             ))}
           </View>
         )}

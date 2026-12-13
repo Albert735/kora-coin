@@ -8,12 +8,14 @@ import { ConfirmPinSheet } from "@/components/wallet";
 import { SettingsGroup, SettingsRow } from "@/features/profile";
 import { useBiometricLabel } from "@/hooks/useBiometricLabel";
 import { askForBiometrics } from "@/services/biometrics";
+import { useNotificationsStore } from "@/store/NotificationsProvider";
 import { useSettings } from "@/store/SettingsProvider";
 
 /** Security (screen 47): app lock, Face ID / fingerprint, change PIN, this device, safety tips. */
 export default function SecurityScreen() {
   const { lockOnOpen, biometricUnlock, updateSettings } = useSettings();
   const biometricLabel = useBiometricLabel();
+  const { notify } = useNotificationsStore();
   // Turning protection OFF needs the PIN, so someone holding an unlocked phone can't switch it off.
   const [pendingOff, setPendingOff] = useState<"lock" | null>(null);
 
@@ -88,6 +90,12 @@ export default function SecurityScreen() {
         busyText="Turning off…"
         onConfirmed={() => {
           updateSettings({ lockOnOpen: false, biometricUnlock: false });
+          notify({
+            kind: "security",
+            title: "App lock turned off",
+            body: "Anyone holding your phone can open Kora Coin. Turn it back on in Security.",
+            link: { pathname: "/settings/security" },
+          });
           setPendingOff(null);
         }}
       />
