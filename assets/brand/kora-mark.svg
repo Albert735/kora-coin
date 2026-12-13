@@ -1,56 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 160 790 710">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 170 810 690">
   <defs>
-    <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFB892" stop-opacity="0.42"/>
-      <stop offset="1" stop-color="#FF6A1F" stop-opacity="0.22"/>
+    <linearGradient id="cardA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC9A6"/><stop offset="1" stop-color="#FF9A5C"/>
     </linearGradient>
-    <linearGradient id="backEdge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    <linearGradient id="cardB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE4D3"/><stop offset="1" stop-color="#FFB98F"/>
     </linearGradient>
-    <linearGradient id="card" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#FF9A4D"/>
-      <stop offset="0.45" stop-color="#FF5102"/>
-      <stop offset="1" stop-color="#B83000"/>
+    <linearGradient id="body" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#FF6A1F"/>
+      <stop offset="0.55" stop-color="#FF5102"/>
+      <stop offset="1" stop-color="#D93E00"/>
     </linearGradient>
-    <linearGradient id="pocket" x1="0.15" y1="0" x2="0.85" y2="1">
-      <stop offset="0" stop-color="#FF5102"/>
-      <stop offset="0.5" stop-color="#FF6418"/>
-      <stop offset="0.85" stop-color="#FF9A5C"/>
-      <stop offset="1" stop-color="#FFC39C"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="0.92" cy="0.95" r="0.7">
-      <stop offset="0" stop-color="#FFE7D6" stop-opacity="0.55"/>
-      <stop offset="1" stop-color="#FFF1E6" stop-opacity="0"/>
+    <radialGradient id="sheen" cx="0.15" cy="0.05" r="0.9">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="pocketEdge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
-      <stop offset="0.12" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="strap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8A45"/>
+      <stop offset="1" stop-color="#E24600"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="0.06" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
     <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
-      <feOffset dx="-6" dy="18"/>
-      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="20"/>
+      <feOffset dx="0" dy="16"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.5"/></feComponentTransfer>
       <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <clipPath id="pocketClip">
-      <path d="M400 420 H820 Q880 420 880 480 V780 Q880 840 820 840 H250 C300 836 340 800 340 740 V480 Q340 420 400 420 Z"/>
-    </clipPath>
+    <clipPath id="bodyClip"><rect x="130" y="370" width="700" height="460" rx="96"/></clipPath>
   </defs>
-  <!-- wallet body (back), folder-like tab -->
-  <path d="M150 250 Q150 190 210 190 H360 Q392 190 412 212 L440 242 H790 Q850 242 850 302 V770 Q850 830 790 830 H210 Q150 830 150 770 Z"
-        fill="url(#back)" stroke="url(#backEdge)" stroke-width="3"/>
-  <!-- card tucked in, tilted -->
-  <g filter="url(#shadow)">
-    <rect x="300" y="210" width="470" height="330" rx="70" fill="url(#card)" transform="rotate(-26 535 375)"/>
+  <!-- cards sticking out of the top -->
+  <g fill="url(#cardA)"><rect x="250" y="200" width="420" height="300" rx="46" transform="rotate(-14 460 350)"/></g>
+  <g fill="url(#cardB)" filter="url(#shadow)"><rect x="380" y="215" width="420" height="300" rx="46" transform="rotate(9 590 365)"/></g>
+  <!-- wallet body -->
+  <g fill="url(#body)" filter="url(#shadow)"><rect x="130" y="370" width="700" height="460" rx="96"/></g>
+  <g clip-path="url(#bodyClip)">
+    <rect x="130" y="370" width="700" height="460" fill="url(#sheen)"/>
+    <rect x="130" y="370" width="700" height="460" fill="url(#lip)"/>
+    <!-- stitching -->
+    <rect x="168" y="408" width="624" height="384" rx="66" fill="none" stroke="#FFFFFF" stroke-opacity="0.38"
+          stroke-width="7" stroke-dasharray="20 16" stroke-linecap="round"/>
   </g>
-  <!-- front pocket -->
-  <g filter="url(#shadow)">
-    <path d="M400 420 H820 Q880 420 880 480 V780 Q880 840 820 840 H250 C300 836 340 800 340 740 V480 Q340 420 400 420 Z" fill="url(#pocket)"/>
-  </g>
-  <g clip-path="url(#pocketClip)">
-    <rect x="240" y="400" width="660" height="460" fill="url(#glow)"/>
-    <rect x="240" y="418" width="660" height="460" fill="url(#pocketEdge)"/>
-  </g>
-  <!-- clasp -->
-  <circle cx="415" cy="602" r="40" fill="#FFFFFF"/></svg>
+  <!-- clasp strap with a button -->
+  <g filter="url(#shadow)"><g fill="url(#strap)"><rect x="600" y="505" width="300" height="190" rx="95"/></g></g>
+  <rect x="600" y="505" width="300" height="190" rx="95" fill="url(#lip)"/>
+  <circle cx="805" cy="600" r="36" fill="#FFFFFF"/></svg>
