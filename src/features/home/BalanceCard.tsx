@@ -20,13 +20,26 @@ type BalanceCardProps = {
 };
 
 const HIDDEN = "••••";
-const FILL = { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 } as const;
+const FILL = {
+  position: "absolute",
+  top: 0,
+  left: 0,
+  right: 0,
+  bottom: 0,
+} as const;
 
 /**
  * Ticket-style card on a layered gradient (same in light and dark mode, see BALANCE_CARD_STYLE):
  * total balance up top, money in and out this month below the notched line.
  */
-export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, monthOut, monthName }: BalanceCardProps) {
+export function BalanceCard({
+  totalInUsdt,
+  totalInCedis,
+  usdtRate,
+  monthIn,
+  monthOut,
+  monthName,
+}: BalanceCardProps) {
   const { hideBalances } = useSettings();
   const [isHidden, setIsHidden] = useState(hideBalances);
   // Totals count up when Home opens and whenever they change.
@@ -63,7 +76,14 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
         style={FILL}
         pointerEvents="none"
       />
-      <LinearGradient colors={g.light} locations={[0, 0.6]} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={FILL} pointerEvents="none" />
+      <LinearGradient
+        colors={g.light}
+        locations={[0, 0.6]}
+        start={{ x: 0.5, y: 0 }}
+        end={{ x: 0.5, y: 1 }}
+        style={FILL}
+        pointerEvents="none"
+      />
 
       <View className="flex-row items-center justify-between">
         <AppText variant="small" style={muted}>
@@ -75,7 +95,11 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
           onPress={() => setIsHidden((v) => !v)}
           hitSlop={12}
         >
-          <Ionicons name={isHidden ? "eye-off-outline" : "eye-outline"} size={19} color={g.textMuted} />
+          <Ionicons
+            name={isHidden ? "eye-off-outline" : "eye-outline"}
+            size={19}
+            color={g.textMuted}
+          />
         </Pressable>
       </View>
 
@@ -111,7 +135,10 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
             +{formatAmount(monthIn)}
           </AppText>
         </View>
-        <View className="mx-3 w-px" style={{ backgroundColor: "rgba(255,255,255,0.3)" }} />
+        <View
+          className="mx-3 w-px"
+          style={{ backgroundColor: "rgba(255,255,255,0.3)" }}
+        />
         <View className="flex-1 pl-2">
           <View className="flex-row items-center gap-1.5">
             <Ionicons name="arrow-up-outline" size={14} color={g.textMuted} />
