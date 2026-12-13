@@ -2,9 +2,9 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { View } from "react-native";
 
-import { ScreenContainer } from "@/components/layout";
+import { ScreenContainer, StepTitle } from "@/components/layout";
 import { AppButton, TextField } from "@/components/ui";
-import { OnboardingHeader, StepTitle } from "@/features/onboarding";
+import { OnboardingHeader } from "@/features/onboarding";
 import { useSession } from "@/store/SessionProvider";
 
 /** Screen 8: legal name, as printed on the Ghana Card. */

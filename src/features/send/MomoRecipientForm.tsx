@@ -19,6 +19,10 @@ type MomoRecipientFormProps = {
   initialPhone?: string;
   /** Called with the wallet once the name check passes, or null while it's incomplete. */
   onChange: (recipient: MomoRecipient | null) => void;
+  label?: string;
+  hint?: string;
+  /** Your own number and name: the name check returns your name for it (Add money, Cash out). */
+  ownWallet?: { phone: string; name: string };
 };
 
 /** Pause before the simulated name check, as a real network lookup would take. */
@@ -28,7 +32,13 @@ const NAME_CHECK_MS = 900;
  * Mobile Money recipient: number → network (auto-detected, editable) → name check with the network.
  * You can only continue once the registered name is shown.
  */
-export function MomoRecipientForm({ initialPhone = "", onChange }: MomoRecipientFormProps) {
+export function MomoRecipientForm({
+  initialPhone = "",
+  onChange,
+  label = "Mobile Money number",
+  hint = "We'll check the name on the wallet before you send.",
+  ownWallet,
+}: MomoRecipientFormProps) {
   const { colors } = useTheme();
   const [phone, setPhone] = useState(initialPhone);
   const [network, setNetwork] = useState<MomoNetwork | null>(detectMomoNetwork(initialPhone));
@@ -47,7 +57,7 @@ export function MomoRecipientForm({ initialPhone = "", onChange }: MomoRecipient
     setCheck({ state: "checking" });
     onChange(null);
     const timer = setTimeout(() => {
-      const name = lookUpMomoName(phone);
+      const name = ownWallet && phone === ownWallet.phone ? ownWallet.name : lookUpMomoName(phone);
       if (name) {
         setCheck({ state: "found", name });
         onChange({ phone, network, registeredName: name });
@@ -69,11 +79,11 @@ export function MomoRecipientForm({ initialPhone = "", onChange }: MomoRecipient
   return (
     <View>
       <PhoneNumberField
-        label="Mobile Money number"
+        label={label}
         value={phone}
         onChange={onPhoneChange}
         error={phoneError}
-        hint="We'll check the name on the wallet before you send."
+        hint={hint}
       />
 
       <AppText variant="small" tone="secondary" className="mb-2 mt-5">
@@ -100,9 +110,11 @@ export function MomoRecipientForm({ initialPhone = "", onChange }: MomoRecipient
                 <AppText weight="medium" style={{ fontSize: 17, lineHeight: 23 }}>
                   {check.name}
                 </AppText>
-                <AppText variant="caption" tone="secondary">
-                  Is this who you want to pay? If not, check the number.
-                </AppText>
+                {ownWallet ? null : (
+                  <AppText variant="caption" tone="secondary">
+                    Is this who you want to pay? If not, check the number.
+                  </AppText>
+                )}
               </View>
             </>
           ) : (

@@ -22,7 +22,10 @@ export function useWallet() {
     // Money in and out this month, in USDT (other assets converted at the current rate).
     const now = new Date();
     const thisMonth = transactions.filter(
-      (tx) => tx.createdAt.getMonth() === now.getMonth() && tx.createdAt.getFullYear() === now.getFullYear(),
+      (tx) =>
+        tx.status !== "failed" &&
+        tx.createdAt.getMonth() === now.getMonth() &&
+        tx.createdAt.getFullYear() === now.getFullYear(),
     );
     const inUsdt = (tx: Transaction) => (tx.amount * priceInCedis[tx.asset]) / priceInCedis.USDT;
     const monthIn = thisMonth.filter((tx) => tx.type === "received" || tx.type === "deposit").reduce((s, tx) => s + inUsdt(tx), 0);
@@ -53,6 +56,9 @@ export function useWallet() {
       monthOut,
       monthName: now.toLocaleDateString("en-GB", { month: "long" }),
       send: store.send,
+      startDeposit: store.startDeposit,
+      finishDeposit: store.finishDeposit,
+      cashOut: store.cashOut,
       getTransaction: store.getTransaction,
       hasSentTo: store.hasSentTo,
     };

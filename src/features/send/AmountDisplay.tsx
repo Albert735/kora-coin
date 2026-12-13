@@ -12,7 +12,8 @@ type AmountDisplayProps = {
   /** What's been typed so far, e.g. "25.5". */
   typed: string;
   asset: AssetCode;
-  available: number;
+  /** Balance shown in the "Available" pill. Leave out to hide the pill (e.g. Add money). */
+  available?: number;
   /** Equivalent value line, e.g. "≈ GH₵ 375.00". */
   equivalent: string;
   /** Turns the amount red and shows the message (e.g. "Not enough USDT"). */
@@ -55,12 +56,14 @@ export function AmountDisplay({ typed, asset, available, equivalent, error }: Am
         {error ?? equivalent}
       </AppText>
 
-      <View className="mt-4 flex-row items-center gap-1.5 rounded-full border border-border-strong bg-card px-3 py-1.5">
-        <Ionicons name="wallet-outline" size={14} color={colors["text-secondary"]} />
-        <AppText variant="small" tone="secondary" numeric>
-          Available: {isCedi ? formatCedis(available) : `${formatAmount(available, ASSETS[asset].decimals)} ${unit}`}
-        </AppText>
-      </View>
+      {available !== undefined ? (
+        <View className="mt-4 flex-row items-center gap-1.5 rounded-full border border-border-strong bg-card px-3 py-1.5">
+          <Ionicons name="wallet-outline" size={14} color={colors["text-secondary"]} />
+          <AppText variant="small" tone="secondary" numeric>
+            Available: {isCedi ? formatCedis(available) : `${formatAmount(available, ASSETS[asset].decimals)} ${unit}`}
+          </AppText>
+        </View>
+      ) : null}
     </View>
   );
 }

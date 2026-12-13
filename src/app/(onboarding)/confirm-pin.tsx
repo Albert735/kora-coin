@@ -2,9 +2,9 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
-import { ScreenContainer } from "@/components/layout";
+import { ScreenContainer, StepTitle } from "@/components/layout";
 import { AppText, NumberPad, PinDots } from "@/components/ui";
-import { OnboardingHeader, StepTitle } from "@/features/onboarding";
+import { OnboardingHeader } from "@/features/onboarding";
 import { useSession } from "@/store/SessionProvider";
 import { PIN_LENGTH } from "@/utils/pin";
 

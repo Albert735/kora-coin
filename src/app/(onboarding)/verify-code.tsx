@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { NoticeBox } from "@/components/feedback";
-import { ScreenContainer } from "@/components/layout";
+import { ScreenContainer, StepTitle } from "@/components/layout";
 import { AppText, CodeBoxes, NumberPad } from "@/components/ui";
-import { OnboardingHeader, StepTitle } from "@/features/onboarding";
+import { OnboardingHeader } from "@/features/onboarding";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useSession } from "@/store/SessionProvider";
 import { formatInternationalPhone } from "@/utils/phone";

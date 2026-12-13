@@ -1,9 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { ASSETS, MOCK_BALANCES, MOCK_RATES, MOCK_TRANSACTIONS } from "@/data/mock";
+import { ASSETS, MOCK_BALANCES, MOCK_RATES, MOCK_TRANSACTIONS, MOMO_NETWORKS } from "@/data/mock";
 import type { AssetCode, Balances, Contact, MomoRecipient, Rates, Transaction } from "@/types/wallet";
-import { quoteMomoSend } from "@/utils/fees";
+import { quoteDeposit, quoteMomoSend } from "@/utils/fees";
 
 /**
  * The demo wallet: balances and transaction history, saved on the phone.
@@ -22,12 +22,31 @@ type SendInput = {
 
 type SendResult = { ok: true; transaction: Transaction } | { ok: false; error: string };
 
+type DepositInput = {
+  /** Your own Mobile Money wallet. */
+  wallet: MomoRecipient;
+  /** Cedis taken from Mobile Money. */
+  cedis: number;
+  receiveAs: "GHS" | "USDT";
+};
+
+type CashOutInput = {
+  wallet: MomoRecipient;
+  asset: "GHS" | "USDT";
+  amount: number;
+};
+
 type WalletValue = {
   isReady: boolean;
   balances: Balances;
   transactions: Transaction[];
   rates: Rates;
   send: (input: SendInput) => Promise<SendResult>;
+  /** Starts an Add money: a pending deposit, waiting for approval on the MoMo phone. */
+  startDeposit: (input: DepositInput) => Transaction;
+  /** The MoMo prompt was approved (or declined): credit the wallet, or mark it failed. */
+  finishDeposit: (id: string, approved: boolean) => void;
+  cashOut: (input: CashOutInput) => Promise<SendResult>;
   getTransaction: (id: string) => Transaction | undefined;
   /** True if you have sent to this person or wallet before (used for the first-time warning). */
   hasSentTo: (recipient: SendRecipient) => boolean;
@@ -60,6 +79,8 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   const [balances, setBalances] = useState<Balances>(MOCK_BALANCES);
   const [transactions, setTransactions] = useState<Transaction[]>(MOCK_TRANSACTIONS);
   const [isReady, setIsReady] = useState(false);
+  const transactionsRef = useRef(transactions);
+  transactionsRef.current = transactions;
 
   // Load the saved wallet once.
   useEffect(() => {
@@ -126,6 +147,68 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     [balances],
   );
 
+  const startDeposit = useCallback(({ wallet, cedis, receiveAs }: DepositInput): Transaction => {
+    const quote = quoteDeposit(cedis, receiveAs, MOCK_RATES);
+    const transaction: Transaction = {
+      id: `tx-${Date.now()}`,
+      type: "deposit",
+      status: "pending",
+      title: `${MOMO_NETWORKS[wallet.network].name} deposit`,
+      asset: receiveAs,
+      amount: roundTo(quote.receive, ASSETS[receiveAs].decimals),
+      fee: roundTo(receiveAs === "GHS" ? 0 : quote.feeCedis / quote.rate, 2),
+      createdAt: new Date(),
+      reference: makeReference(),
+      momo: wallet,
+      paidCedis: cedis,
+      rate: receiveAs === "USDT" ? quote.rate : undefined,
+    };
+    setTransactions((current) => [transaction, ...current]);
+    return transaction;
+  }, []);
+
+  const finishDeposit = useCallback((id: string, approved: boolean) => {
+    const tx = transactionsRef.current.find((t) => t.id === id);
+    if (!tx || tx.status !== "pending") return;
+    // Mark it straight away in the ref so a second call can't credit twice.
+    transactionsRef.current = transactionsRef.current.map((t) =>
+      t.id === id ? { ...t, status: approved ? "completed" : "failed" } : t,
+    );
+    if (approved) {
+      setBalances((b) => ({ ...b, [tx.asset]: roundTo(b[tx.asset] + tx.amount, ASSETS[tx.asset].decimals) }));
+    }
+    setTransactions((current) => current.map((t) => (t.id === id ? { ...t, status: approved ? "completed" : "failed" } : t)));
+  }, []);
+
+  const cashOut = useCallback(
+    async ({ wallet, asset, amount }: CashOutInput): Promise<SendResult> => {
+      await new Promise((resolve) => setTimeout(resolve, SEND_DELAY_MS));
+      if (!(amount > 0)) return { ok: false, error: "Enter an amount" };
+      const quote = quoteMomoSend(asset, amount, MOCK_RATES);
+      const fee = roundTo(quote.fee, ASSETS[asset].decimals);
+      if (amount + fee > balances[asset] + 1e-9) return { ok: false, error: "Not enough balance (including the fee)" };
+
+      const transaction: Transaction = {
+        id: `tx-${Date.now()}`,
+        type: "cash-out",
+        status: "completed",
+        title: `Cash out to ${MOMO_NETWORKS[wallet.network].name}`,
+        asset,
+        amount,
+        fee,
+        createdAt: new Date(),
+        reference: makeReference(),
+        momo: wallet,
+        receivedCedis: roundTo(quote.receiveCedis, 2),
+        rate: quote.rate,
+      };
+      setBalances((current) => ({ ...current, [asset]: roundTo(current[asset] - amount - fee, ASSETS[asset].decimals) }));
+      setTransactions((current) => [transaction, ...current]);
+      return { ok: true, transaction };
+    },
+    [balances],
+  );
+
   const getTransaction = useCallback((id: string) => transactions.find((tx) => tx.id === id), [transactions]);
 
   const hasSentTo = useCallback(
@@ -145,8 +228,20 @@ export function WalletProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo<WalletValue>(
-    () => ({ isReady, balances, transactions, rates: MOCK_RATES, send, getTransaction, hasSentTo, resetWallet }),
-    [isReady, balances, transactions, send, getTransaction, hasSentTo, resetWallet],
+    () => ({
+      isReady,
+      balances,
+      transactions,
+      rates: MOCK_RATES,
+      send,
+      startDeposit,
+      finishDeposit,
+      cashOut,
+      getTransaction,
+      hasSentTo,
+      resetWallet,
+    }),
+    [isReady, balances, transactions, send, startDeposit, finishDeposit, cashOut, getTransaction, hasSentTo, resetWallet],
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;

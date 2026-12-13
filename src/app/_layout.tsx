@@ -35,6 +35,8 @@ function RootStack() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="send" />
           <Stack.Screen name="receive" />
+          <Stack.Screen name="add-money" />
+          <Stack.Screen name="cash-out" />
           <Stack.Screen name="transaction/[id]" />
         </Stack.Protected>
         <Stack.Protected guard={!isOnboarded} redirectTo="/">

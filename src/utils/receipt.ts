@@ -9,8 +9,9 @@ import { formatAmount, formatCedis } from "./formatCurrency";
 export function receiptText(tx: Transaction) {
   const unit = ASSETS[tx.asset].unit || "GH₵";
   const amount = tx.asset === "GHS" ? formatCedis(tx.amount) : `${formatAmount(tx.amount, ASSETS[tx.asset].decimals)} ${unit}`;
-  const verb = tx.type === "received" ? "Received" : tx.type === "deposit" ? "Added" : "Sent";
-  const party = tx.type === "received" ? `from ${tx.title}` : `to ${tx.title}`;
+  const verb = tx.type === "received" ? "Received" : tx.type === "deposit" ? "Added" : tx.type === "cash-out" ? "Cashed out" : "Sent";
+  const party =
+    tx.type === "received" ? `from ${tx.title}` : tx.type === "deposit" ? "from Mobile Money" : tx.type === "cash-out" ? "" : `to ${tx.title}`;
   const network = tx.momo ? ` (${MOMO_NETWORKS[tx.momo.network].name})` : "";
   const date = tx.createdAt.toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 

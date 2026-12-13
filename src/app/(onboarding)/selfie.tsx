@@ -2,9 +2,9 @@ import { router } from "expo-router";
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 
-import { ScreenContainer } from "@/components/layout";
+import { ScreenContainer, StepTitle } from "@/components/layout";
 import { AppButton } from "@/components/ui";
-import { OnboardingHeader, SelfieCapture, StepTitle } from "@/features/onboarding";
+import { OnboardingHeader, SelfieCapture } from "@/features/onboarding";
 import { useSession } from "@/store/SessionProvider";
 
 /** Screen 10: selfie, matched against the Ghana Card photo. Submitting sends the details for review. */

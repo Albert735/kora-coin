@@ -2,9 +2,9 @@ import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 
-import { ScreenContainer } from "@/components/layout";
+import { ScreenContainer, StepTitle } from "@/components/layout";
 import { AppText, NumberPad, PinDots } from "@/components/ui";
-import { OnboardingHeader, StepTitle } from "@/features/onboarding";
+import { OnboardingHeader } from "@/features/onboarding";
 import { PIN_LENGTH, validatePinStrength } from "@/utils/pin";
 
 /** Screen 5: create a 4-digit PIN. Easy PINs (1234, 0000) are rejected. */

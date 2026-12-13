@@ -20,3 +20,26 @@ export function quoteMomoSend(asset: AssetCode, amount: number, rates: Rates): M
   const fee = feeCedis / rate;
   return { fee, totalDebit: amount + fee, receiveCedis, rate };
 }
+
+/** Fee for turning cedis into USDT when adding money: 1%. Keeping cedis is free. */
+export const DEPOSIT_CONVERSION_FEE = 0.01;
+
+export type DepositQuote = {
+  /** What lands in the wallet, in the chosen asset. */
+  receive: number;
+  /** Fee in cedis (0 when keeping cedis). */
+  feeCedis: number;
+  /** GH₵ per 1 USDT, when converting. */
+  rate: number;
+};
+
+/** Add money: pay `cedis` from Mobile Money, receive cedis (free) or USDT (1% fee). */
+export function quoteDeposit(cedis: number, receiveAs: "GHS" | "USDT", rates: Rates): DepositQuote {
+  if (receiveAs === "GHS") return { receive: cedis, feeCedis: 0, rate: 1 };
+  const feeCedis = cedis * DEPOSIT_CONVERSION_FEE;
+  const rate = rates.priceInCedis.USDT;
+  return { receive: (cedis - feeCedis) / rate, feeCedis, rate };
+}
+
+/** Limits for one Mobile Money deposit or cash out, in cedis. */
+export const MOMO_LIMITS = { min: 5, max: 10_000 };

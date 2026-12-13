@@ -21,13 +21,13 @@ kora-coin/
 │   │   ├── send/           index (pick recipient) → amount → review (+ PIN sheet) → success
 │   │   ├── receive.tsx     Receive: your QR code, details, request an amount
 │   │   ├── convert/        Convert flow (screens 32-35)
-│   │   ├── add-money/      Mobile Money deposit (screens 36-38)
-│   │   ├── cash-out/       Mobile Money withdrawal (screens 39-41)
+│   │   ├── add-money/      index (your MoMo wallet) → amount → approve (MoMo prompt, receipt)
+│   │   ├── cash-out/       index (your MoMo wallet) → amount → review (+ PIN) → done
 │   │   └── transaction/    [id].tsx: transaction details and receipt (screen 44)
 │   │
 │   ├── components/         REUSABLE pieces used on many screens
 │   │   ├── ui/             Basic building blocks: AppText, AppButton, Card, Chip, TextField, TicketDivider, IconButton...
-│   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader...
+│   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader, StepTitle
 │   │   ├── feedback/       Messages and states: DemoModeBanner, NoticeBox, EmptyState, ErrorState, ComingSoon...
 │   │   ├── navigation/     BottomTabBar
 │   │   └── wallet/         Money pieces used in many places: AssetIcon, TransactionRow, TransactionReceipt, PhoneNumberField
@@ -40,7 +40,7 @@ kora-coin/
 │   │   ├── receive/        QrCard, CopyRow, RequestAmount
 │   │   ├── scan/           ScanFrame, CameraPermissionCard, resolveScan (what a scanned code means)
 │   │   ├── convert/        ConvertForm, RateCountdown...
-│   │   ├── money/          ProviderPicker (MTN, Telecel, AT)...
+│   │   ├── money/          WalletPill, QuickAmounts, MomoPrompt, OwnWalletNotice (own-name rule)
 │   │   ├── activity/       ActivityFilterChips, TransactionGroupCard, activityFilters (filter + group by day)
 │   │   ├── profile/        SettingsRow...
 │   │   └── onboarding/     OnboardingHeader, StepTitle, PhoneNumberField, SelfieCapture...

@@ -22,7 +22,9 @@ export function formatChange(percent: number) {
   return `${sign}${abs < 0.1 && abs > 0 ? abs.toFixed(2) : abs.toFixed(1)}%`;
 }
 
-/** Signed amount for transaction rows: "-20.00 USDT", "+50.00 USDT" */
-export function formatSignedAmount(amount: number, unit: string, isOutgoing: boolean) {
-  return `${isOutgoing ? "-" : "+"}${formatAmount(amount)} ${unit}`.trim();
+/** Signed amount for transaction rows: "-20.00 USDT", "+50.00 USDT", "-GH₵ 100.00", "+0.0042 BTC" */
+export function formatSignedAmount(amount: number, unit: string, isOutgoing: boolean, maxDecimals = 2) {
+  const sign = isOutgoing ? "-" : "+";
+  if (unit === "GH₵") return `${sign}GH₵ ${formatAmount(amount)}`;
+  return `${sign}${formatAmount(amount, maxDecimals)} ${unit}`;
 }

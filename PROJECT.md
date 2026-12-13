@@ -81,6 +81,7 @@ Anti-impersonation and privacy rules:
 - Mobile Money: the network is detected from the number prefix (editable), and you can only continue after the network's **name check** shows the registered name. Numbers ending 0000 show "No wallet found" in the demo.
 - First time sending to someone: a warning to confirm the name and number with them, plus a scam prompt.
 - Every send is confirmed with the PIN.
+- Add money and Cash out only work with a Mobile Money wallet registered in your own name (checked against your verified name). To pay someone else's wallet, use Send → Mobile Money.
 
 ## 6. Navigation
 Bottom tabs: Home, Markets, Scan, Activity, Profile, in a floating pill bar (the active tab becomes an orange-outlined pill with its label). Native-style stacks, bottom sheets and modals.
@@ -119,8 +120,8 @@ Home screen content (the style anchor, screen 13), top to bottom: greeting "Good
 
 ## 9. Current status
 - Decided: concept, scope, regulatory framing, design style, the 51-screen list.
-- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo), wallet store (balances and history saved on the phone), Send flow (Kora Coin or Mobile Money, safe recipient search, MoMo network detection and name check, amount with asset switch and fee, review with first-time warning and note, PIN sheet, success receipt with share), Receive (QR code, copy username/number, request an amount, share), Activity tab (filters, grouped by day) with transaction details (receipt, share, send again), Scan tab (camera permission states, reads Kora Coin pay codes and opens Send with the amount filled in; demo sample code).
-- Next: Add money and Cash out (Mobile Money), then Convert and Markets.
+- Done: Expo project (SDK 58, Expo Router, NativeWind), folder structure (`STRUCTURE.md`), light and dark themes, base components, mock data, tab bar, Home screen, onboarding (Welcome, phone, OTP, PIN, name, Ghana Card, selfie, verification status, Log In path, Reset demo), wallet store (balances and history saved on the phone), Send flow (Kora Coin or Mobile Money, safe recipient search, MoMo network detection and name check, amount with asset switch and fee, review with first-time warning and note, PIN sheet, success receipt with share), Receive (QR code, copy username/number, request an amount, share), Activity tab (filters, grouped by day) with transaction details (receipt, share, send again), Scan tab (camera permission states, reads Kora Coin pay codes and opens Send with the amount filled in; demo sample code), Add money (own MoMo wallet with name check, keep as cedis free or turn into USDT with 1% fee, quick amounts, GH₵ 5–10,000 limits, approve-on-phone prompt with countdown, cancel, receipt), Cash out (own MoMo wallet only, from cedis or USDT, 1% fee, review, PIN, receipt).
+- Next: Convert, then the Markets tab (rates, charts, alerts).
 
 ## 10. What I want from you next
 1. Set up this project folder with this note as `PROJECT.md`.

@@ -1,6 +1,6 @@
 import { View } from "react-native";
 
-import { AppText } from "@/components/ui";
+import { AppText } from "../ui/AppText";
 import { cn } from "@/utils/cn";
 
 type StepTitleProps = {

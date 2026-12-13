@@ -69,8 +69,10 @@ export type Transaction = {
   counterparty?: Contact;
   /** The wallet, for sends to Mobile Money. */
   momo?: MomoRecipient;
-  /** Cedis the Mobile Money wallet received, and the rate used. */
+  /** Cedis the Mobile Money wallet received (sends and cash outs), and the rate used. */
   receivedCedis?: number;
+  /** Cedis paid from Mobile Money (deposits). */
+  paidCedis?: number;
   rate?: number;
   /** Optional message, e.g. "Lunch · Friday". */
   note?: string;

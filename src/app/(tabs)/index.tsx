@@ -33,6 +33,8 @@ export default function HomeScreen() {
           onPress={(action) => {
             if (action === "send") router.push("/send");
             if (action === "receive") router.push("/receive");
+            if (action === "add-money") router.push("/add-money");
+            if (action === "cash-out") router.push("/cash-out");
           }}
         />
       </View>

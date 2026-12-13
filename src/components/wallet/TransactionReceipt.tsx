@@ -42,7 +42,9 @@ export function TransactionReceipt({ tx, rates }: { tx: Transaction; rates: Rate
   const decimals = ASSETS[tx.asset].decimals;
   const unit = ASSETS[tx.asset].unit || "GH₵";
   const money = (value: number) => (tx.asset === "GHS" ? formatCedis(value) : `${formatAmount(value, decimals)} ${unit}`);
-  const isMomo = tx.type === "sent-momo" && !!tx.momo;
+  // Money that left for a Mobile Money wallet: someone else's (sent-momo) or your own (cash-out).
+  const isMomo = (tx.type === "sent-momo" || tx.type === "cash-out") && !!tx.momo;
+  const isDeposit = tx.type === "deposit" && !!tx.momo;
   const isPerson = tx.type === "sent" || tx.type === "received";
   const { heading, icon, toLine } = describe(tx);
   const status = STATUS[tx.status];
@@ -62,6 +64,13 @@ export function TransactionReceipt({ tx, rates }: { tx: Transaction; rates: Rate
       ? [
           { label: "To", value: `${MOMO_NETWORKS[tx.momo.network].name} · ${maskPhone(tx.momo.phone)}` },
           { label: "They received", value: formatCedis(tx.receivedCedis ?? 0), numeric: true },
+        ]
+      : []),
+    ...(isDeposit && tx.momo
+      ? [
+          { label: "From", value: `${MOMO_NETWORKS[tx.momo.network].name} · ${maskPhone(tx.momo.phone)}` },
+          { label: "You paid", value: formatCedis(tx.paidCedis ?? 0), numeric: true },
+          ...(tx.rate ? [{ label: "Rate", value: `1 USDT = ${formatCedis(tx.rate)}`, numeric: true }] : []),
         ]
       : []),
     ...(tx.counterparty ? [{ label: tx.type === "received" ? "From" : "To", value: `@${tx.counterparty.username}` }] : []),

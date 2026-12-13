@@ -1,10 +1,10 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 
-import { ScreenContainer } from "@/components/layout";
+import { ScreenContainer, StepTitle } from "@/components/layout";
 import { AppButton, AppText } from "@/components/ui";
 import { PhoneNumberField } from "@/components/wallet";
-import { OnboardingHeader, StepTitle } from "@/features/onboarding";
+import { OnboardingHeader } from "@/features/onboarding";
 import { useSession } from "@/store/SessionProvider";
 import { validateGhanaPhone } from "@/utils/phone";
 
