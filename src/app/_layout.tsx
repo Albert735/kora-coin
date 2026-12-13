@@ -7,8 +7,10 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { AppLock } from "@/features/lock";
 import { AlertsProvider } from "@/store/AlertsProvider";
 import { SessionProvider, useSession } from "@/store/SessionProvider";
+import { SettingsProvider, useSettings } from "@/store/SettingsProvider";
 import { WalletProvider } from "@/store/WalletProvider";
 import { fontFiles, ThemeProvider, useTheme } from "@/theme";
 
@@ -20,7 +22,9 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
  */
 function RootStack() {
   const { scheme, colors } = useTheme();
-  const { isReady, isOnboarded } = useSession();
+  const { isReady: sessionReady, isOnboarded } = useSession();
+  const { isReady: settingsReady } = useSettings();
+  const isReady = sessionReady && settingsReady;
 
   useEffect(() => {
     if (isReady) SplashScreen.hideAsync().catch(() => {});
@@ -41,11 +45,13 @@ function RootStack() {
           <Stack.Screen name="convert" />
           <Stack.Screen name="markets/[pair]" />
           <Stack.Screen name="transaction/[id]" />
+          <Stack.Screen name="settings" />
         </Stack.Protected>
         <Stack.Protected guard={!isOnboarded} redirectTo="/">
           <Stack.Screen name="(onboarding)" />
         </Stack.Protected>
       </Stack>
+      <AppLock />
     </>
   );
 }
@@ -58,11 +64,13 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <ThemeProvider>
         <SessionProvider>
-          <WalletProvider>
-            <AlertsProvider>
-              <RootStack />
-            </AlertsProvider>
-          </WalletProvider>
+          <SettingsProvider>
+            <WalletProvider>
+              <AlertsProvider>
+                <RootStack />
+              </AlertsProvider>
+            </WalletProvider>
+          </SettingsProvider>
         </SessionProvider>
       </ThemeProvider>
     </SafeAreaProvider>

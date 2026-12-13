@@ -16,3 +16,4 @@ export { Skeleton } from "./Skeleton";
 export { StatusChip } from "./StatusChip";
 export { TextField } from "./TextField";
 export { TicketDivider } from "./TicketDivider";
+export { Toggle } from "./Toggle";

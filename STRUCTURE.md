@@ -22,6 +22,7 @@ kora-coin/
 │   │   ├── receive.tsx     Receive: your QR code, details, request an amount
 │   │   ├── convert/        index (pick assets, amount, live rate) → preview (rate held 15s) → done
 │   │   ├── markets/        [pair].tsx: rate details with chart, high/low, price alert
+│   │   ├── settings/       Profile pages: personal-information, limits, security, change-pin, preferences, help
 │   │   ├── add-money/      index (your MoMo wallet) → amount → approve (MoMo prompt, receipt)
 │   │   ├── cash-out/       index (your MoMo wallet) → amount → review (+ PIN) → done
 │   │   └── transaction/    [id].tsx: transaction details and receipt (screen 44)
@@ -32,27 +33,29 @@ kora-coin/
 │   │   ├── feedback/       Messages and states: DemoModeBanner, NoticeBox, EmptyState, ErrorState, ComingSoon...
 │   │   ├── navigation/     BottomTabBar
 │   │   ├── charts/         Sparkline (small trend line), LineChart (big chart you can scrub)
-│   │   └── wallet/         Money pieces used in many places: AssetIcon, TransactionRow, TransactionReceipt, PhoneNumberField
+│   │   └── wallet/         Money pieces used in many places: AssetIcon, TransactionRow, TransactionReceipt, PhoneNumberField,
+│   │                       ConfirmPinSheet
 │   │
 │   ├── features/           Pieces that belong to ONE part of the app
 │   │   ├── home/           HomeHeader, BalanceCard, ActionTiles, AssetList, RecentTransactions
 │   │   ├── markets/        PairRow, RangeChips, AlertRow, AddAlertSheet
-│   │   ├── send/           KoraRecipientPicker, MomoRecipientForm, AmountDisplay, ConfirmPinSheet,
+│   │   ├── send/           KoraRecipientPicker, MomoRecipientForm, AmountDisplay,
 │   │   │                   FirstTimeWarning, searchKoraUsers (search rules), sendRecipient (route params)...
 │   │   ├── receive/        QrCard, CopyRow, RequestAmount
 │   │   ├── scan/           ScanFrame, CameraPermissionCard, resolveScan (what a scanned code means)
 │   │   ├── convert/        ConvertCard, AssetPickerSheet, SwapButton, RateLine, useLiveRate (30s refresh)
 │   │   ├── money/          WalletPill, QuickAmounts, MomoPrompt, OwnWalletNotice (own-name rule)
 │   │   ├── activity/       ActivityFilterChips, TransactionGroupCard, activityFilters (filter + group by day)
-│   │   ├── profile/        SettingsRow...
+│   │   ├── profile/        ProfileSummaryCard, SettingsGroup, SettingsRow, LimitMeter, FaqItem, limits, faqs
+│   │   ├── lock/           AppLock (when to lock), LockScreen (PIN / Face ID unlock)
 │   │   └── onboarding/     OnboardingHeader, StepTitle, PhoneNumberField, SelfieCapture...
 │   │
 │   ├── theme/              Colors (light + dark), fonts, spacing, ThemeProvider / useTheme
 │   ├── data/mock/          Fake data: balances, contacts, transactions (test funds only)
-│   ├── services/           Talking to the outside world: secureStorage (PIN), later the rates API
+│   ├── services/           Talking to the outside world: secureStorage (PIN), biometrics (Face ID / fingerprint), later the rates API
 │   ├── store/              App-wide state: SessionProvider (onboarding, name, phone, PIN),
 │   │                       WalletProvider (balances, transactions, send, convert),
-│   │                       AlertsProvider (price alerts)
+│   │                       AlertsProvider (price alerts), SettingsProvider (security, notifications, display)
 │   ├── hooks/              Reusable logic: useWallet, useRates...
 │   ├── utils/              Small helper functions: formatCurrency, formatRate, formatPrice, fees, payLink (QR contents), receipt (share text), cn...
 │   └── types/              TypeScript types shared across the app

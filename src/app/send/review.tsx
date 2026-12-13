@@ -5,9 +5,9 @@ import { View } from "react-native";
 import { NoticeBox } from "@/components/feedback";
 import { ScreenContainer, TopBar } from "@/components/layout";
 import { AppButton, AppText, Avatar, Card, DetailRows, IconCircle, TextField, TicketDivider, type DetailRow } from "@/components/ui";
+import { ConfirmPinSheet } from "@/components/wallet";
 import { ASSETS } from "@/data/mock";
 import {
-  ConfirmPinSheet,
   FirstTimeWarning,
   VerifiedName,
   describeRecipient,

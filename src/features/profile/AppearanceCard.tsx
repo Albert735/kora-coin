@@ -11,11 +11,11 @@ const OPTIONS: { value: ThemePreference; label: string }[] = [
 ];
 
 /** Profile → Appearance: follow the phone, or force light or dark mode. The choice is saved. */
-export function AppearanceCard() {
+export function AppearanceCard({ className }: { className?: string }) {
   const { preference, setPreference } = useTheme();
 
   return (
-    <Card>
+    <Card className={className}>
       <SectionHeader title="Appearance" />
       <AppText variant="small" tone="secondary" className="mt-1">
         System follows your phone's light or dark setting.

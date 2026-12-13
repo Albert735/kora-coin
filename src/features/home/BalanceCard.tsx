@@ -1,9 +1,10 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
 import { AppText, TicketDivider } from "@/components/ui";
+import { useSettings } from "@/store/SettingsProvider";
 import { balanceGradient as g } from "@/theme";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
@@ -25,7 +26,10 @@ const FILL = { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 } as c
  * total balance up top, money in and out this month below the notched line.
  */
 export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, monthOut, monthName }: BalanceCardProps) {
-  const [isHidden, setIsHidden] = useState(false);
+  const { hideBalances } = useSettings();
+  const [isHidden, setIsHidden] = useState(hideBalances);
+  // Follow the "Hide balances" setting when it changes.
+  useEffect(() => setIsHidden(hideBalances), [hideBalances]);
   const text = { color: g.text };
   const muted = { color: g.textMuted };
 

@@ -45,6 +45,12 @@
           "cameraPermission": "Kora Coin uses the camera to scan payment QR codes.",
           "recordAudioAndroid": false
         }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Kora Coin uses Face ID to unlock the app."
+        }
       ]
     ],
     "experiments": {

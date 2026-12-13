@@ -1,6 +1,5 @@
 export { AmountDisplay } from "./AmountDisplay";
 export { AssetSwitcher } from "./AssetSwitcher";
-export { ConfirmPinSheet } from "./ConfirmPinSheet";
 export { ContactRow } from "./ContactRow";
 export { FirstTimeWarning } from "./FirstTimeWarning";
 export { KoraRecipientPicker } from "./KoraRecipientPicker";

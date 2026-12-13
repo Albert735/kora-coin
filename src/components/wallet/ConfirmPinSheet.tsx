@@ -12,11 +12,13 @@ type ConfirmPinSheetProps = {
   summary: string;
   onClose: () => void;
   /** Called once the PIN is right. Should do the send; the sheet shows a spinner until it resolves. */
-  onConfirmed: () => Promise<void>;
+  onConfirmed: () => Promise<void> | void;
+  /** Shown under the spinner. Default "Sending…". */
+  busyText?: string;
 };
 
-/** Bottom sheet asking for the 4-digit PIN before money moves. */
-export function ConfirmPinSheet({ visible, summary, onClose, onConfirmed }: ConfirmPinSheetProps) {
+/** Bottom sheet asking for the 4-digit PIN before money moves (or a protection is turned off). */
+export function ConfirmPinSheet({ visible, summary, onClose, onConfirmed, busyText = "Sending…" }: ConfirmPinSheetProps) {
   const { colors } = useTheme();
   const { hasPin, checkPin } = useSession();
   const [pin, setPin] = useState("");
@@ -66,7 +68,7 @@ export function ConfirmPinSheet({ visible, summary, onClose, onConfirmed }: Conf
           <View className="items-center">
             <ActivityIndicator color={colors.accent} />
             <AppText variant="small" tone="secondary" className="mt-2">
-              Sending…
+              {busyText}
             </AppText>
           </View>
         ) : (
