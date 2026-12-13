@@ -40,7 +40,12 @@ export default function HomeScreen() {
       </View>
 
       <View className="mt-3">
-        <AssetList balances={wallet.balances} rates={wallet.rates} />
+        <AssetList
+          balances={wallet.balances}
+          rates={wallet.rates}
+          onConvertPress={() => router.push("/convert")}
+          onAssetPress={(code) => router.push({ pathname: "/convert", params: { from: code } })}
+        />
       </View>
 
       <View className="mt-3">

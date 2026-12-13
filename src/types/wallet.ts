@@ -73,6 +73,9 @@ export type Transaction = {
   receivedCedis?: number;
   /** Cedis paid from Mobile Money (deposits). */
   paidCedis?: number;
+  /** Conversions: what you got, and in which asset. `asset`/`amount` are what you gave. */
+  toAsset?: AssetCode;
+  toAmount?: number;
   rate?: number;
   /** Optional message, e.g. "Lunch · Friday". */
   note?: string;

@@ -7,6 +7,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { AlertsProvider } from "@/store/AlertsProvider";
 import { SessionProvider, useSession } from "@/store/SessionProvider";
 import { WalletProvider } from "@/store/WalletProvider";
 import { fontFiles, ThemeProvider, useTheme } from "@/theme";
@@ -37,6 +38,8 @@ function RootStack() {
           <Stack.Screen name="receive" />
           <Stack.Screen name="add-money" />
           <Stack.Screen name="cash-out" />
+          <Stack.Screen name="convert" />
+          <Stack.Screen name="markets/[pair]" />
           <Stack.Screen name="transaction/[id]" />
         </Stack.Protected>
         <Stack.Protected guard={!isOnboarded} redirectTo="/">
@@ -56,7 +59,9 @@ export default function RootLayout() {
       <ThemeProvider>
         <SessionProvider>
           <WalletProvider>
-            <RootStack />
+            <AlertsProvider>
+              <RootStack />
+            </AlertsProvider>
           </WalletProvider>
         </SessionProvider>
       </ThemeProvider>

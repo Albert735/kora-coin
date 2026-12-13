@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 
 import { ASSETS, MOCK_BALANCES, MOCK_RATES, MOCK_TRANSACTIONS, MOMO_NETWORKS } from "@/data/mock";
 import type { AssetCode, Balances, Contact, MomoRecipient, Rates, Transaction } from "@/types/wallet";
-import { quoteDeposit, quoteMomoSend } from "@/utils/fees";
+import { quoteConvert, quoteDeposit, quoteMomoSend } from "@/utils/fees";
 
 /**
  * The demo wallet: balances and transaction history, saved on the phone.
@@ -30,6 +30,14 @@ type DepositInput = {
   receiveAs: "GHS" | "USDT";
 };
 
+type ConvertInput = {
+  from: AssetCode;
+  to: AssetCode;
+  amount: number;
+  /** The quoted rate (units of `to` per 1 `from`) the user agreed to. */
+  rate: number;
+};
+
 type CashOutInput = {
   wallet: MomoRecipient;
   asset: "GHS" | "USDT";
@@ -47,6 +55,7 @@ type WalletValue = {
   /** The MoMo prompt was approved (or declined): credit the wallet, or mark it failed. */
   finishDeposit: (id: string, approved: boolean) => void;
   cashOut: (input: CashOutInput) => Promise<SendResult>;
+  convert: (input: ConvertInput) => Promise<SendResult>;
   getTransaction: (id: string) => Transaction | undefined;
   /** True if you have sent to this person or wallet before (used for the first-time warning). */
   hasSentTo: (recipient: SendRecipient) => boolean;
@@ -209,6 +218,40 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     [balances],
   );
 
+  const convert = useCallback(
+    async ({ from, to, amount, rate }: ConvertInput): Promise<SendResult> => {
+      await new Promise((resolve) => setTimeout(resolve, SEND_DELAY_MS));
+      if (from === to) return { ok: false, error: "Pick two different assets" };
+      if (!(amount > 0)) return { ok: false, error: "Enter an amount" };
+      if (amount > balances[from] + 1e-9) return { ok: false, error: `Not enough ${ASSETS[from].unit || "GH₵"}` };
+
+      const quote = quoteConvert(amount, rate);
+      const receive = roundTo(quote.receive, ASSETS[to].decimals);
+      const transaction: Transaction = {
+        id: `tx-${Date.now()}`,
+        type: "converted",
+        status: "completed",
+        title: `${ASSETS[from].unit || "GH₵"} to ${ASSETS[to].unit || "GH₵"}`,
+        asset: from,
+        amount,
+        fee: roundTo(quote.fee, ASSETS[from].decimals),
+        createdAt: new Date(),
+        reference: makeReference(),
+        toAsset: to,
+        toAmount: receive,
+        rate,
+      };
+      setBalances((current) => ({
+        ...current,
+        [from]: roundTo(current[from] - amount, ASSETS[from].decimals),
+        [to]: roundTo(current[to] + receive, ASSETS[to].decimals),
+      }));
+      setTransactions((current) => [transaction, ...current]);
+      return { ok: true, transaction };
+    },
+    [balances],
+  );
+
   const getTransaction = useCallback((id: string) => transactions.find((tx) => tx.id === id), [transactions]);
 
   const hasSentTo = useCallback(
@@ -237,11 +280,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
       startDeposit,
       finishDeposit,
       cashOut,
+      convert,
       getTransaction,
       hasSentTo,
       resetWallet,
     }),
-    [isReady, balances, transactions, send, startDeposit, finishDeposit, cashOut, getTransaction, hasSentTo, resetWallet],
+    [isReady, balances, transactions, send, startDeposit, finishDeposit, cashOut, convert, getTransaction, hasSentTo, resetWallet],
   );
 
   return <WalletContext.Provider value={value}>{children}</WalletContext.Provider>;

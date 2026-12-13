@@ -43,3 +43,26 @@ export function quoteDeposit(cedis: number, receiveAs: "GHS" | "USDT", rates: Ra
 
 /** Limits for one Mobile Money deposit or cash out, in cedis. */
 export const MOMO_LIMITS = { min: 5, max: 10_000 };
+
+/** Fee for converting between your own assets: 0.5%, taken from what you convert. */
+export const CONVERT_FEE = 0.005;
+
+export type ConvertQuote = {
+  /** Units of `to` per 1 unit of `from`. */
+  rate: number;
+  /** Fee in the `from` asset. */
+  fee: number;
+  /** What you get, in the `to` asset. */
+  receive: number;
+};
+
+/** Convert `amount` of `from` into `to` at `rate` (to per from). */
+export function quoteConvert(amount: number, rate: number): ConvertQuote {
+  const fee = amount * CONVERT_FEE;
+  return { rate, fee, receive: (amount - fee) * rate };
+}
+
+/** Indicative rate between two assets, from GH₵ prices: units of `to` per 1 `from`. */
+export function crossRate(from: AssetCode, to: AssetCode, rates: Rates) {
+  return rates.priceInCedis[from] / rates.priceInCedis[to];
+}

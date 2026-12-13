@@ -59,6 +59,7 @@ export function useWallet() {
       startDeposit: store.startDeposit,
       finishDeposit: store.finishDeposit,
       cashOut: store.cashOut,
+      convert: store.convert,
       getTransaction: store.getTransaction,
       hasSentTo: store.hasSentTo,
     };

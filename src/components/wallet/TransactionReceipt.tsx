@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { ASSETS, MOMO_NETWORKS } from "@/data/mock";
 import type { Rates, Transaction, TransactionStatus } from "@/types/wallet";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
+import { formatRate as formatConvertRate } from "@/utils/formatRate";
 import { maskPhone } from "@/utils/phone";
 
 import { AppText } from "../ui/AppText";
@@ -45,6 +46,13 @@ export function TransactionReceipt({ tx, rates }: { tx: Transaction; rates: Rate
   // Money that left for a Mobile Money wallet: someone else's (sent-momo) or your own (cash-out).
   const isMomo = (tx.type === "sent-momo" || tx.type === "cash-out") && !!tx.momo;
   const isDeposit = tx.type === "deposit" && !!tx.momo;
+  const isConvert = tx.type === "converted" && !!tx.toAsset && tx.toAmount !== undefined;
+  const convertedText =
+    isConvert && tx.toAsset
+      ? tx.toAsset === "GHS"
+        ? formatCedis(tx.toAmount ?? 0)
+        : `${formatAmount(tx.toAmount ?? 0, ASSETS[tx.toAsset].decimals)} ${ASSETS[tx.toAsset].unit}`
+      : "";
   const isPerson = tx.type === "sent" || tx.type === "received";
   const { heading, icon, toLine } = describe(tx);
   const status = STATUS[tx.status];
@@ -73,6 +81,9 @@ export function TransactionReceipt({ tx, rates }: { tx: Transaction; rates: Rate
           ...(tx.rate ? [{ label: "Rate", value: `1 USDT = ${formatCedis(tx.rate)}`, numeric: true }] : []),
         ]
       : []),
+    ...(isConvert && tx.rate && tx.toAsset
+      ? [{ label: "Rate", value: formatConvertRate(tx.asset, tx.toAsset, tx.rate), numeric: true }]
+      : []),
     ...(tx.counterparty ? [{ label: tx.type === "received" ? "From" : "To", value: `@${tx.counterparty.username}` }] : []),
     { label: "Fee", value: tx.fee > 0 ? money(tx.fee) : "Free", numeric: true },
     ...(tx.note ? [{ label: "Note", value: tx.note }] : []),
@@ -85,9 +96,13 @@ export function TransactionReceipt({ tx, rates }: { tx: Transaction; rates: Rate
       <View className="items-center">
         <AppText tone="secondary">{heading}</AppText>
         <AppText variant="amount-md" numeric style={{ fontSize: 50, lineHeight: 58 }}>
-          {isMomo ? formatCedis(tx.receivedCedis ?? 0) : money(tx.amount)}
+          {isMomo ? formatCedis(tx.receivedCedis ?? 0) : isConvert ? convertedText : money(tx.amount)}
         </AppText>
-        {isMomo && tx.asset !== "GHS" ? (
+        {isConvert ? (
+          <AppText tone="secondary" numeric>
+            from {money(tx.amount)}
+          </AppText>
+        ) : isMomo && tx.asset !== "GHS" ? (
           <AppText tone="secondary" numeric>
             from {money(tx.amount)}
           </AppText>
