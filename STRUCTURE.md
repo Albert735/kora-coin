@@ -32,7 +32,7 @@ kora-coin/
 │   ├── components/         REUSABLE pieces used on many screens
 │   │   ├── ui/             Basic building blocks: AppText, AppButton, Card, Chip, TextField, TicketDivider, IconButton...
 │   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader, StepTitle,
-│   │                       BottomBlur (blur + fade where scrolling content leaves the screen)
+│   │                       EdgeBlur (blur + fade where scrolling content leaves the screen, top and bottom)
 │   │   ├── feedback/       Messages and states: OfflineBanner (on every screen), NoticeBox, EmptyState, ErrorState, ComingSoon...
 │   │   ├── navigation/     BottomTabBar
 │   │   ├── motion/         Animations: Appear, PopIn, PopDigits (number pop-ins), RevealText, Shake/useShake,
