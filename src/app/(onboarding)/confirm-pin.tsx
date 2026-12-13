@@ -8,7 +8,7 @@ import { OnboardingHeader } from "@/features/onboarding";
 import { useSession } from "@/store/SessionProvider";
 import { PIN_LENGTH } from "@/utils/pin";
 
-/** Screen 6: type the PIN again. Saved to the phone's secure storage when both match. */
+/** Screen 6: type the PIN again. Saved to the phone's secure storage when both match, then Face ID is offered. */
 export default function ConfirmPinScreen() {
   const { pin: firstPin } = useLocalSearchParams<{ pin: string }>();
   const { savePin } = useSession();
@@ -25,7 +25,7 @@ export default function ConfirmPinScreen() {
       }
       setPin("");
       await savePin(pin);
-      router.push("/your-details");
+      router.push("/face-id");
     }, 200);
     return () => clearTimeout(timer);
   }, [pin, firstPin, savePin]);

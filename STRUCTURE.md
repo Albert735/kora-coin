@@ -6,6 +6,7 @@ Read this before adding a file. If you're not sure where something goes, the ans
 
 ```
 kora-coin/
+├── scripts/            make-icons.py (app icon, Android icons, splash, favicon)
 ├── assets/                 Images, icons and fonts bundled into the app
 │   ├── images/
 │   ├── icons/
@@ -15,7 +16,7 @@ kora-coin/
 │   ├── app/                SCREENS. Every file here is a page you can navigate to
 │   │   ├── _layout.tsx     Root layout (wraps every screen)
 │   │   ├── index.tsx       First screen the app opens
-│   │   ├── (onboarding)/   welcome → phone → verify-code → create-pin → confirm-pin →
+│   │   ├── (onboarding)/   welcome → phone → verify-code → create-pin → confirm-pin → face-id →
 │   │   │                   your-details → ghana-card → selfie → verification-status
 │   │   ├── (tabs)/         Bottom tabs: Home, Markets, Scan, Activity, Profile
 │   │   ├── send/           index (pick recipient) → amount → review (+ PIN sheet) → success

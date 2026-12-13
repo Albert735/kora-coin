@@ -1,13 +1,15 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, useWindowDimensions, View } from "react-native";
 
-import { useCountUp } from "@/components/motion";
+import { Appear, useCountUp } from "@/components/motion";
 import { AppText, TicketDivider } from "@/components/ui";
 import { useSettings } from "@/store/SettingsProvider";
 import { balanceGradient as g } from "@/theme";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
+
+import { CurrencySwitch } from "./CurrencySwitch";
 
 type BalanceCardProps = {
   totalInUsdt: number;
@@ -30,7 +32,8 @@ const FILL = {
 
 /**
  * Ticket-style card on a layered gradient (same in light and dark mode, see BALANCE_CARD_STYLE):
- * total balance up top, money in and out this month below the notched line.
+ * total balance up top (in USDT or cedis, picked with the switch and saved), money in and out
+ * this month below the notched line.
  */
 export function BalanceCard({
   totalInUsdt,
@@ -40,7 +43,14 @@ export function BalanceCard({
   monthOut,
   monthName,
 }: BalanceCardProps) {
-  const { hideBalances } = useSettings();
+  const { hideBalances, balanceCurrency, updateSettings } = useSettings();
+  const inCedis = balanceCurrency === "GHS";
+  const { width } = useWindowDimensions();
+  // Fit the big number on one line: room = card width minus the unit label, sized off the final
+  // amount (not the counting one) so the size doesn't jump while it counts up.
+  const finalText = formatAmount(inCedis ? totalInCedis : totalInUsdt);
+  const room = width - 40 - 40 - (inCedis ? 62 : 78);
+  const amountSize = Math.min(60, Math.floor(room / (finalText.length * 0.58)));
   const [isHidden, setIsHidden] = useState(hideBalances);
   // Totals count up when Home opens and whenever they change.
   const usdtShown = useCountUp(totalInUsdt);
@@ -89,32 +99,63 @@ export function BalanceCard({
         <AppText variant="small" style={muted}>
           Total balance
         </AppText>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={isHidden ? "Show balance" : "Hide balance"}
-          onPress={() => setIsHidden((v) => !v)}
-          hitSlop={12}
-        >
-          <Ionicons
-            name={isHidden ? "eye-off-outline" : "eye-outline"}
-            size={19}
-            color={g.textMuted}
+        <View className="flex-row items-center gap-3">
+          <CurrencySwitch
+            value={balanceCurrency}
+            onChange={(value) => updateSettings({ balanceCurrency: value })}
           />
-        </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={isHidden ? "Show balance" : "Hide balance"}
+            onPress={() => setIsHidden((v) => !v)}
+            hitSlop={12}
+          >
+            <Ionicons
+              name={isHidden ? "eye-off-outline" : "eye-outline"}
+              size={19}
+              color={g.textMuted}
+            />
+          </Pressable>
+        </View>
       </View>
 
-      <View className="mt-1 flex-row items-end">
-        <AppText variant="amount" numeric style={text}>
-          {isHidden ? HIDDEN : formatAmount(usdtShown)}
-        </AppText>
-        <AppText variant="amount-sm" className="mb-2.5 ml-2" style={muted}>
-          USDT
-        </AppText>
-      </View>
+      {/* Re-keyed on the currency so the amount rises in again when it's switched. */}
+      <Appear key={balanceCurrency} distance={8}>
+        <View className="mt-1 flex-row items-end">
+          {inCedis ? (
+            <AppText variant="amount-sm" className="mb-2.5 mr-2" style={muted}>
+              GH₵
+            </AppText>
+          ) : null}
+          <AppText
+            variant="amount"
+            numeric
+            style={[
+              text,
+              {
+                fontSize: amountSize,
+                lineHeight: Math.round(amountSize * 1.13),
+              },
+            ]}
+          >
+            {isHidden ? HIDDEN : formatAmount(inCedis ? cedisShown : usdtShown)}
+          </AppText>
+          {inCedis ? null : (
+            <AppText variant="amount-sm" className="mb-2.5 ml-2" style={muted}>
+              USDT
+            </AppText>
+          )}
+        </View>
+      </Appear>
 
       <View className="flex-row items-center justify-between">
         <AppText numeric style={muted}>
-          ≈ {isHidden ? `GH₵ ${HIDDEN}` : formatCedis(cedisShown)}
+          ≈{" "}
+          {inCedis
+            ? `${isHidden ? HIDDEN : formatAmount(usdtShown)} USDT`
+            : isHidden
+              ? `GH₵ ${HIDDEN}`
+              : formatCedis(cedisShown)}
         </AppText>
         <AppText variant="caption" numeric style={muted}>
           1 USDT = {formatCedis(usdtRate)}
@@ -132,7 +173,7 @@ export function BalanceCard({
             </AppText>
           </View>
           <AppText variant="amount-sm" numeric className="mt-1" style={text}>
-            +{formatAmount(monthIn)}
+            +{formatAmount(inCedis ? monthIn * usdtRate : monthIn)}
           </AppText>
         </View>
         <View
@@ -147,7 +188,7 @@ export function BalanceCard({
             </AppText>
           </View>
           <AppText variant="amount-sm" numeric className="mt-1" style={text}>
-            −{formatAmount(monthOut)}
+            −{formatAmount(inCedis ? monthOut * usdtRate : monthOut)}
           </AppText>
         </View>
       </View>

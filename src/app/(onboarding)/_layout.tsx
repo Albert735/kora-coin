@@ -17,6 +17,7 @@ export default function OnboardingLayout() {
       <Stack.Screen name="verify-code" />
       <Stack.Screen name="create-pin" />
       <Stack.Screen name="confirm-pin" />
+      <Stack.Screen name="face-id" />
       <Stack.Screen name="your-details" />
       <Stack.Screen name="ghana-card" />
       <Stack.Screen name="selfie" />

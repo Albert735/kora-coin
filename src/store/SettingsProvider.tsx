@@ -9,6 +9,8 @@ export type Settings = {
   biometricUnlock: boolean;
   /** Home opens with balances hidden (••••). */
   hideBalances: boolean;
+  /** What the Home balance card totals in: USDT (dollar value) or cedis. */
+  balanceCurrency: "USDT" | "GHS";
   notifyMoney: boolean;
   notifyPriceAlerts: boolean;
   notifyNews: boolean;
@@ -20,6 +22,7 @@ const DEFAULTS: Settings = {
   lockOnOpen: true,
   biometricUnlock: false,
   hideBalances: false,
+  balanceCurrency: "USDT",
   notifyMoney: true,
   notifyPriceAlerts: true,
   notifyNews: false,
