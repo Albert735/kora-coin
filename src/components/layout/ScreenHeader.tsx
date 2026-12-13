@@ -3,6 +3,7 @@ import { View } from "react-native";
 
 import { cn } from "@/utils/cn";
 
+import { RevealText } from "../motion/RevealText";
 import { AppText } from "../ui/AppText";
 
 type ScreenHeaderProps = {
@@ -15,7 +16,7 @@ type ScreenHeaderProps = {
   className?: string;
 };
 
-/** Top of a tab screen: small grey line and a large light title, with a tiny orange marker. */
+/** Top of a tab screen: small grey line and a large light title (revealed letter by letter), with a tiny orange marker. */
 export function ScreenHeader({ eyebrow, title, action, className }: ScreenHeaderProps) {
   return (
     <View className={cn("flex-row items-end justify-between", className)}>
@@ -24,9 +25,9 @@ export function ScreenHeader({ eyebrow, title, action, className }: ScreenHeader
           <View className="h-2 w-2 rounded-[2px] bg-signal" />
           <AppText tone="secondary">{eyebrow}</AppText>
         </View>
-        <AppText variant="hero" numberOfLines={1} adjustsFontSizeToFit className="mt-1">
+        <RevealText variant="hero" lineHeight={50} delay={80} className="mt-1">
           {title}
-        </AppText>
+        </RevealText>
       </View>
       {action ? <View className="mb-1.5 ml-3">{action}</View> : null}
     </View>

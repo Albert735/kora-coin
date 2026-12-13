@@ -48,6 +48,7 @@ function RootStack() {
           <Stack.Screen name="transaction/[id]" />
           <Stack.Screen name="settings" />
           <Stack.Screen name="notifications" />
+          <Stack.Screen name="asset/[code]" />
         </Stack.Protected>
         <Stack.Protected guard={!isOnboarded} redirectTo="/">
           <Stack.Screen name="(onboarding)" />

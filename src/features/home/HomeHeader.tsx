@@ -1,5 +1,6 @@
 import { Pressable, View } from "react-native";
 
+import { RevealText } from "@/components/motion";
 import { AppText, Avatar, IconButton } from "@/components/ui";
 
 type HomeHeaderProps = {
@@ -22,9 +23,9 @@ export function HomeHeader({ fullName, hasUnreadNotifications, onAvatarPress, on
         <AppText tone="secondary" style={{ fontSize: 15, lineHeight: 20 }}>
           Welcome back 👋
         </AppText>
-        <AppText weight="medium" numberOfLines={1} style={{ fontSize: 20, lineHeight: 26 }}>
+        <RevealText weight="medium" by="word" lineHeight={26} delay={150} style={{ fontSize: 20, lineHeight: 26 }}>
           {fullName}
-        </AppText>
+        </RevealText>
       </View>
 
       <View>

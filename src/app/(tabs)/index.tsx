@@ -1,8 +1,14 @@
 import { router } from "expo-router";
-import { View } from "react-native";
 
 import { ScreenContainer } from "@/components/layout";
-import { ActionTiles, AssetList, BalanceCard, HomeHeader, RecentTransactions } from "@/features/home";
+import { Appear } from "@/components/motion";
+import {
+  ActionTiles,
+  AssetList,
+  BalanceCard,
+  HomeHeader,
+  RecentTransactions,
+} from "@/features/home";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useWallet } from "@/hooks/useWallet";
 
@@ -20,7 +26,7 @@ export default function HomeScreen() {
         onAvatarPress={() => router.navigate("/profile")}
       />
 
-      <View className="mt-5">
+      <Appear delay={60} className="mt-5">
         <BalanceCard
           totalInUsdt={wallet.totalInUsdt}
           totalInCedis={wallet.totalInCedis}
@@ -29,9 +35,9 @@ export default function HomeScreen() {
           monthOut={wallet.monthOut}
           monthName={wallet.monthName}
         />
-      </View>
+      </Appear>
 
-      <View className="mt-3">
+      <Appear delay={160} className="mt-3">
         <ActionTiles
           onPress={(action) => {
             if (action === "send") router.push("/send");
@@ -40,24 +46,31 @@ export default function HomeScreen() {
             if (action === "cash-out") router.push("/cash-out");
           }}
         />
-      </View>
+      </Appear>
 
-      <View className="mt-3">
+      <Appear delay={260} className="mt-3">
         <AssetList
           balances={wallet.balances}
           rates={wallet.rates}
           onConvertPress={() => router.push("/convert")}
-          onAssetPress={(code) => router.push({ pathname: "/convert", params: { from: code } })}
+          onAssetPress={(code) =>
+            router.push({ pathname: "/asset/[code]", params: { code } })
+          }
         />
-      </View>
+      </Appear>
 
-      <View className="mt-3">
+      <Appear delay={360} className="mt-3">
         <RecentTransactions
           transactions={wallet.transactions}
           onSeeAllPress={() => router.navigate("/activity")}
-          onTransactionPress={(tx) => router.push({ pathname: "/transaction/[id]", params: { id: tx.id } })}
+          onTransactionPress={(tx) =>
+            router.push({
+              pathname: "/transaction/[id]",
+              params: { id: tx.id },
+            })
+          }
         />
-      </View>
+      </Appear>
     </ScreenContainer>
   );
 }

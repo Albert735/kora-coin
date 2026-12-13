@@ -21,6 +21,7 @@ kora-coin/
 │   │   ├── send/           index (pick recipient) → amount → review (+ PIN sheet) → success
 │   │   ├── receive.tsx     Receive: your QR code, details, request an amount
 │   │   ├── convert/        index (pick assets, amount, live rate) → preview (rate held 15s) → done
+│   │   ├── asset/          [code].tsx: asset details (balance, actions, chart, about, history)
 │   │   ├── markets/        [pair].tsx: rate details with chart, high/low, price alert
 │   │   ├── notifications.tsx  Notifications inbox (from the Home bell)
 │   │   ├── settings/       Profile pages: personal-information, limits, security, change-pin, preferences, help
@@ -33,6 +34,8 @@ kora-coin/
 │   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader, StepTitle
 │   │   ├── feedback/       Messages and states: OfflineBanner (on every screen), NoticeBox, EmptyState, ErrorState, ComingSoon...
 │   │   ├── navigation/     BottomTabBar
+│   │   ├── motion/         Animations: Appear, PopIn, PopDigits (number pop-ins), RevealText, Shake/useShake,
+│   │   │                   useCountUp, haptic. All respect the phone's Reduce Motion setting
 │   │   ├── charts/         Sparkline (small trend line), LineChart (big chart you can scrub)
 │   │   └── wallet/         Money pieces used in many places: AssetIcon, TransactionRow, TransactionReceipt, PhoneNumberField,
 │   │                       ConfirmPinSheet
@@ -48,6 +51,7 @@ kora-coin/
 │   │   ├── money/          WalletPill, QuickAmounts, MomoPrompt, OwnWalletNotice (own-name rule)
 │   │   ├── activity/       ActivityFilterChips, TransactionGroupCard, activityFilters (filter + group by day)
 │   │   ├── profile/        ProfileSummaryCard, SettingsGroup, SettingsRow, LimitMeter, FaqItem, limits, faqs
+│   │   ├── asset/          AssetBalance, AssetActions, AssetPriceCard, AboutAsset
 │   │   ├── notifications/  NotificationRow, groupNotifications (filters + Today/Yesterday)
 │   │   ├── lock/           AppLock (when to lock), LockScreen (PIN / Face ID unlock)
 │   │   └── onboarding/     OnboardingHeader, StepTitle, PhoneNumberField, SelfieCapture...

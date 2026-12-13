@@ -3,13 +3,12 @@ import { Pressable, View } from "react-native";
 
 import { AppText, BottomSheet } from "@/components/ui";
 import { AssetIcon } from "@/components/wallet";
-import { ASSET_ORDER, ASSETS } from "@/data/mock";
+import { ASSET_NAMES, ASSET_ORDER, ASSETS } from "@/data/mock";
 import { useTheme } from "@/theme";
 import type { AssetCode, Balances } from "@/types/wallet";
 import { cn } from "@/utils/cn";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
-const NAMES: Record<AssetCode, string> = { GHS: "Ghana Cedi", USDT: "Tether", BTC: "Bitcoin" };
 
 type AssetPickerSheetProps = {
   visible: boolean;
@@ -41,7 +40,7 @@ export function AssetPickerSheet({ visible, title, selected, balances, onSelect,
             >
               <AssetIcon code={code} size={40} />
               <View className="flex-1">
-                <AppText weight="medium">{NAMES[code]}</AppText>
+                <AppText weight="medium">{ASSET_NAMES[code]}</AppText>
                 <AppText variant="small" tone="secondary" numeric>
                   {code === "GHS" ? formatCedis(balances[code]) : `${formatAmount(balances[code], ASSETS[code].decimals)} ${ASSETS[code].unit}`}
                 </AppText>

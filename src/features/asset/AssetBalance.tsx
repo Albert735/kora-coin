@@ -1,0 +1,60 @@
+import { View } from "react-native";
+
+import { useCountUp } from "@/components/motion";
+import { AppText } from "@/components/ui";
+import { ASSETS } from "@/data/mock";
+import type { AssetCode } from "@/types/wallet";
+import { formatAmount, formatCedis, formatChange } from "@/utils/formatCurrency";
+
+type AssetBalanceProps = {
+  code: AssetCode;
+  balance: number;
+  priceInCedis: number;
+  change24h: number;
+};
+
+/** "0.0042 BTC" counting up, its cedi value, and today's change. */
+export function AssetBalance({ code, balance, priceInCedis, change24h }: AssetBalanceProps) {
+  const asset = ASSETS[code];
+  const shown = useCountUp(balance, 1000);
+  const isCedi = code === "GHS";
+  // While counting, keep the same number of decimals as the final amount so the width doesn't jump.
+  const places = formatAmount(balance, asset.decimals).split(".")[1]?.length ?? 0;
+  const amount = isCedi
+    ? formatCedis(shown)
+    : shown.toLocaleString("en-US", { minimumFractionDigits: places, maximumFractionDigits: places });
+  const tone = change24h < 0 ? "error" : change24h > 0 ? "success" : "secondary";
+
+  return (
+    <View className="items-center">
+      <AppText variant="small" tone="secondary">
+        Your balance
+      </AppText>
+      <View className="mt-1 flex-row items-end">
+        <AppText variant="amount" numeric style={amount.length > 11 ? { fontSize: 44, lineHeight: 52 } : undefined}>
+          {amount}
+        </AppText>
+        {!isCedi ? (
+          <AppText variant="amount-sm" tone="secondary" className="mb-2.5 ml-2">
+            {asset.unit}
+          </AppText>
+        ) : null}
+      </View>
+      {!isCedi ? (
+        <View className="mt-1 flex-row items-center gap-2">
+          <AppText tone="secondary" numeric>
+            ≈ {formatCedis(shown * priceInCedis)}
+          </AppText>
+          <View className="h-1 w-1 rounded-full bg-text-faint" />
+          <AppText tone={tone} numeric>
+            {formatChange(change24h)} today
+          </AppText>
+        </View>
+      ) : (
+        <AppText tone="secondary" className="mt-1">
+          Cedi wallet · always GH₵ 1 = GH₵ 1
+        </AppText>
+      )}
+    </View>
+  );
+}

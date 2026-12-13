@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { View } from "react-native";
 
+import { PopDigits, Shake } from "@/components/motion";
 import { AppText } from "@/components/ui";
 import { ASSETS } from "@/data/mock";
 import { useTheme } from "@/theme";
@@ -20,12 +21,15 @@ type AmountDisplayProps = {
   error?: string | null;
 };
 
-/** The big amount being typed, with its cedi equivalent and the available balance. */
+/** The big amount being typed (each digit pops in; shakes on an error), with its cedi equivalent and the available balance. */
 export function AmountDisplay({ typed, asset, available, equivalent, error }: AmountDisplayProps) {
   const { colors } = useTheme();
   const isCedi = asset === "GHS";
   const unit = ASSETS[asset].unit;
   const isEmpty = typed === "";
+  const shown = formatTypedAmount(typed);
+  // Shrink long amounts so they always fit on one line (each digit is its own piece, so no auto-fit).
+  const fontSize = shown.length > 7 ? Math.max(40, Math.floor((72 * 7) / shown.length)) : 72;
 
   return (
     <View className="items-center">
@@ -35,16 +39,16 @@ export function AmountDisplay({ typed, asset, available, equivalent, error }: Am
             GH₵
           </AppText>
         ) : null}
-        <AppText
-          variant="amount"
-          tone={error ? "error" : isEmpty ? "faint" : "primary"}
-          numeric
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          style={{ fontSize: 72, lineHeight: 80 }}
-        >
-          {formatTypedAmount(typed)}
-        </AppText>
+        <Shake trigger={error}>
+          <PopDigits
+            text={shown}
+            variant="amount"
+            tone={error ? "error" : isEmpty ? "faint" : "primary"}
+            numeric
+            rise={fontSize * 0.45}
+            style={{ fontSize, lineHeight: fontSize * 1.1 }}
+          />
+        </Shake>
         {!isCedi ? (
           <AppText variant="amount-sm" tone="secondary" className="mb-3 ml-2">
             {unit}

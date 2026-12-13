@@ -3,6 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
 
+import { useCountUp } from "@/components/motion";
 import { AppText, TicketDivider } from "@/components/ui";
 import { useSettings } from "@/store/SettingsProvider";
 import { balanceGradient as g } from "@/theme";
@@ -28,6 +29,9 @@ const FILL = { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 } as c
 export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, monthOut, monthName }: BalanceCardProps) {
   const { hideBalances } = useSettings();
   const [isHidden, setIsHidden] = useState(hideBalances);
+  // Totals count up when Home opens and whenever they change.
+  const usdtShown = useCountUp(totalInUsdt);
+  const cedisShown = useCountUp(totalInCedis);
   // Follow the "Hide balances" setting when it changes.
   useEffect(() => setIsHidden(hideBalances), [hideBalances]);
   const text = { color: g.text };
@@ -77,7 +81,7 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
 
       <View className="mt-1 flex-row items-end">
         <AppText variant="amount" numeric style={text}>
-          {isHidden ? HIDDEN : formatAmount(totalInUsdt)}
+          {isHidden ? HIDDEN : formatAmount(usdtShown)}
         </AppText>
         <AppText variant="amount-sm" className="mb-2.5 ml-2" style={muted}>
           USDT
@@ -86,7 +90,7 @@ export function BalanceCard({ totalInUsdt, totalInCedis, usdtRate, monthIn, mont
 
       <View className="flex-row items-center justify-between">
         <AppText numeric style={muted}>
-          ≈ {isHidden ? `GH₵ ${HIDDEN}` : formatCedis(totalInCedis)}
+          ≈ {isHidden ? `GH₵ ${HIDDEN}` : formatCedis(cedisShown)}
         </AppText>
         <AppText variant="caption" numeric style={muted}>
           1 USDT = {formatCedis(usdtRate)}

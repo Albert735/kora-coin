@@ -1,6 +1,7 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, View } from "react-native";
 
+import { PopDigits, Shake } from "@/components/motion";
 import { AppText, Card } from "@/components/ui";
 import { AssetIcon } from "@/components/wallet";
 import { ASSETS } from "@/data/mock";
@@ -50,16 +51,18 @@ export function ConvertCard({ label, asset, amountText, isPlaceholder, balance, 
       </View>
 
       <View className="mt-3 flex-row items-center justify-between gap-3">
-        <AppText
-          variant="amount-md"
-          numeric
-          numberOfLines={1}
-          adjustsFontSizeToFit
-          tone={hasError ? "error" : isPlaceholder ? "faint" : "primary"}
-          className="flex-1"
-        >
-          {amountText}
-        </AppText>
+        <View className="flex-1 overflow-hidden">
+          <Shake trigger={hasError} className="self-start">
+            <PopDigits
+              text={amountText}
+              variant="amount-md"
+              numeric
+              rise={16}
+              tone={hasError ? "error" : isPlaceholder ? "faint" : "primary"}
+              style={amountText.length > 10 ? { fontSize: 30, lineHeight: 36 } : undefined}
+            />
+          </Shake>
+        </View>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={`Change ${label.toLowerCase()} asset, now ${unit}`}

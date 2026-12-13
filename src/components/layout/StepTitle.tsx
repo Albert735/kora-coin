@@ -1,7 +1,10 @@
 import { View } from "react-native";
 
-import { AppText } from "../ui/AppText";
 import { cn } from "@/utils/cn";
+
+import { Appear } from "../motion/Appear";
+import { RevealText } from "../motion/RevealText";
+import { AppText } from "../ui/AppText";
 
 type StepTitleProps = {
   title: string;
@@ -9,17 +12,19 @@ type StepTitleProps = {
   className?: string;
 };
 
-/** Large light question-style title with a short explanation under it. */
+/** Large light question-style title (words slide up into view) with a short explanation under it. */
 export function StepTitle({ title, subtitle, className }: StepTitleProps) {
   return (
     <View className={cn("mt-8", className)}>
-      <AppText weight="light" style={{ fontSize: 32, lineHeight: 38, letterSpacing: -0.8 }}>
+      <RevealText key={title} weight="light" lineHeight={38} style={{ fontSize: 32, lineHeight: 38, letterSpacing: -0.8 }}>
         {title}
-      </AppText>
+      </RevealText>
       {subtitle ? (
-        <AppText tone="secondary" className="mt-2" style={{ fontSize: 15, lineHeight: 21 }}>
-          {subtitle}
-        </AppText>
+        <Appear key={subtitle} delay={250} distance={8}>
+          <AppText tone="secondary" className="mt-2" style={{ fontSize: 15, lineHeight: 21 }}>
+            {subtitle}
+          </AppText>
+        </Appear>
       ) : null}
     </View>
   );

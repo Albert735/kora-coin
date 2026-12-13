@@ -4,6 +4,7 @@ import { Pressable, View } from "react-native";
 import { useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
+import { haptic } from "../motion/haptics";
 import { AppText } from "./AppText";
 
 type NumberPadProps = {
@@ -29,7 +30,10 @@ export function NumberPad({ onKeyPress, allowDecimal = false, className }: Numbe
       key={value}
       accessibilityRole="button"
       accessibilityLabel={value === "back" ? "Delete" : value}
-      onPress={() => onKeyPress(value)}
+      onPress={() => {
+        haptic.tap();
+        onKeyPress(value);
+      }}
       className="h-16 flex-1 items-center justify-center rounded-full active:bg-card-raised"
     >
       {value === "back" ? (
