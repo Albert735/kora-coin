@@ -51,7 +51,7 @@ Colors:
 - Selected chips and tabs are porcelain on black (inverted), not orange
 - Text: porcelain #F2F2F4, secondary #8A8A8C, faint #5A5A5C (dark mode)
 - Status: success #30C77B, warning #F5A524, error #FF453A
-- Asset colors (icons only): GH₵ gold, USDT #26A17B, BTC #F7931A
+- Asset logos: real Bitcoin and Tether logos (CC0, cryptocurrency-icons) and the Ghana flag for GH₵ (flag-icons, MIT), round. Credits in `CREDITS.md`. Brand colors still used for charts: USDT #26A17B, BTC #F7931A
 
 Type: Inter only. Large titles and amounts in Light (300) with tight tracking; text in Regular; Medium only for names and labels. Hierarchy comes from size and color, not bold.
 
