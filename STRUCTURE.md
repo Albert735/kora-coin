@@ -33,7 +33,7 @@ kora-coin/
 │   │   ├── ui/             Basic building blocks: AppText, AppButton, Card, Chip, TextField, TicketDivider, IconButton...
 │   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader, StepTitle
 │   │   ├── feedback/       Messages and states: OfflineBanner (on every screen), NoticeBox, EmptyState, ErrorState, ComingSoon...
-│   │   ├── navigation/     BottomTabBar
+│   │   ├── navigation/     BottomTabBar, TabBarBackdrop (blur + fade behind it)
 │   │   ├── motion/         Animations: Appear, PopIn, PopDigits (number pop-ins), RevealText, Shake/useShake,
 │   │   │                   useCountUp, haptic. All respect the phone's Reduce Motion setting
 │   │   ├── charts/         Sparkline (small trend line), LineChart (big chart you can scrub)

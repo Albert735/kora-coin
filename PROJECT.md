@@ -66,7 +66,7 @@ Patterns:
 
 Design fixes applied in code: the UX Pilot export says "Sika", "USDC", "SK-" references and "AirtelTigo". The app uses "Kora Coin", "USDT", "KC-" references and "AT Money".
 
-Performance: many users have low-end Android phones and weak connections. Flat colors, no blur. Include loading, offline and error states.
+Performance: many users have low-end Android phones and weak connections. Flat colors. The one blur is the zone behind the tab bar (content blurs and fades before going under it): real blur on iOS and web, a colour fade only on Android. Include loading, offline and error states.
 
 ## 5b. Sending safely (built into the Send flow)
 Two destinations on the Send screen:
