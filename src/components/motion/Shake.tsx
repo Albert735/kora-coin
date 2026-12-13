@@ -1,5 +1,12 @@
+import { View } from "react-native";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
-import { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from "react-native-reanimated";
+import {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withTiming,
+} from "react-native-reanimated";
 
 import { haptic } from "./haptics";
 import { Animated } from "./interop";
@@ -16,7 +23,9 @@ export function useShake() {
     x.value = withSequence(t(-12, 45), t(11), t(-8), t(6), t(-3), t(0, 45));
   }, [reduceMotion, x]);
 
-  const shakeStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  const shakeStyle = useAnimatedStyle(() => ({
+    transform: [{ translateX: x.value }],
+  }));
   return { shake, shakeStyle };
 }
 
@@ -38,8 +47,8 @@ export function Shake({ trigger, children, className }: ShakeProps) {
   }, [trigger, shake]);
 
   return (
-    <Animated.View className={className} style={shakeStyle}>
-      {children}
-    </Animated.View>
+    <View className={className}>
+      <Animated.View style={shakeStyle}>{children}</Animated.View>
+    </View>
   );
 }

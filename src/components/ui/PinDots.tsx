@@ -28,13 +28,14 @@ function Dot({ isFilled, hasError }: { isFilled: boolean; hasError?: boolean }) 
   const style = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
   return (
-    <Animated.View
-      style={style}
-      className={cn(
-        "h-4 w-4 rounded-full border",
-        hasError ? "border-error bg-error" : isFilled ? "border-signal bg-signal" : "border-border-strong bg-transparent",
-      )}
-    />
+    <Animated.View style={style}>
+      <View
+        className={cn(
+          "h-4 w-4 rounded-full border",
+          hasError ? "border-error bg-error" : isFilled ? "border-signal bg-signal" : "border-border-strong bg-transparent",
+        )}
+      />
+    </Animated.View>
   );
 }
 

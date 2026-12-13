@@ -1,6 +1,13 @@
 import { useEffect } from "react";
 import { View, type StyleProp, type TextStyle } from "react-native";
-import { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
+import {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from "react-native-reanimated";
 
 import { cn } from "@/utils/cn";
 
@@ -38,7 +45,10 @@ function Piece({
 
   useEffect(() => {
     if (reduceMotion) return;
-    progress.value = withDelay(delay, withTiming(1, { duration: 620, easing: Easing.out(Easing.exp) }));
+    progress.value = withDelay(
+      delay,
+      withTiming(1, { duration: 620, easing: Easing.out(Easing.exp) }),
+    );
   }, [delay, progress, reduceMotion]);
 
   const style = useAnimatedStyle(() => ({
@@ -57,10 +67,23 @@ function Piece({
 }
 
 /** Text that slides up into view piece by piece, like a title being unveiled. Plays once. */
-export function RevealText({ children, by, delay = 0, stagger, lineHeight, className, style, ...textProps }: RevealTextProps) {
+export function RevealText({
+  children,
+  by,
+  delay = 0,
+  stagger,
+  lineHeight,
+  className,
+  style,
+  ...textProps
+}: RevealTextProps) {
   const words = children.split(" ");
-  const mode = by ?? (words.length === 1 && children.length <= 14 ? "letter" : "word");
-  const pieces = mode === "letter" ? [...children] : words.map((w, i) => (i < words.length - 1 ? `${w} ` : w));
+  const mode =
+    by ?? (words.length === 1 && children.length <= 14 ? "letter" : "word");
+  const pieces =
+    mode === "letter"
+      ? [...children]
+      : words.map((w, i) => (i < words.length - 1 ? `${w} ` : w));
   const step = stagger ?? (mode === "letter" ? 32 : 60);
 
   return (
@@ -71,7 +94,13 @@ export function RevealText({ children, by, delay = 0, stagger, lineHeight, class
       className={cn("flex-row flex-wrap", className)}
     >
       {pieces.map((piece, i) => (
-        <Piece key={`${i}-${piece}`} text={piece} delay={delay + i * step} lineHeight={lineHeight} textProps={{ ...textProps, style }} />
+        <Piece
+          key={`${i}-${piece}`}
+          text={piece}
+          delay={delay + i * step}
+          lineHeight={lineHeight}
+          textProps={{ ...textProps, style }}
+        />
       ))}
     </View>
   );

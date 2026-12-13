@@ -1,13 +1,27 @@
 import { useEffect } from "react";
 import { View, type StyleProp, type TextStyle } from "react-native";
-import { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
+import {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 
 import { AppText } from "../ui/AppText";
 import { Animated } from "./interop";
 
 type AppTextProps = React.ComponentProps<typeof AppText>;
 
-function Digit({ char, rise, textProps }: { char: string; rise: number; textProps: Omit<AppTextProps, "children"> }) {
+function Digit({
+  char,
+  rise,
+  textProps,
+}: {
+  char: string;
+  rise: number;
+  textProps: Omit<AppTextProps, "children">;
+}) {
   const reduceMotion = useReducedMotion();
   const progress = useSharedValue(reduceMotion ? 1 : 0);
 
@@ -23,7 +37,10 @@ function Digit({ char, rise, textProps }: { char: string; rise: number; textProp
 
   const style = useAnimatedStyle(() => ({
     opacity: opacity.value,
-    transform: [{ translateY: (1 - progress.value) * rise }, { scale: 0.55 + 0.45 * progress.value }],
+    transform: [
+      { translateY: (1 - progress.value) * rise },
+      { scale: 0.55 + 0.45 * progress.value },
+    ],
   }));
 
   return (
@@ -47,9 +64,19 @@ type PopDigitsProps = Omit<AppTextProps, "children"> & {
  */
 export function PopDigits({ text, rise = 18, ...textProps }: PopDigitsProps) {
   return (
-    <View accessible accessibilityRole="text" accessibilityLabel={text} className="flex-row items-end">
+    <View
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={text}
+      className="flex-row items-end"
+    >
       {[...text].map((char, i) => (
-        <Digit key={`${i}-${char}`} char={char} rise={rise} textProps={textProps} />
+        <Digit
+          key={`${i}-${char}`}
+          char={char}
+          rise={rise}
+          textProps={textProps}
+        />
       ))}
     </View>
   );

@@ -1,5 +1,13 @@
+import { View } from "react-native";
 import { useEffect, type ReactNode } from "react";
-import { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from "react-native-reanimated";
+import {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withTiming,
+} from "react-native-reanimated";
 
 import { Animated } from "./interop";
 
@@ -13,13 +21,21 @@ type AppearProps = {
 };
 
 /** Fades and rises into place once, when first shown. For cards and list rows. */
-export function Appear({ children, delay = 0, distance = 14, className }: AppearProps) {
+export function Appear({
+  children,
+  delay = 0,
+  distance = 14,
+  className,
+}: AppearProps) {
   const reduceMotion = useReducedMotion();
   const progress = useSharedValue(reduceMotion ? 1 : 0);
 
   useEffect(() => {
     if (reduceMotion) return;
-    progress.value = withDelay(delay, withTiming(1, { duration: 480, easing: Easing.out(Easing.cubic) }));
+    progress.value = withDelay(
+      delay,
+      withTiming(1, { duration: 480, easing: Easing.out(Easing.cubic) }),
+    );
   }, [delay, progress, reduceMotion]);
 
   const style = useAnimatedStyle(() => ({
@@ -27,8 +43,8 @@ export function Appear({ children, delay = 0, distance = 14, className }: Appear
     transform: [{ translateY: (1 - progress.value) * distance }],
   }));
   return (
-    <Animated.View className={className} style={style}>
-      {children}
-    </Animated.View>
+    <View className={className}>
+      <Animated.View style={style}>{children}</Animated.View>
+    </View>
   );
 }

@@ -1,7 +1,9 @@
-import { cssInterop } from "nativewind";
 import Animated from "react-native-reanimated";
 
-// Lets Reanimated's Animated.View take Tailwind classes like any other View.
-cssInterop(Animated.View, { className: "style" });
-
+/**
+ * Reanimated's Animated.View, shared by the motion components.
+ * Rule: never put Tailwind `className` on an Animated.View. On iOS and Android the animated
+ * `style` replaces the class styles, so margins and colors silently disappear.
+ * Wrap it instead: <View className="mt-3"><Animated.View style={animatedStyle}>…</Animated.View></View>
+ */
 export { Animated };

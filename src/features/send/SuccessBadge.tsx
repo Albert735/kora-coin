@@ -16,12 +16,20 @@ import { useTheme } from "@/theme";
 
 /** A ring that grows out of the badge and fades, twice. */
 function Ripple({ size, delay }: { size: number; delay: number }) {
+  const { colors } = useTheme();
   const reduceMotion = useReducedMotion();
   const progress = useSharedValue(0);
 
   useEffect(() => {
     if (reduceMotion) return;
-    progress.value = withDelay(delay, withRepeat(withTiming(1, { duration: 1400, easing: Easing.out(Easing.quad) }), 2, false));
+    progress.value = withDelay(
+      delay,
+      withRepeat(
+        withTiming(1, { duration: 1400, easing: Easing.out(Easing.quad) }),
+        2,
+        false,
+      ),
+    );
   }, [delay, progress, reduceMotion]);
 
   const style = useAnimatedStyle(() => ({
@@ -32,8 +40,17 @@ function Ripple({ size, delay }: { size: number; delay: number }) {
   return (
     <Animated.View
       pointerEvents="none"
-      style={[{ position: "absolute", width: size, height: size, borderRadius: size / 2 }, style]}
-      className="border border-signal"
+      style={[
+        {
+          position: "absolute",
+          width: size,
+          height: size,
+          borderRadius: size / 2,
+          borderWidth: 1,
+          borderColor: colors.signal,
+        },
+        style,
+      ]}
     />
   );
 }
@@ -47,7 +64,10 @@ export function SuccessBadge({ size = 104 }: { size?: number }) {
   }, []);
 
   return (
-    <View style={{ width: size, height: size }} className="items-center justify-center self-center">
+    <View
+      style={{ width: size, height: size }}
+      className="items-center justify-center self-center"
+    >
       <Ripple size={size} delay={300} />
       <PopIn from={0.2}>
         <View
@@ -55,7 +75,11 @@ export function SuccessBadge({ size = 104 }: { size?: number }) {
           className="items-center justify-center border border-signal bg-signal-soft"
         >
           <PopIn delay={180} from={0}>
-            <Ionicons name="checkmark" size={size * 0.42} color={colors.accent} />
+            <Ionicons
+              name="checkmark"
+              size={size * 0.42}
+              color={colors.accent}
+            />
           </PopIn>
         </View>
       </PopIn>

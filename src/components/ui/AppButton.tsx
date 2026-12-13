@@ -76,41 +76,45 @@ export function AppButton({
         : colors.text;
 
   return (
-    <Animated.View className={className} style={pressStyle}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityState={{ disabled: !!isDisabled }}
-        disabled={isDisabled}
-        onPressIn={(e) => {
-          squish(0.96);
-          onPressIn?.(e);
-        }}
-        onPressOut={(e) => {
-          squish(1);
-          onPressOut?.(e);
-        }}
-        className={cn(
-          "h-control items-center justify-center rounded-full px-6",
-          containerStyles[variant],
-          isDisabled && "opacity-35",
-        )}
-        {...props}
-      >
-        {loading ? (
-          <ActivityIndicator color={iconColor} />
-        ) : (
-          <View className="flex-row items-center gap-2">
-            {icon ? <Ionicons name={icon} size={17} color={iconColor} /> : null}
-            <AppText
-              weight="medium"
-              tone={labelTone}
-              style={{ fontSize: 16, lineHeight: 20, letterSpacing: -0.3 }}
-            >
-              {title}
-            </AppText>
-          </View>
-        )}
-      </Pressable>
-    </Animated.View>
+    <View className={className}>
+      <Animated.View style={pressStyle}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ disabled: !!isDisabled }}
+          disabled={isDisabled}
+          onPressIn={(e) => {
+            squish(0.96);
+            onPressIn?.(e);
+          }}
+          onPressOut={(e) => {
+            squish(1);
+            onPressOut?.(e);
+          }}
+          className={cn(
+            "h-control items-center justify-center rounded-full px-6",
+            containerStyles[variant],
+            isDisabled && "opacity-35",
+          )}
+          {...props}
+        >
+          {loading ? (
+            <ActivityIndicator color={iconColor} />
+          ) : (
+            <View className="flex-row items-center gap-2">
+              {icon ? (
+                <Ionicons name={icon} size={17} color={iconColor} />
+              ) : null}
+              <AppText
+                weight="medium"
+                tone={labelTone}
+                style={{ fontSize: 16, lineHeight: 20, letterSpacing: -0.3 }}
+              >
+                {title}
+              </AppText>
+            </View>
+          )}
+        </Pressable>
+      </Animated.View>
+    </View>
   );
 }
