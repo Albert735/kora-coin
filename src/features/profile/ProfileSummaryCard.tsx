@@ -1,7 +1,8 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, View } from "react-native";
 
-import { AppText, Avatar } from "@/components/ui";
+import { AppText } from "@/components/ui";
+import { MyAvatar } from "@/components/wallet";
 import { useTheme } from "@/theme";
 
 type ProfileSummaryCardProps = {
@@ -21,7 +22,7 @@ export function ProfileSummaryCard({ name, username, isVerified, onPress }: Prof
       onPress={onPress}
       className="mt-5 flex-row items-center gap-4 rounded-card border border-border bg-card p-4 active:opacity-80"
     >
-      <Avatar name={name} size={58} />
+      <MyAvatar size={58} />
       <View className="min-w-0 flex-1">
         <View className="flex-row items-center gap-1.5">
           <AppText weight="medium" numberOfLines={1} style={{ fontSize: 18, lineHeight: 24 }}>

@@ -1,11 +1,13 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Clipboard from "expo-clipboard";
 import { useEffect, useState } from "react";
+import { Pressable, View } from "react-native";
 
 import { NoticeBox } from "@/components/feedback";
 import { ScreenContainer, TopBar } from "@/components/layout";
 import { AppButton, AppText, BottomSheet, TextField } from "@/components/ui";
-import { SettingsGroup, SettingsRow } from "@/features/profile";
+import { MyAvatar } from "@/components/wallet";
+import { AvatarPickerSheet, SettingsGroup, SettingsRow } from "@/features/profile";
 import { useWallet } from "@/hooks/useWallet";
 import { useSession } from "@/store/SessionProvider";
 import { useNotificationsStore } from "@/store/NotificationsProvider";
@@ -30,6 +32,7 @@ export default function PersonalInformationScreen() {
   const [isEditingEmail, setIsEditingEmail] = useState(false);
   const [draft, setDraft] = useState(email);
   const [copied, setCopied] = useState(false);
+  const [isPickingAvatar, setIsPickingAvatar] = useState(false);
 
   useEffect(() => {
     if (isEditingEmail) setDraft(email);
@@ -48,6 +51,23 @@ export default function PersonalInformationScreen() {
   return (
     <ScreenContainer>
       <TopBar title="Personal information" />
+
+      <View className="mt-6 items-center">
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Change picture"
+          onPress={() => setIsPickingAvatar(true)}
+          className="active:opacity-80"
+        >
+          <MyAvatar size={96} />
+          <View className="absolute bottom-0 right-0 h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-signal">
+            <Ionicons name="camera" size={15} color={colors["on-signal"]} />
+          </View>
+        </Pressable>
+        <AppText tone="accent" weight="medium" className="mt-3" onPress={() => setIsPickingAvatar(true)}>
+          Change picture
+        </AppText>
+      </View>
 
       <SettingsGroup title="From your verification">
         <SettingsRow title="Full name" subtitle={`${user.firstName} ${user.lastName}`} right={lock} />
@@ -141,6 +161,7 @@ export default function PersonalInformationScreen() {
           />
         ) : null}
       </BottomSheet>
+      <AvatarPickerSheet visible={isPickingAvatar} onClose={() => setIsPickingAvatar(false)} />
     </ScreenContainer>
   );
 }

@@ -1,7 +1,8 @@
 import { Pressable, View } from "react-native";
 
 import { RevealText } from "@/components/motion";
-import { AppText, Avatar, IconButton } from "@/components/ui";
+import { AppText, IconButton } from "@/components/ui";
+import { MyAvatar } from "@/components/wallet";
 
 type HomeHeaderProps = {
   fullName: string;
@@ -24,7 +25,7 @@ export function HomeHeader({ fullName, hasUnreadNotifications, onAvatarPress, on
   return (
     <View className="flex-row items-center">
       <Pressable accessibilityRole="button" accessibilityLabel="Profile" onPress={onAvatarPress} hitSlop={6}>
-        <Avatar name={fullName} size={52} />
+        <MyAvatar size={52} />
       </Pressable>
 
       <View className="ml-3 flex-1">

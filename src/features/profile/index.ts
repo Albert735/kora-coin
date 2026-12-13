@@ -1,4 +1,5 @@
 export { AppearanceCard } from "./AppearanceCard";
+export { AvatarPickerSheet } from "./AvatarPickerSheet";
 export { FaqItem } from "./FaqItem";
 export { FAQS } from "./faqs";
 export { LimitMeter } from "./LimitMeter";

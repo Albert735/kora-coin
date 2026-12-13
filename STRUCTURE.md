@@ -60,7 +60,7 @@ kora-coin/
 │   │
 │   ├── theme/              Colors (light + dark), fonts, spacing, ThemeProvider / useTheme
 │   ├── data/mock/          Fake data: balances, contacts, transactions (test funds only)
-│   ├── services/           Talking to the outside world: secureStorage (PIN), biometrics (Face ID / fingerprint), later the rates API
+│   ├── services/           Talking to the outside world: secureStorage (PIN), biometrics (Face ID / fingerprint), avatar (generated faces, photo picking), later the rates API
 │   ├── store/              App-wide state: SessionProvider (onboarding, name, phone, PIN),
 │   │                       WalletProvider (balances, transactions, send, convert),
 │   │                       AlertsProvider (price alerts), SettingsProvider (security, notifications, display),

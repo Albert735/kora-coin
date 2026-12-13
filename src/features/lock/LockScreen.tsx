@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { AppButton, AppText, Avatar, NumberPad, PinDots } from "@/components/ui";
+import { AppButton, AppText, NumberPad, PinDots } from "@/components/ui";
+import { MyAvatar } from "@/components/wallet";
 import { askForBiometrics } from "@/services/biometrics";
 import { useSession } from "@/store/SessionProvider";
 import { PIN_LENGTH } from "@/utils/pin";
@@ -77,7 +78,7 @@ export function LockScreen({ name, biometricLabel, onUnlock }: LockScreenProps) 
   return (
     <SafeAreaView className="absolute inset-0 bg-background px-screen" edges={["top", "bottom"]}>
       <View className="flex-1 items-center justify-center">
-        <Avatar name={name} size={64} />
+        <MyAvatar size={64} />
         <AppText variant="heading" className="mt-4">
           Welcome back, {name.split(" ")[0]}
         </AppText>

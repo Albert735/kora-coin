@@ -51,6 +51,12 @@
         {
           "faceIDPermission": "Kora Coin uses Face ID to unlock the app."
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Kora Coin uses your photos so you can choose a profile picture."
+        }
       ]
     ],
     "experiments": {
