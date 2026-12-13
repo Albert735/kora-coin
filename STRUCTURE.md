@@ -34,7 +34,7 @@ kora-coin/
 │   │   ├── layout/         Page structure: ScreenContainer, ScreenHeader, TopBar, SectionHeader, StepTitle,
 │   │                       EdgeBlur (blur + fade where scrolling content leaves the screen, top and bottom)
 │   │   ├── feedback/       Messages and states: OfflineBanner (on every screen), NoticeBox, EmptyState, ErrorState, ComingSoon...
-│   │   ├── navigation/     BottomTabBar
+│   │   ├── navigation/     BottomTabBar, TabButton (animated pill)
 │   │   ├── motion/         Animations: Appear, PopIn, PopDigits (number pop-ins), RevealText, Shake/useShake,
 │   │   │                   useCountUp, haptic. All respect the phone's Reduce Motion setting
 │   │   ├── charts/         Sparkline (small trend line), LineChart (big chart you can scrub)
