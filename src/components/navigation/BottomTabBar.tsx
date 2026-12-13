@@ -5,9 +5,9 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTheme } from "@/theme";
 
+import { BottomBlur } from "../layout/BottomBlur";
 import { AppText } from "../ui/AppText";
 import type { IconName } from "../ui/IconButton";
-import { TabBarBackdrop } from "./TabBarBackdrop";
 
 /** Icon and label for each tab, keyed by the route file name in src/app/(tabs). */
 const TABS: Record<string, { label: string; icon: IconName }> = {
@@ -21,7 +21,7 @@ const TABS: Record<string, { label: string; icon: IconName }> = {
 /**
  * Floating dark pill. Each tab is an icon in a circle; the active tab grows
  * into a pill with a soft orange wash, orange outline and its label.
- * Content scrolling under it is blurred and faded first (TabBarBackdrop).
+ * Content scrolling under it is blurred and faded first (BottomBlur).
  */
 export function BottomTabBar({
   state,
@@ -43,7 +43,7 @@ export function BottomTabBar({
 
   return (
     <>
-      <TabBarBackdrop height={backdropHeight} />
+      <BottomBlur height={backdropHeight} />
       <View
         pointerEvents="box-none"
         className="absolute inset-x-0 bottom-0 items-center px-screen"

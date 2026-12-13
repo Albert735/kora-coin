@@ -2,7 +2,13 @@ import RNMaskedView from "@react-native-masked-view/masked-view";
 import { BlurView } from "expo-blur";
 import { LinearGradient } from "expo-linear-gradient";
 import type { ComponentType, ReactElement, ReactNode } from "react";
-import { Platform, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
+import {
+  Platform,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native";
 
 import { useTheme } from "@/theme";
 
@@ -28,14 +34,14 @@ const WEB_BANDS = [
 ] as const;
 
 /**
- * The frosted zone behind the floating tab bar. Anything scrolling down towards the bar
- * gets blurred and fades into the background before it reaches it, so you never see
- * sharp content under the bar.
+ * Frosted strip at the bottom of a scroll area: behind the floating tab bar, above a pinned
+ * footer button, and at the bottom edge of other screens. Content scrolling down blurs and
+ * fades into the background before it's cut off or goes under something.
  * - iOS: real blur, faded in from the top with a gradient mask.
  * - Web: stacked blur bands.
  * - Android: a background fade only (real blur is slow on low-end Android phones).
  */
-export function TabBarBackdrop({ height }: { height: number }) {
+export function BottomBlur({ height }: { height: number }) {
   const { colors, scheme } = useTheme();
   const tint = scheme === "dark" ? "dark" : "light";
   const bg = colors.background;
