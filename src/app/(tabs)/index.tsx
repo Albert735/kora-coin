@@ -28,6 +28,8 @@ export default function HomeScreen() {
 
       <Appear delay={60} className="mt-5">
         <BalanceCard
+          balances={wallet.balances}
+          changeToday={wallet.changeToday}
           totalInUsdt={wallet.totalInUsdt}
           totalInCedis={wallet.totalInCedis}
           usdtRate={wallet.usdtRate}

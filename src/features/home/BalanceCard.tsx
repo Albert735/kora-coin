@@ -7,9 +7,11 @@ import { Appear, useChangeFlash, useCountUp } from "@/components/motion";
 import { AppText, TicketDivider } from "@/components/ui";
 import { useSettings } from "@/store/SettingsProvider";
 import { balanceGradient as g } from "@/theme";
+import type { Balances } from "@/types/wallet";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
 
 import { CurrencySwitch } from "./CurrencySwitch";
+import { HoldingsRow } from "./HoldingsRow";
 
 type BalanceCardProps = {
   totalInUsdt: number;
@@ -19,6 +21,10 @@ type BalanceCardProps = {
   monthIn: number;
   monthOut: number;
   monthName: string;
+  /** Each asset's balance, shown under the total. */
+  balances: Balances;
+  /** How much each balance went up or down today. */
+  changeToday: Balances;
 };
 
 const HIDDEN = "••••";
@@ -32,8 +38,8 @@ const FILL = {
 
 /**
  * Ticket-style card on a layered gradient (same in light and dark mode, see BALANCE_CARD_STYLE):
- * total balance up top (in USDT or cedis, picked with the switch and saved), money in and out
- * this month below the notched line.
+ * total value of everything up top (in USDT or cedis, picked with the switch and saved), what it's
+ * made of (cedis, USDT, BTC) under it, and money in and out this month below the notched line.
  */
 export function BalanceCard({
   totalInUsdt,
@@ -42,6 +48,8 @@ export function BalanceCard({
   monthIn,
   monthOut,
   monthName,
+  balances,
+  changeToday,
 }: BalanceCardProps) {
   const { hideBalances, balanceCurrency, updateSettings } = useSettings();
   const inCedis = balanceCurrency === "GHS";
@@ -58,7 +66,8 @@ export function BalanceCard({
   // Briefly green or red when the total moves (money in, money out, a conversion fee).
   const flash = useChangeFlash(totalInUsdt);
   // Fixed colours: the card looks the same in light and dark mode.
-  const flashColor = flash === "up" ? "#30C77B" : flash === "down" ? "#FF6B5E" : undefined;
+  const flashColor =
+    flash === "up" ? "#30C77B" : flash === "down" ? "#FF6B5E" : undefined;
   // Follow the "Hide balances" setting when it changes.
   useEffect(() => setIsHidden(hideBalances), [hideBalances]);
   const text = { color: g.text };
@@ -166,6 +175,12 @@ export function BalanceCard({
           1 USDT = {formatCedis(usdtRate)}
         </AppText>
       </View>
+
+      <HoldingsRow
+        balances={balances}
+        changeToday={changeToday}
+        isHidden={isHidden}
+      />
 
       <TicketDivider className="-mx-5 my-5" lineColor={g.line} />
 
