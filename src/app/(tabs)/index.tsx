@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { useState } from "react";
 
 import { ScreenContainer } from "@/components/layout";
 import { Appear } from "@/components/motion";
@@ -9,12 +10,16 @@ import {
   HomeHeader,
   RecentTransactions,
 } from "@/features/home";
+import { CediExplainerSheet, CediTipCard } from "@/features/cedi";
 import { useNotifications } from "@/hooks/useNotifications";
 import { useWallet } from "@/hooks/useWallet";
+import { useSettings } from "@/store/SettingsProvider";
 
 /** Home. Only arranges components; each piece lives in src/features/home. */
 export default function HomeScreen() {
   const wallet = useWallet();
+  const { cediTipSeen, updateSettings } = useSettings();
+  const [isCediSheetOpen, setIsCediSheetOpen] = useState(false);
   const { unreadCount } = useNotifications();
 
   return (
@@ -50,6 +55,15 @@ export default function HomeScreen() {
         />
       </Appear>
 
+      {cediTipSeen ? null : (
+        <Appear delay={240} className="mt-3">
+          <CediTipCard
+            onOpen={() => setIsCediSheetOpen(true)}
+            onDismiss={() => updateSettings({ cediTipSeen: true })}
+          />
+        </Appear>
+      )}
+
       <Appear delay={260} className="mt-3">
         <AssetList
           balances={wallet.balances}
@@ -74,6 +88,14 @@ export default function HomeScreen() {
           }
         />
       </Appear>
+      <CediExplainerSheet
+        visible={isCediSheetOpen}
+        onClose={() => {
+          setIsCediSheetOpen(false);
+          // Once read, the tip has done its job.
+          updateSettings({ cediTipSeen: true });
+        }}
+      />
     </ScreenContainer>
   );
 }

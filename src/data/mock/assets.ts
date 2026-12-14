@@ -16,7 +16,7 @@ export const ASSET_NAMES: Record<AssetCode, string> = { GHS: "Ghana Cedi", USDT:
 export const ASSET_ABOUT: Record<AssetCode, { summary: string; rows: { label: string; value: string }[]; caution?: string }> = {
   GHS: {
     summary:
-      "Cedis in your Kora Coin wallet. Same value as cash: GH₵ 1 is always GH₵ 1. Add them from Mobile Money and cash out to your own MoMo wallet.",
+      "Your cedi wallet is the stop between Mobile Money and your dollars. Money from MoMo lands here before you convert it, and cedis from selling USDT wait here until you send or cash them out. GH₵ 1 is always GH₵ 1.",
     rows: [
       { label: "Add money", value: "Free" },
       { label: "Cash out", value: "1% (min GH₵ 1)" },

@@ -6,6 +6,11 @@ export const FAQS = [
       "No. Kora Coin is a demo. Balances, rates and transfers use test funds only, and nothing is sent on a blockchain or to a real Mobile Money wallet.",
   },
   {
+    question: "Why do I have a cedi wallet if I have MoMo?",
+    answer:
+      "Keep your everyday cedis on MoMo. The cedi wallet is the stop between MoMo and your dollars: it lets you convert instantly without a MoMo approval each time, send cedis free to any Kora user on any network, and keep cedis from selling USDT until you cash out.",
+  },
+  {
     question: "How long does a transfer take?",
     answer:
       "Transfers to another Kora Coin user arrive instantly and are free. Mobile Money transfers usually arrive within a minute.",

@@ -66,7 +66,7 @@ function AssetRow({
         </AppText>
         {isCedi ? (
           <AppText variant="small" tone="secondary">
-            Cedi wallet
+            Ready to convert
           </AppText>
         ) : (
           <AppText variant="small" tone="secondary" numeric>

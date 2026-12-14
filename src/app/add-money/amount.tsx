@@ -3,8 +3,17 @@ import { useState } from "react";
 import { View } from "react-native";
 
 import { ScreenContainer, TopBar } from "@/components/layout";
-import { AppButton, NumberPad, SegmentedControl } from "@/components/ui";
-import { QuickAmounts, useWalletFromParams, WalletPill } from "@/features/money";
+import {
+  AppButton,
+  AppText,
+  NumberPad,
+  SegmentedControl,
+} from "@/components/ui";
+import {
+  QuickAmounts,
+  useWalletFromParams,
+  WalletPill,
+} from "@/features/money";
 import { AmountDisplay } from "@/features/send";
 import { useIsOnline } from "@/hooks/useIsOnline";
 import { useWallet } from "@/hooks/useWallet";
@@ -44,7 +53,10 @@ export default function AddMoneyAmountScreen() {
 
   const onContinue = () => {
     const tx = startDeposit({ wallet, cedis, receiveAs });
-    router.replace({ pathname: "/add-money/approve", params: { transactionId: tx.id } });
+    router.replace({
+      pathname: "/add-money/approve",
+      params: { transactionId: tx.id },
+    });
   };
 
   return (
@@ -52,7 +64,13 @@ export default function AddMoneyAmountScreen() {
       scrollable={false}
       footer={
         <AppButton
-          title={!isOnline ? "You're offline" : cedis > 0 ? `Add ${formatCedis(cedis)}` : "Add money"}
+          title={
+            !isOnline
+              ? "You're offline"
+              : cedis > 0
+                ? `Add ${formatCedis(cedis)}`
+                : "Add money"
+          }
           disabled={!isOnline || cedis <= 0 || !!error}
           onPress={onContinue}
         />
@@ -64,7 +82,12 @@ export default function AddMoneyAmountScreen() {
       </View>
 
       <View className="flex-1 justify-center">
-        <AmountDisplay typed={typed} asset="GHS" equivalent={summary} error={error} />
+        <AmountDisplay
+          typed={typed}
+          asset="GHS"
+          equivalent={summary}
+          error={error}
+        />
         <View className="mt-5 px-6">
           <SegmentedControl
             value={receiveAs}
@@ -74,13 +97,25 @@ export default function AddMoneyAmountScreen() {
               { value: "USDT", label: "Turn into USDT" },
             ]}
           />
+          <AppText
+            variant="caption"
+            tone="secondary"
+            className="mt-2 text-center"
+          >
+            {receiveAs === "GHS"
+              ? "Lands in your cedi wallet, free. Convert or send it when you're ready."
+              : "Becomes dollars straight away, for a 1% fee."}
+          </AppText>
         </View>
         <View className="mt-4">
           <QuickAmounts onSelect={setTyped} />
         </View>
       </View>
 
-      <NumberPad allowDecimal onKeyPress={(key) => setTyped((t) => applyAmountKey(t, key, 2))} />
+      <NumberPad
+        allowDecimal
+        onKeyPress={(key) => setTyped((t) => applyAmountKey(t, key, 2))}
+      />
     </ScreenContainer>
   );
 }

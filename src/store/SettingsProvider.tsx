@@ -14,6 +14,8 @@ export type Settings = {
   notifyMoney: boolean;
   notifyPriceAlerts: boolean;
   notifyNews: boolean;
+  /** The one-time Home tip about the cedi wallet has been closed. */
+  cediTipSeen: boolean;
   /** Optional, for receipts. Not verified in the demo. */
   email: string;
 };
@@ -22,6 +24,7 @@ const DEFAULTS: Settings = {
   lockOnOpen: true,
   biometricUnlock: false,
   hideBalances: false,
+  cediTipSeen: false,
   balanceCurrency: "USDT",
   notifyMoney: true,
   notifyPriceAlerts: true,

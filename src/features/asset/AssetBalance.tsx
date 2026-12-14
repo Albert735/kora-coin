@@ -80,7 +80,7 @@ export function AssetBalance({
           numeric
         >
           {line.tone === "secondary"
-            ? "Cedi wallet · always GH₵ 1 = GH₵ 1"
+            ? "Ready to convert, send or cash out"
             : line.text}
         </AppText>
       )}

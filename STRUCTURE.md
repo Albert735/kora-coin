@@ -53,6 +53,7 @@ kora-coin/
 │   │   ├── money/          WalletPill, QuickAmounts, MomoPrompt, OwnWalletNotice (own-name rule)
 │   │   ├── activity/       ActivityFilterChips, TransactionGroupCard, activityFilters (filter + group by day)
 │   │   ├── profile/        ProfileSummaryCard, SettingsGroup, SettingsRow, LimitMeter, FaqItem, limits, faqs
+│   │   ├── cedi/           CediFlow (MoMo ⇄ cedi wallet ⇄ USDT/BTC), CediExplainerSheet, CediTipCard
 │   │   ├── asset/          AssetBalance, AssetActions, AssetPriceCard, AboutAsset
 │   │   ├── notifications/  NotificationRow, groupNotifications (filters + Today/Yesterday)
 │   │   ├── lock/           AppLock (when to lock), LockScreen (PIN / Face ID unlock)
