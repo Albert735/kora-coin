@@ -4,6 +4,7 @@ import { ASSET_ORDER, MOCK_USER } from "@/data/mock";
 import { useSession } from "@/store/SessionProvider";
 import { useWalletStore } from "@/store/WalletProvider";
 import type { Transaction } from "@/types/wallet";
+import { balanceChangesToday } from "@/utils/balanceChanges";
 import { formatInternationalPhone } from "@/utils/phone";
 
 /**
@@ -31,6 +32,11 @@ export function useWallet() {
     const monthIn = thisMonth.filter((tx) => tx.type === "received" || tx.type === "deposit").reduce((s, tx) => s + inUsdt(tx), 0);
     const monthOut = thisMonth.filter((tx) => tx.type === "sent" || tx.type === "sent-momo" || tx.type === "cash-out").reduce((s, tx) => s + inUsdt(tx), 0);
 
+    // What went up or down today, per asset, and the total in USDT.
+    const changeToday = balanceChangesToday(transactions, now);
+    const totalChangeToday =
+      ASSET_ORDER.reduce((sum, code) => sum + changeToday[code] * priceInCedis[code], 0) / priceInCedis.USDT;
+
     return {
       // The name and number entered during onboarding, falling back to the demo user.
       user: {
@@ -54,6 +60,8 @@ export function useWallet() {
       usdtRate: priceInCedis.USDT,
       monthIn,
       monthOut,
+      changeToday,
+      totalChangeToday,
       monthName: now.toLocaleDateString("en-GB", { month: "long" }),
       send: store.send,
       startDeposit: store.startDeposit,

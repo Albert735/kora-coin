@@ -3,7 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useEffect, useState } from "react";
 import { Pressable, useWindowDimensions, View } from "react-native";
 
-import { Appear, useCountUp } from "@/components/motion";
+import { Appear, useChangeFlash, useCountUp } from "@/components/motion";
 import { AppText, TicketDivider } from "@/components/ui";
 import { useSettings } from "@/store/SettingsProvider";
 import { balanceGradient as g } from "@/theme";
@@ -55,6 +55,10 @@ export function BalanceCard({
   // Totals count up when Home opens and whenever they change.
   const usdtShown = useCountUp(totalInUsdt);
   const cedisShown = useCountUp(totalInCedis);
+  // Briefly green or red when the total moves (money in, money out, a conversion fee).
+  const flash = useChangeFlash(totalInUsdt);
+  // Fixed colours: the card looks the same in light and dark mode.
+  const flashColor = flash === "up" ? "#30C77B" : flash === "down" ? "#FF6B5E" : undefined;
   // Follow the "Hide balances" setting when it changes.
   useEffect(() => setIsHidden(hideBalances), [hideBalances]);
   const text = { color: g.text };
@@ -136,6 +140,7 @@ export function BalanceCard({
                 fontSize: amountSize,
                 lineHeight: Math.round(amountSize * 1.13),
               },
+              flashColor ? { color: flashColor } : null,
             ]}
           >
             {isHidden ? HIDDEN : formatAmount(inCedis ? cedisShown : usdtShown)}

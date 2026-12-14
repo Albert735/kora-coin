@@ -6,3 +6,4 @@ export { PopIn } from "./PopIn";
 export { RevealText } from "./RevealText";
 export { Shake, useShake } from "./Shake";
 export { useCountUp } from "./useCountUp";
+export { useChangeFlash } from "./useChangeFlash";

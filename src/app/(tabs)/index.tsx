@@ -51,6 +51,7 @@ export default function HomeScreen() {
       <Appear delay={260} className="mt-3">
         <AssetList
           balances={wallet.balances}
+          changeToday={wallet.changeToday}
           rates={wallet.rates}
           onConvertPress={() => router.push("/convert")}
           onAssetPress={(code) =>

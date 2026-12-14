@@ -17,7 +17,7 @@ import type { AssetCode } from "@/types/wallet";
 export default function AssetDetailsScreen() {
   const { code: codeParam } = useLocalSearchParams<{ code: string }>();
   const code = ASSET_ORDER.find((c) => c === codeParam?.toUpperCase()) as AssetCode | undefined;
-  const { balances, rates, transactions } = useWallet();
+  const { balances, rates, transactions, changeToday } = useWallet();
 
   const history = useMemo(
     () => (code ? groupByDay(transactions.filter((tx) => tx.asset === code || tx.toAsset === code)) : []),
@@ -76,6 +76,7 @@ export default function AssetDetailsScreen() {
           balance={balances[code]}
           priceInCedis={rates.priceInCedis[code]}
           change24h={rates.change24h[code]}
+          changeToday={changeToday[code]}
         />
       </Appear>
 
