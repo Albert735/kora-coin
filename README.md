@@ -79,18 +79,57 @@ Live prices aren't wired up yet. The plan is the CoinGecko free API with these v
 - **expo-camera** (QR scanning), **react-native-qrcode-svg**, **expo-local-authentication**, **expo-image-picker**
 - **Inter** font family
 
-## Getting started
+## Run it on your laptop
 
-You need **Node 22 or newer** (`node -v` to check). With nvm: `nvm install && nvm use` (it reads `.nvmrc`).
+This works on Windows, macOS and Linux. You'll install the code on your laptop, then open the app in your browser or on your phone.
+
+### 1. Install the tools (one time)
+
+- **Node.js 22 or newer:** download the LTS version from [nodejs.org](https://nodejs.org) and install it.
+- **Git:** download from [git-scm.com](https://git-scm.com/downloads). On a Mac, running `git --version` in Terminal offers to install it.
+- **Expo Go** on your phone (optional): see [Try it on your phone](#try-it-on-your-phone).
+
+To check they installed, open a terminal (Terminal on Mac, PowerShell on Windows) and run:
 
 ```bash
-npm install
-npm start          # starts the dev server (expo start)
+node -v    # should print v22 or higher
+git --version
 ```
 
-Then press **i** for the iOS simulator, **a** for Android, or **w** for the web.
+### 2. Download the project
 
-### Native builds
+```bash
+git clone https://github.com/Albert735/kora-coin.git
+cd kora-coin
+```
+
+No Git? On the [GitHub page](https://github.com/Albert735/kora-coin), click **Code → Download ZIP**, unzip it, and open a terminal in that folder.
+
+### 3. Install and start
+
+```bash
+npm install     # first time only, takes a few minutes
+npm start
+```
+
+A QR code and a menu appear in the terminal. Then:
+
+- press **w** to open the app in your **browser**, or
+- scan the QR code with **Expo Go** (Android) or the **Camera** app (iPhone). Your phone and laptop must be on the same Wi-Fi.
+
+To stop it, press **Ctrl + C** in the terminal. To run it again later, `cd kora-coin` and then `npm start`.
+
+### If something goes wrong
+
+| Problem | Fix |
+|---|---|
+| `npm: command not found` / `node is not recognized` | Node isn't installed, or you need to close and reopen the terminal after installing |
+| Errors during `npm install` | Check `node -v` shows 22+, then delete the `node_modules` folder and run `npm install` again |
+| `Missing script: "dev"` | Use `npm start`; there's no `dev` script |
+| Phone can't connect | Put both on the same Wi-Fi, or run `npx expo start --tunnel` |
+| Permission errors from npm (Mac) | `sudo chown -R $(whoami) ~/.npm` |
+
+### Native builds (developers)
 
 Biometrics, the camera and the blur work best in a native build:
 
