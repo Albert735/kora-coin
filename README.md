@@ -11,6 +11,21 @@ A mobile wallet for Ghana. Hold, convert, send and receive **Ghana cedis (GH₵)
   <img src="docs/screenshots/bitcoin.jpg" width="200" alt="Bitcoin details with price chart" />
 </p>
 
+## Try it on your phone
+
+You don't need to install any developer tools, only the free **Expo Go** app.
+
+1. Install **Expo Go**:
+   - Android: [Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent)
+   - iPhone: [App Store](https://apps.apple.com/app/expo-go/id982107779)
+2. Open the demo link Albert shared, or scan its QR code:
+   - **Android:** scan with the scanner inside Expo Go.
+   - **iPhone:** scan with the normal Camera app, then tap the banner to open the link in Expo Go.
+3. Wait for the app to load. The first time can take a minute.
+4. Log in: tap **I already have an account**, enter any number (for example `24 123 4567`), then the code **111111**.
+
+If the link doesn't open, make sure Expo Go is up to date and ask Albert for a fresh link.
+
 ## What it does
 
 | Area | What you can do |
