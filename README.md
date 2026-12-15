@@ -18,7 +18,7 @@ You don't need to install any developer tools, only the free **Expo Go** app.
 1. Install **Expo Go**:
    - Android: [Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent)
    - iPhone: [App Store](https://apps.apple.com/app/expo-go/id982107779)
-2. Open the demo link Albert shared, or scan its QR code:
+2. Open the demo link, or scan its QR code:
    - **Android:** scan with the scanner inside Expo Go.
    - **iPhone:** scan with the normal Camera app, then tap the banner to open the link in Expo Go.
 3. Wait for the app to load. The first time can take a minute.
