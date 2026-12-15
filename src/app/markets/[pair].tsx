@@ -72,7 +72,7 @@ export default function RateDetailsScreen() {
         numeric
         className="mt-2"
         numberOfLines={1}
-        // Long prices (GH₵ 1,600,000.00) step down so they never cut off.
+        // Long prices (GH₵ 553,000.00) step down so they never cut off.
         style={priceText.length > 13 ? { fontSize: 36, lineHeight: 44 } : undefined}
       >
         {priceText}

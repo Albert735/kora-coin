@@ -17,10 +17,16 @@ export const MOCK_BALANCES: Balances = {
   BTC: 0.0042,
 };
 
-/** Indicative rates. Prices are GH₵ per 1 unit. */
+/**
+ * Indicative rates. Prices are GH₵ per 1 unit.
+ * Snapshot of real market levels on 15 Dec 2026 (demo, not live):
+ * - USDT: Bank of Ghana dollar mid GH₵ 11.97; banks sold at GH₵ 12.05 to 12.35, so GH₵ 12.10.
+ * - BTC: about US$45,700 (down about 5.5% on the day) × GH₵ 12.10 ≈ GH₵ 553,000.
+ * Update these numbers to refresh every screen (markets, convert, balances, charts).
+ */
 export const MOCK_RATES: Rates = {
-  priceInCedis: { GHS: 1, USDT: 15, BTC: 1_600_000 },
-  change24h: { GHS: 0, USDT: 0.02, BTC: -1.8 },
+  priceInCedis: { GHS: 1, USDT: 12.1, BTC: 553_000 },
+  change24h: { GHS: 0, USDT: 1.13, BTC: -5.5 },
 };
 
 function daysAgo(days: number, hours: number, minutes: number) {

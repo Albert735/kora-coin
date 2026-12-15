@@ -3,7 +3,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 
 import type { PairId } from "@/data/mock";
 
-/** "Tell me when BTC/GH₵ goes above GH₵ 1,700,000." Saved on the phone. Demo: no real notifications yet. */
+/** "Tell me when BTC/GH₵ goes above GH₵ 600,000." Saved on the phone. Demo: no real notifications yet. */
 export type PriceAlert = {
   id: string;
   pair: PairId;

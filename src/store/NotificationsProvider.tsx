@@ -1,7 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
+import { MOCK_RATES } from "@/data/mock";
 import type { AppNotification } from "@/types/notification";
+import { formatPairPriceShort } from "@/utils/formatPrice";
 
 /**
  * Notifications that aren't transactions: security events, price news, account messages.
@@ -35,8 +37,8 @@ function starterEvents(now = Date.now()): AppNotification[] {
     {
       id: "n-btc-down",
       kind: "price",
-      title: "Bitcoin is down 1.8% today",
-      body: "BTC / GH₵ is around GH₵ 1,600,000. Tap to see the chart.",
+      title: `Bitcoin is ${MOCK_RATES.change24h.BTC < 0 ? "down" : "up"} ${Math.abs(MOCK_RATES.change24h.BTC)}% today`,
+      body: `BTC / GH₵ is around ${formatPairPriceShort({ quote: "GHS" }, MOCK_RATES.priceInCedis.BTC)}. Tap to see the chart.`,
       createdAt: new Date(now - 2 * 60 * MINUTE),
       link: { pathname: "/markets/[pair]", params: { pair: "BTC-GHS" } },
     },

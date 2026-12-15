@@ -14,7 +14,7 @@ type RateLineProps = {
   total?: number;
 };
 
-/** "1 USDT = GH₵ 15.00 · Indicative · refreshes in 0:24" with a thin countdown bar. */
+/** "1 USDT = GH₵ 12.10 · Indicative · refreshes in 0:24" with a thin countdown bar. */
 export function RateLine({ from, to, rate, secondsLeft, total = QUOTE_SECONDS }: RateLineProps) {
   return (
     <View>

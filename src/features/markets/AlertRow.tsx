@@ -14,7 +14,7 @@ type AlertRowProps = {
   showDivider?: boolean;
 };
 
-/** "BTC / GH₵ · above GH₵ 1,700,000", with a remove button. Shows "Reached" if the price is already past it. */
+/** "BTC / GH₵ · above GH₵ 600,000", with a remove button. Shows "Reached" if the price is already past it. */
 export function AlertRow({ alert, onRemove, showDivider }: AlertRowProps) {
   const { colors } = useTheme();
   const pair = MARKET_PAIRS.find((p) => p.id === alert.pair);
