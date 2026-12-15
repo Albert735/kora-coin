@@ -199,7 +199,3 @@ A real launch in Ghana needs a registered company licensed under the **Virtual A
 - [`PROJECT.md`](PROJECT.md): product brief, scope, safety rules, design direction
 - [`STRUCTURE.md`](STRUCTURE.md): folders and conventions
 - [`CREDITS.md`](CREDITS.md): third-party logos and avatars, and their licences
-
-## Author
-
-Built by **Albert Quaye** ([@Albert735](https://github.com/Albert735)) for a client demo.
