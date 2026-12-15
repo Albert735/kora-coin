@@ -8,98 +8,88 @@ import { AssetIcon } from "@/components/wallet";
 import { useTheme } from "@/theme";
 import { cn } from "@/utils/cn";
 
-function Stop({
+function Step({
   icon,
   title,
   line,
-  isMiddle,
+  isCurrent,
   delay,
 }: {
   icon: ReactNode;
   title: string;
   line: string;
-  isMiddle?: boolean;
+  isCurrent?: boolean;
   delay: number;
 }) {
   return (
-    <Appear delay={delay} className="flex-1 items-center">
+    <Appear delay={delay}>
       <View
         className={cn(
-          "h-14 w-14 items-center justify-center rounded-full border",
-          isMiddle
-            ? "border-signal bg-signal-soft"
-            : "border-border-strong bg-card-raised",
+          "flex-row items-center gap-3.5 rounded-2xl border px-4 py-3.5",
+          isCurrent ? "border-signal bg-signal-soft" : "border-border bg-card-raised",
         )}
       >
-        {icon}
+        <View className="h-10 w-10 items-center justify-center">{icon}</View>
+        <View className="min-w-0 flex-1">
+          <AppText weight="medium">{title}</AppText>
+          <AppText variant="small" tone="secondary" className="mt-0.5">
+            {line}
+          </AppText>
+        </View>
+        {isCurrent ? (
+          <AppText variant="caption" tone="accent" weight="medium">
+            You are here
+          </AppText>
+        ) : null}
       </View>
-      <AppText variant="small" weight="medium" className="mt-2 text-center" numberOfLines={1}>
-        {title}
-      </AppText>
-      <AppText
-        variant="caption"
-        tone="secondary"
-        className="mt-0.5 text-center"
-      >
-        {line}
-      </AppText>
     </Appear>
   );
 }
 
-function Arrows({ delay }: { delay: number }) {
+function Link({ delay }: { delay: number }) {
   const { colors } = useTheme();
   return (
-    <Appear delay={delay} className="mt-4 w-6 items-center">
-      <Ionicons name="swap-horizontal" size={20} color={colors["text-faint"]} />
+    <Appear delay={delay} className="items-center py-1.5">
+      <Ionicons name="swap-vertical" size={18} color={colors["text-faint"]} />
     </Appear>
   );
 }
 
 /**
- * Mobile Money ⇄ cedi wallet ⇄ dollars and bitcoin. The picture behind the cedi wallet:
- * it's the stop between the money you have on MoMo and the dollars you hold in Kora.
+ * Mobile Money ⇅ cedi wallet ⇅ USDT and BTC, as a short vertical list.
+ * The cedi wallet is the stop between the money on MoMo and the dollars in Kora.
  */
 export function CediFlow() {
   const { colors } = useTheme();
   return (
-    <View
-      accessibilityLabel="Mobile Money, then your cedi wallet, then dollars and bitcoin, and back"
-      className="flex-row items-start"
-    >
-      <Stop
+    <View accessibilityLabel="Mobile Money, then your cedi wallet, then USDT and Bitcoin. Money can move both ways.">
+      <Step
         delay={0}
-        icon={
-          <Ionicons
-            name="phone-portrait-outline"
-            size={24}
-            color={colors.text}
-          />
-        }
-        title="MoMo"
-        line="MTN, Telecel, AT"
+        icon={<Ionicons name="phone-portrait-outline" size={24} color={colors.text} />}
+        title="Mobile Money"
+        line="MTN, Telecel or AT"
       />
-      <Arrows delay={120} />
-      <Stop
-        delay={200}
-        isMiddle
-        icon={<AssetIcon code="GHS" size={34} />}
+      <Link delay={100} />
+      <Step
+        delay={160}
+        isCurrent
+        icon={<AssetIcon code="GHS" size={36} />}
         title="Cedi wallet"
-        line="In Kora Coin"
+        line="Your cedis in Kora"
       />
-      <Arrows delay={320} />
-      <Stop
-        delay={400}
+      <Link delay={260} />
+      <Step
+        delay={320}
         icon={
-          <View className="flex-row">
-            <AssetIcon code="USDT" size={26} />
-            <View className="-ml-2">
-              <AssetIcon code="BTC" size={26} />
+          <View className="flex-row items-center">
+            <AssetIcon code="USDT" size={24} />
+            <View className="-ml-2.5">
+              <AssetIcon code="BTC" size={24} />
             </View>
           </View>
         }
-        title="USDT, BTC"
-        line="Dollars, Bitcoin"
+        title="USDT and Bitcoin"
+        line="Convert whenever you want"
       />
     </View>
   );

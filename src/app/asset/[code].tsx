@@ -3,13 +3,13 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 
 import { EmptyState, ErrorState } from "@/components/feedback";
-import { ScreenContainer, SectionHeader, TopBar } from "@/components/layout";
+import { ScreenContainer, TopBar } from "@/components/layout";
 import { Appear, PopIn } from "@/components/motion";
-import { AppText, Card } from "@/components/ui";
+import { AppText } from "@/components/ui";
 import { AssetIcon } from "@/components/wallet";
 import { ASSET_NAMES, ASSET_ORDER, MARKET_PAIRS } from "@/data/mock";
 import { groupByDay, TransactionGroupCard } from "@/features/activity";
-import { CediExplainerSheet, CediFlow } from "@/features/cedi";
+import { CediExplainerSheet } from "@/features/cedi";
 import {
   AboutAsset,
   AssetActions,
@@ -127,6 +127,7 @@ export default function AssetDetailsScreen() {
           priceInCedis={rates.priceInCedis[code]}
           change24h={rates.change24h[code]}
           changeToday={changeToday[code]}
+          onInfo={code === "GHS" ? () => setIsCediSheetOpen(true) : undefined}
         />
       </Appear>
 
@@ -148,27 +149,7 @@ export default function AssetDetailsScreen() {
         </Appear>
       ) : null}
 
-      {code === "GHS" ? (
-        <Appear delay={380} className="mt-7">
-          <Card>
-            <SectionHeader title="How your cedi wallet works" />
-            <View className="mt-5">
-              <CediFlow />
-            </View>
-            <AppText
-              tone="accent"
-              weight="medium"
-              className="mt-5 text-center"
-              accessibilityRole="button"
-              onPress={() => setIsCediSheetOpen(true)}
-            >
-              Why a cedi wallet if I have MoMo?
-            </AppText>
-          </Card>
-        </Appear>
-      ) : null}
-
-      <Appear delay={460} className="mt-3">
+      <Appear delay={460} className={pair ? "mt-3" : "mt-7"}>
         <AboutAsset code={code} />
       </Appear>
 
@@ -203,10 +184,12 @@ export default function AssetDetailsScreen() {
           </View>
         )}
       </Appear>
-      <CediExplainerSheet
-        visible={isCediSheetOpen}
-        onClose={() => setIsCediSheetOpen(false)}
-      />
+      {code === "GHS" ? (
+        <CediExplainerSheet
+          visible={isCediSheetOpen}
+          onClose={() => setIsCediSheetOpen(false)}
+        />
+      ) : null}
     </ScreenContainer>
   );
 }

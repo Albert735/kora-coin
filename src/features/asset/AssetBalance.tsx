@@ -1,8 +1,10 @@
-import { View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Pressable, View } from "react-native";
 
 import { useChangeFlash, useCountUp } from "@/components/motion";
 import { AppText } from "@/components/ui";
 import { ASSETS } from "@/data/mock";
+import { useTheme } from "@/theme";
 import type { AssetCode } from "@/types/wallet";
 import { todayLine } from "@/utils/balanceChanges";
 import { formatAmount, formatCedis } from "@/utils/formatCurrency";
@@ -14,6 +16,8 @@ type AssetBalanceProps = {
   change24h: number;
   /** How much this balance went up or down today. */
   changeToday: number;
+  /** Shows an ⓘ next to "Your balance" that explains this wallet. */
+  onInfo?: () => void;
 };
 
 /** "0.0042 BTC" counting up, its cedi value, and today's change. */
@@ -23,7 +27,9 @@ export function AssetBalance({
   priceInCedis,
   change24h,
   changeToday,
+  onInfo,
 }: AssetBalanceProps) {
+  const { colors } = useTheme();
   const asset = ASSETS[code];
   const shown = useCountUp(balance, 1000);
   const isCedi = code === "GHS";
@@ -41,9 +47,24 @@ export function AssetBalance({
 
   return (
     <View className="items-center">
-      <AppText variant="small" tone="secondary">
-        Your balance
-      </AppText>
+      {onInfo ? (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Your balance. How this wallet works"
+          hitSlop={12}
+          onPress={onInfo}
+          className="flex-row items-center gap-1.5"
+        >
+          <AppText variant="small" tone="secondary">
+            Your balance
+          </AppText>
+          <Ionicons name="information-circle-outline" size={17} color={colors["text-secondary"]} />
+        </Pressable>
+      ) : (
+        <AppText variant="small" tone="secondary">
+          Your balance
+        </AppText>
+      )}
       <View className="mt-1 flex-row items-end">
         <AppText
           variant="amount"
