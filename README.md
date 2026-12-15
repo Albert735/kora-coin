@@ -24,7 +24,7 @@ You don't need to install any developer tools, only the free **Expo Go** app.
 3. Wait for the app to load. The first time can take a minute.
 4. Log in: tap **I already have an account**, enter any number (for example `24 123 4567`), then the code **111111**.
 
-If the link doesn't open, make sure Expo Go is up to date and ask Albert for a fresh link.
+If the link doesn't open, make sure Expo Go is up to date and request for a fresh link.
 
 ## What it does
 
